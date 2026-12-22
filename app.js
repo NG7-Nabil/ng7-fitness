@@ -1,0 +1,1091 @@
+"use strict";
+/* NG7 FITNESS — bilingual Liquid Glass workout tracker. Local-first, offline, no account. */
+const DATA = {"exercises": [{"id": "bench_press", "nameEn": "Bench Press", "nameAr": "ضغط الصدر بالبار", "muscleGroup": "Chest", "musclesEn": "Chest, front shoulders, triceps", "musclesAr": "الصدر، الكتف الأمامي، الترايسبس", "equipmentEn": "Barbell and bench (or chest press machine)", "equipmentAr": "بار ومقعد (أو جهاز ضغط الصدر)", "instructionsEn": "1. Lie on the bench, eyes under the bar, feet flat on the floor.\n2. Grip slightly wider than shoulders, wrists straight.\n3. Unrack and lower the bar slowly to mid-chest, elbows about 45-75 degrees from your body.\n4. Press up until arms are nearly straight. Keep shoulder blades pulled back and down the whole set.", "instructionsAr": "1. استلقِ على المقعد وعيناك تحت البار وقدماك ثابتتان على الأرض.\n2. أمسك البار أوسع قليلًا من الكتفين ومعصماك مستقيمان.\n3. أنزل البار ببطء إلى منتصف الصدر، والمرفقان بزاوية 45-75 درجة عن الجسم.\n4. ادفع للأعلى حتى تستقيم الذراعان تقريبًا. أبقِ لوحي الكتف للخلف وللأسفل طوال المجموعة.", "mistakesEn": "Bouncing the bar on the chest, flaring elbows to 90 degrees, lifting hips off the bench, uneven grip.", "mistakesAr": "ارتداد البار على الصدر، فتح المرفقين 90 درجة، رفع الورك عن المقعد، قبضة غير متساوية.", "safetyEn": "Warm up first. Use a weight you control with clean form and stop 1-2 reps before failure. Stop if you feel sharp joint or tendon pain; muscle effort is fine, pain is a signal to stop and adjust.", "safetyAr": "سخّن أولًا. استخدم وزنًا تتحكم فيه بحركة نظيفة وتوقف قبل الفشل بتكرار أو تكرارين. توقف إذا شعرت بألم حاد في مفصل أو وتر؛ جهد العضلة طبيعي، أما الألم فهو إشارة للتوقف والتعديل.", "isTendon": false, "isCustom": false, "favorite": false}, {"id": "incline_db_press", "nameEn": "Incline Dumbbell Press", "nameAr": "ضغط دمبل مائل", "muscleGroup": "Chest", "musclesEn": "Upper chest, front shoulders, triceps", "musclesAr": "الصدر العلوي، الكتف الأمامي، الترايسبس", "equipmentEn": "Dumbbells and incline bench", "equipmentAr": "دمبل ومقعد مائل", "instructionsEn": "1. Set the bench to 30-45 degrees and sit with a dumbbell in each hand at shoulder height.\n2. Press both dumbbells up until arms are nearly straight, without clanking them together.\n3. Lower slowly until you feel a stretch in the upper chest, elbows slightly below shoulder level.", "instructionsAr": "1. اضبط المقعد على 30-45 درجة واجلس ودمبل في كل يد عند مستوى الكتف.\n2. ادفع الدمبلين للأعلى حتى تستقيم الذراعان تقريبًا دون أن يتصادما.\n3. أنزلهما ببطء حتى تشعر بتمدد في الصدر العلوي، والمرفقان أسفل مستوى الكتف قليلًا.", "mistakesEn": "Bench too steep (turns into shoulder press), dropping the weights too low, using momentum.", "mistakesAr": "مقعد مائل أكثر من اللازم (يتحول لضغط كتف)، إنزال الأوزان أكثر من اللازم، استخدام الزخم.", "safetyEn": "Warm up first. Use a weight you control with clean form and stop 1-2 reps before failure. Stop if you feel sharp joint or tendon pain; muscle effort is fine, pain is a signal to stop and adjust.", "safetyAr": "سخّن أولًا. استخدم وزنًا تتحكم فيه بحركة نظيفة وتوقف قبل الفشل بتكرار أو تكرارين. توقف إذا شعرت بألم حاد في مفصل أو وتر؛ جهد العضلة طبيعي، أما الألم فهو إشارة للتوقف والتعديل.", "isTendon": false, "isCustom": false, "favorite": false}, {"id": "shoulder_press", "nameEn": "Shoulder Press", "nameAr": "ضغط الكتف", "muscleGroup": "Shoulders", "musclesEn": "Shoulders, triceps", "musclesAr": "الكتف، الترايسبس", "equipmentEn": "Dumbbells or shoulder press machine", "equipmentAr": "دمبل أو جهاز ضغط الكتف", "instructionsEn": "1. Sit tall, dumbbells at ear height, palms facing forward.\n2. Press straight up until arms are nearly straight overhead.\n3. Lower slowly back to ear height. Keep ribs down and do not arch your lower back.", "instructionsAr": "1. اجلس مستقيمًا والدمبل عند مستوى الأذن وراحتا اليد للأمام.\n2. ادفع مباشرة للأعلى حتى تستقيم الذراعان تقريبًا فوق الرأس.\n3. أنزل ببطء إلى مستوى الأذن. أبقِ الأضلاع للأسفل ولا تقوّس أسفل ظهرك.", "mistakesEn": "Arching the back to push the weight, pressing forward instead of up, half reps.", "mistakesAr": "تقويس الظهر لدفع الوزن، الدفع للأمام بدل الأعلى، تكرارات ناقصة.", "safetyEn": "Warm up first. Use a weight you control with clean form and stop 1-2 reps before failure. Stop if you feel sharp joint or tendon pain; muscle effort is fine, pain is a signal to stop and adjust.", "safetyAr": "سخّن أولًا. استخدم وزنًا تتحكم فيه بحركة نظيفة وتوقف قبل الفشل بتكرار أو تكرارين. توقف إذا شعرت بألم حاد في مفصل أو وتر؛ جهد العضلة طبيعي، أما الألم فهو إشارة للتوقف والتعديل.", "isTendon": false, "isCustom": false, "favorite": false}, {"id": "lateral_raises", "nameEn": "Lateral Raises", "nameAr": "رفع جانبي للكتف", "muscleGroup": "Shoulders", "musclesEn": "Side shoulders", "musclesAr": "الكتف الجانبي", "equipmentEn": "Light dumbbells or cable", "equipmentAr": "دمبل خفيف أو كابل", "instructionsEn": "1. Stand or sit tall, dumbbells by your sides, slight bend in the elbows.\n2. Raise the weights out to the sides until they reach shoulder height, leading with the elbows.\n3. Lower slowly over 2-3 seconds. Keep the movement strict and light.", "instructionsAr": "1. قف أو اجلس مستقيمًا والدمبل بجانبيك مع انحناء بسيط في المرفقين.\n2. ارفع الأوزان جانبًا حتى مستوى الكتف، وقُد الحركة بالمرفقين.\n3. أنزل ببطء خلال 2-3 ثوانٍ. حافظ على حركة صارمة وخفيفة.", "mistakesEn": "Swinging the body, shrugging the traps up, raising above shoulder height with heavy weight.", "mistakesAr": "أرجحة الجسم، رفع عضلات الرقبة، الرفع فوق مستوى الكتف بوزن ثقيل.", "safetyEn": "Warm up first. Use a weight you control with clean form and stop 1-2 reps before failure. Stop if you feel sharp joint or tendon pain; muscle effort is fine, pain is a signal to stop and adjust.", "safetyAr": "سخّن أولًا. استخدم وزنًا تتحكم فيه بحركة نظيفة وتوقف قبل الفشل بتكرار أو تكرارين. توقف إذا شعرت بألم حاد في مفصل أو وتر؛ جهد العضلة طبيعي، أما الألم فهو إشارة للتوقف والتعديل.", "isTendon": false, "isCustom": false, "favorite": false}, {"id": "triceps_pushdown", "nameEn": "Triceps Pushdown", "nameAr": "دفع الترايسبس بالكابل", "muscleGroup": "Arms", "musclesEn": "Triceps (back of the arm)", "musclesAr": "الترايسبس (خلف الذراع)", "equipmentEn": "Cable station with rope or bar", "equipmentAr": "جهاز كابل مع حبل أو بار", "instructionsEn": "1. Stand facing the cable, elbows pinned to your sides, grip the rope.\n2. Push down until arms are fully straight, spreading the rope slightly at the bottom.\n3. Let the weight rise slowly until forearms are about parallel to the floor. Only the forearms move.", "instructionsAr": "1. قف مواجهًا للكابل والمرفقان ملتصقان بجانبيك وأمسك الحبل.\n2. ادفع للأسفل حتى تستقيم الذراعان تمامًا مع فتح الحبل قليلًا في الأسفل.\n3. دع الوزن يصعد ببطء حتى يصبح الساعدان موازيين للأرض تقريبًا. يتحرك الساعدان فقط.", "mistakesEn": "Elbows drifting forward, leaning body weight into the push, partial lockout.", "mistakesAr": "تقدم المرفقين للأمام، الاتكاء بوزن الجسم على الدفع، عدم إكمال الاستقامة.", "safetyEn": "Warm up first. Use a weight you control with clean form and stop 1-2 reps before failure. Stop if you feel sharp joint or tendon pain; muscle effort is fine, pain is a signal to stop and adjust.", "safetyAr": "سخّن أولًا. استخدم وزنًا تتحكم فيه بحركة نظيفة وتوقف قبل الفشل بتكرار أو تكرارين. توقف إذا شعرت بألم حاد في مفصل أو وتر؛ جهد العضلة طبيعي، أما الألم فهو إشارة للتوقف والتعديل.", "isTendon": false, "isCustom": false, "favorite": false}, {"id": "lat_pulldown", "nameEn": "Lat Pulldown", "nameAr": "سحب علوي للظهر", "muscleGroup": "Back", "musclesEn": "Lats (wide back), biceps", "musclesAr": "عضلات الظهر العريضة، البايسبس", "equipmentEn": "Lat pulldown machine", "equipmentAr": "جهاز السحب العلوي", "instructionsEn": "1. Sit with thighs locked under the pad, grip the bar wider than shoulders.\n2. Pull the bar down to your upper chest, driving elbows down and back.\n3. Squeeze the back for a second, then let the bar rise slowly to a full stretch.", "instructionsAr": "1. اجلس وفخذاك مثبتان تحت الوسادة وأمسك البار أوسع من الكتفين.\n2. اسحب البار إلى أعلى صدرك مع دفع المرفقين للأسفل والخلف.\n3. اعصر الظهر ثانية ثم دع البار يصعد ببطء حتى التمدد الكامل.", "mistakesEn": "Pulling behind the neck, swinging the torso, using only the arms without the back.", "mistakesAr": "السحب خلف الرقبة، أرجحة الجذع، استخدام الذراعين فقط دون الظهر.", "safetyEn": "Warm up first. Use a weight you control with clean form and stop 1-2 reps before failure. Stop if you feel sharp joint or tendon pain; muscle effort is fine, pain is a signal to stop and adjust.", "safetyAr": "سخّن أولًا. استخدم وزنًا تتحكم فيه بحركة نظيفة وتوقف قبل الفشل بتكرار أو تكرارين. توقف إذا شعرت بألم حاد في مفصل أو وتر؛ جهد العضلة طبيعي، أما الألم فهو إشارة للتوقف والتعديل.", "isTendon": false, "isCustom": false, "favorite": false}, {"id": "seated_cable_row", "nameEn": "Seated Cable Row", "nameAr": "تجديف كابل جالس", "muscleGroup": "Back", "musclesEn": "Mid back, lats, biceps", "musclesAr": "منتصف الظهر، الظهر العريض، البايسبس", "equipmentEn": "Cable row station", "equipmentAr": "جهاز تجديف الكابل", "instructionsEn": "1. Sit tall, feet on the plates, grip the handle with arms extended.\n2. Pull the handle to your stomach, elbows close to your body, chest up.\n3. Squeeze shoulder blades together, then extend arms slowly without rounding your back.", "instructionsAr": "1. اجلس مستقيمًا وقدماك على الصفائح وأمسك المقبض والذراعان ممدودتان.\n2. اسحب المقبض إلى بطنك والمرفقان قريبان من الجسم والصدر مرفوع.\n3. اعصر لوحي الكتف معًا ثم مدّ الذراعين ببطء دون تقويس الظهر.", "mistakesEn": "Rounding the lower back, rocking the torso back and forth, shrugging shoulders to ears.", "mistakesAr": "تقويس أسفل الظهر، تأرجح الجذع للأمام والخلف، رفع الكتفين نحو الأذنين.", "safetyEn": "Warm up first. Use a weight you control with clean form and stop 1-2 reps before failure. Stop if you feel sharp joint or tendon pain; muscle effort is fine, pain is a signal to stop and adjust.", "safetyAr": "سخّن أولًا. استخدم وزنًا تتحكم فيه بحركة نظيفة وتوقف قبل الفشل بتكرار أو تكرارين. توقف إذا شعرت بألم حاد في مفصل أو وتر؛ جهد العضلة طبيعي، أما الألم فهو إشارة للتوقف والتعديل.", "isTendon": false, "isCustom": false, "favorite": false}, {"id": "face_pull", "nameEn": "Face Pull", "nameAr": "سحب للوجه بالكابل", "muscleGroup": "Shoulders", "musclesEn": "Rear shoulders, upper back", "musclesAr": "الكتف الخلفي، أعلى الظهر", "equipmentEn": "Cable with rope at face height", "equipmentAr": "كابل مع حبل عند مستوى الوجه", "instructionsEn": "1. Set the cable at face height and grip the rope with thumbs toward you.\n2. Pull the rope toward your forehead, elbows high and wide.\n3. Squeeze the rear shoulders, then return slowly. Keep it light and controlled.", "instructionsAr": "1. اضبط الكابل عند مستوى الوجه وأمسك الحبل والإبهامان نحوك.\n2. اسحب الحبل نحو جبهتك والمرفقان مرتفعان وواسعان.\n3. اعصر الكتف الخلفي ثم عد ببطء. حافظ على وزن خفيف ومتحكم.", "mistakesEn": "Using heavy weight and turning it into a row, elbows dropping low, rushing reps.", "mistakesAr": "استخدام وزن ثقيل وتحويله لتجديف، نزول المرفقين، الاستعجال في التكرارات.", "safetyEn": "Warm up first. Use a weight you control with clean form and stop 1-2 reps before failure. Stop if you feel sharp joint or tendon pain; muscle effort is fine, pain is a signal to stop and adjust.", "safetyAr": "سخّن أولًا. استخدم وزنًا تتحكم فيه بحركة نظيفة وتوقف قبل الفشل بتكرار أو تكرارين. توقف إذا شعرت بألم حاد في مفصل أو وتر؛ جهد العضلة طبيعي، أما الألم فهو إشارة للتوقف والتعديل.", "isTendon": false, "isCustom": false, "favorite": false}, {"id": "hammer_curl", "nameEn": "Hammer Curl", "nameAr": "ثني ذراع بمقبض المطرقة", "muscleGroup": "Arms", "musclesEn": "Biceps, forearms", "musclesAr": "البايسبس، الساعد", "equipmentEn": "Dumbbells", "equipmentAr": "دمبل", "instructionsEn": "1. Hold dumbbells by your sides, palms facing each other.\n2. Curl up without rotating the wrists, elbows pinned to your sides.\n3. Lower slowly to full extension. Alternate arms or do both together.", "instructionsAr": "1. أمسك الدمبل بجانبيك وراحتا اليد متقابلتان.\n2. اثنِ للأعلى دون تدوير المعصم والمرفقان ملتصقان بجانبيك.\n3. أنزل ببطء حتى الاستقامة الكاملة. بدّل بين الذراعين أو معًا.", "mistakesEn": "Swinging the torso, elbows moving forward, dropping the weight quickly.", "mistakesAr": "أرجحة الجذع، تقدم المرفقين، إنزال الوزن بسرعة.", "safetyEn": "Warm up first. Use a weight you control with clean form and stop 1-2 reps before failure. Stop if you feel sharp joint or tendon pain; muscle effort is fine, pain is a signal to stop and adjust.", "safetyAr": "سخّن أولًا. استخدم وزنًا تتحكم فيه بحركة نظيفة وتوقف قبل الفشل بتكرار أو تكرارين. توقف إذا شعرت بألم حاد في مفصل أو وتر؛ جهد العضلة طبيعي، أما الألم فهو إشارة للتوقف والتعديل.", "isTendon": false, "isCustom": false, "favorite": false}, {"id": "biceps_curl", "nameEn": "Biceps Curl", "nameAr": "ثني البايسبس", "muscleGroup": "Arms", "musclesEn": "Biceps (front of the arm)", "musclesAr": "البايسبس (أمام الذراع)", "equipmentEn": "Dumbbells or cable", "equipmentAr": "دمبل أو كابل", "instructionsEn": "1. Stand or sit tall, dumbbells by your sides, palms facing forward.\n2. Curl the weights up, keeping elbows pinned to your sides.\n3. Squeeze at the top, then lower slowly over 2-3 seconds.", "instructionsAr": "1. قف أو اجلس مستقيمًا والدمبل بجانبيك وراحتا اليد للأمام.\n2. اثنِ الأوزان للأعلى مع إبقاء المرفقين ملتصقين بجانبيك.\n3. اعصر في الأعلى ثم أنزل ببطء خلال 2-3 ثوانٍ.", "mistakesEn": "Using body swing, half reps at the bottom, wrists bending back.", "mistakesAr": "استخدام أرجحة الجسم، تكرارات ناقصة في الأسفل، ثني المعصم للخلف.", "safetyEn": "Warm up first. Use a weight you control with clean form and stop 1-2 reps before failure. Stop if you feel sharp joint or tendon pain; muscle effort is fine, pain is a signal to stop and adjust.", "safetyAr": "سخّن أولًا. استخدم وزنًا تتحكم فيه بحركة نظيفة وتوقف قبل الفشل بتكرار أو تكرارين. توقف إذا شعرت بألم حاد في مفصل أو وتر؛ جهد العضلة طبيعي، أما الألم فهو إشارة للتوقف والتعديل.", "isTendon": false, "isCustom": false, "favorite": false}, {"id": "triceps_extension", "nameEn": "Triceps Extension", "nameAr": "تمديد الترايسبس", "muscleGroup": "Arms", "musclesEn": "Triceps (back of the arm)", "musclesAr": "الترايسبس (خلف الذراع)", "equipmentEn": "Cable or dumbbell", "equipmentAr": "كابل أو دمبل", "instructionsEn": "1. Hold the cable or dumbbell with elbows close to your head or sides, forearms folded.\n2. Extend the forearms until arms are straight, moving only at the elbow.\n3. Return slowly to the folded position without letting elbows flare wide.", "instructionsAr": "1. أمسك الكابل أو الدمبل والمرفقان قريبان من الرأس أو الجانبين والساعدان مثنيان.\n2. مدّ الساعدين حتى تستقيم الذراعان، والحركة من المرفق فقط.\n3. عد ببطء إلى وضع الثني دون فتح المرفقين واسعًا.", "mistakesEn": "Elbows flaring out, using shoulder movement, weight too heavy to control.", "mistakesAr": "فتح المرفقين للخارج، استخدام حركة الكتف، وزن أثقل من التحكم.", "safetyEn": "Warm up first. Use a weight you control with clean form and stop 1-2 reps before failure. Stop if you feel sharp joint or tendon pain; muscle effort is fine, pain is a signal to stop and adjust.", "safetyAr": "سخّن أولًا. استخدم وزنًا تتحكم فيه بحركة نظيفة وتوقف قبل الفشل بتكرار أو تكرارين. توقف إذا شعرت بألم حاد في مفصل أو وتر؛ جهد العضلة طبيعي، أما الألم فهو إشارة للتوقف والتعديل.", "isTendon": false, "isCustom": false, "favorite": false}, {"id": "incline_chest_press", "nameEn": "Incline Chest Press", "nameAr": "ضغط صدر مائل بالجهاز", "muscleGroup": "Chest", "musclesEn": "Upper chest, front shoulders, triceps", "musclesAr": "الصدر العلوي، الكتف الأمامي، الترايسبس", "equipmentEn": "Incline chest press machine", "equipmentAr": "جهاز ضغط الصدر المائل", "instructionsEn": "1. Adjust the seat so handles are at upper-chest height.\n2. Press forward and slightly up until arms are nearly straight.\n3. Return slowly until you feel a stretch across the upper chest.", "instructionsAr": "1. اضبط المقعد بحيث تكون المقابض عند مستوى أعلى الصدر.\n2. ادفع للأمام وللأعلى قليلًا حتى تستقيم الذراعان تقريبًا.\n3. عد ببطء حتى تشعر بتمدد في أعلى الصدر.", "mistakesEn": "Seat too low or high, locking elbows hard, bouncing at the bottom.", "mistakesAr": "مقعد منخفض أو مرتفع أكثر من اللازم، قفل المرفقين بقوة، الارتداد في الأسفل.", "safetyEn": "Warm up first. Use a weight you control with clean form and stop 1-2 reps before failure. Stop if you feel sharp joint or tendon pain; muscle effort is fine, pain is a signal to stop and adjust.", "safetyAr": "سخّن أولًا. استخدم وزنًا تتحكم فيه بحركة نظيفة وتوقف قبل الفشل بتكرار أو تكرارين. توقف إذا شعرت بألم حاد في مفصل أو وتر؛ جهد العضلة طبيعي، أما الألم فهو إشارة للتوقف والتعديل.", "isTendon": false, "isCustom": false, "favorite": false}, {"id": "chest_supported_row", "nameEn": "Chest Supported Row", "nameAr": "تجديف مدعوم بالصدر", "muscleGroup": "Back", "musclesEn": "Mid back, lats, rear shoulders", "musclesAr": "منتصف الظهر، الظهر العريض، الكتف الخلفي", "equipmentEn": "Chest supported row machine or incline bench with dumbbells", "equipmentAr": "جهاز تجديف مدعوم أو مقعد مائل مع دمبل", "instructionsEn": "1. Lie chest-down on the pad, arms hanging with the handles or dumbbells.\n2. Row up driving elbows back, squeezing shoulder blades together.\n3. Lower slowly to a full stretch. The pad supports your chest so your lower back stays out of it.", "instructionsAr": "1. استلقِ بصدرك على الوسادة والذراعان متدليتان مع المقابض أو الدمبل.\n2. اسحب للأعلى مع دفع المرفقين للخلف وعصر لوحي الكتف.\n3. أنزل ببطء حتى التمدد الكامل. الوسادة تدعم صدرك فلا يشارك أسفل الظهر.", "mistakesEn": "Lifting chest off the pad, shrugging, using momentum at the start.", "mistakesAr": "رفع الصدر عن الوسادة، رفع الكتفين، استخدام الزخم في البداية.", "safetyEn": "Warm up first. Use a weight you control with clean form and stop 1-2 reps before failure. Stop if you feel sharp joint or tendon pain; muscle effort is fine, pain is a signal to stop and adjust.", "safetyAr": "سخّن أولًا. استخدم وزنًا تتحكم فيه بحركة نظيفة وتوقف قبل الفشل بتكرار أو تكرارين. توقف إذا شعرت بألم حاد في مفصل أو وتر؛ جهد العضلة طبيعي، أما الألم فهو إشارة للتوقف والتعديل.", "isTendon": false, "isCustom": false, "favorite": false}, {"id": "squat", "nameEn": "Squat", "nameAr": "سكوات", "muscleGroup": "Legs", "musclesEn": "Quadriceps, glutes, hamstrings", "musclesAr": "الفخذ الأمامي، المؤخرة، الفخذ الخلفي", "equipmentEn": "Barbell, dumbbell, or bodyweight", "equipmentAr": "بار أو دمبل أو وزن الجسم", "instructionsEn": "1. Feet shoulder-width, toes slightly out, chest up.\n2. Sit hips down and back as if into a chair, knees tracking over toes.\n3. Go as deep as you can with heels down and back flat, then drive through the whole foot to stand.", "instructionsAr": "1. القدمان بعرض الكتفين وأصابع القدم للخارج قليلًا والصدر مرفوع.\n2. أنزل الورك للأسفل والخلف كأنك تجلس على كرسي، والركبتان باتجاه أصابع القدم.\n3. انزل بقدر ما تستطيع مع بقاء الكعبين على الأرض والظهر مستقيمًا، ثم ادفع بكامل القدم للوقوف.", "mistakesEn": "Knees caving inward, heels lifting, rounding the lower back at the bottom.", "mistakesAr": "دخول الركبتين للداخل، رفع الكعبين، تقويس أسفل الظهر في الأسفل.", "safetyEn": "Warm up first. Use a weight you control with clean form and stop 1-2 reps before failure. Stop if you feel sharp joint or tendon pain; muscle effort is fine, pain is a signal to stop and adjust.", "safetyAr": "سخّن أولًا. استخدم وزنًا تتحكم فيه بحركة نظيفة وتوقف قبل الفشل بتكرار أو تكرارين. توقف إذا شعرت بألم حاد في مفصل أو وتر؛ جهد العضلة طبيعي، أما الألم فهو إشارة للتوقف والتعديل.", "isTendon": false, "isCustom": false, "favorite": false}, {"id": "leg_press", "nameEn": "Leg Press", "nameAr": "ضغط الرجلين بالجهاز", "muscleGroup": "Legs", "musclesEn": "Quadriceps, glutes", "musclesAr": "الفخذ الأمامي، المؤخرة", "equipmentEn": "Leg press machine", "equipmentAr": "جهاز ضغط الرجلين", "instructionsEn": "1. Sit with back flat on the pad, feet shoulder-width on the plate.\n2. Release the safety and lower the plate until knees are about 90 degrees.\n3. Press through the whole foot without locking knees hard at the top.", "instructionsAr": "1. اجلس وظهرك مستوٍ على الوسادة وقدماك بعرض الكتفين على الصفيحة.\n2. حرّر الأمان وأنزل الصفيحة حتى تصبح الركبتان بزاوية 90 درجة تقريبًا.\n3. ادفع بكامل القدم دون قفل الركبتين بقوة في الأعلى.", "mistakesEn": "Lower back rounding off the pad, knees caving in, locking knees violently.", "mistakesAr": "انحناء أسفل الظهر عن الوسادة، دخول الركبتين، قفل الركبتين بعنف.", "safetyEn": "Warm up first. Use a weight you control with clean form and stop 1-2 reps before failure. Stop if you feel sharp joint or tendon pain; muscle effort is fine, pain is a signal to stop and adjust.", "safetyAr": "سخّن أولًا. استخدم وزنًا تتحكم فيه بحركة نظيفة وتوقف قبل الفشل بتكرار أو تكرارين. توقف إذا شعرت بألم حاد في مفصل أو وتر؛ جهد العضلة طبيعي، أما الألم فهو إشارة للتوقف والتعديل.", "isTendon": false, "isCustom": false, "favorite": false}, {"id": "leg_curl", "nameEn": "Leg Curl", "nameAr": "ثني الرجل الخلفي", "muscleGroup": "Legs", "musclesEn": "Hamstrings (back of thigh)", "musclesAr": "الفخذ الخلفي", "equipmentEn": "Leg curl machine", "equipmentAr": "جهاز ثني الرجل", "instructionsEn": "1. Adjust the pad just above your heels, hips pressed into the bench or seat.\n2. Curl the pad toward your glutes as far as comfortable.\n3. Lower slowly over 2-3 seconds without letting the weight slam.", "instructionsAr": "1. اضبط الوسادة فوق الكعبين مباشرة والورك مضغوط على المقعد.\n2. اثنِ الوسادة نحو المؤخرة بقدر ما هو مريح.\n3. أنزل ببطء خلال 2-3 ثوانٍ دون ترك الوزن يسقط.", "mistakesEn": "Hips lifting to cheat, partial range, dropping the weight fast.", "mistakesAr": "رفع الورك للغش، مدى ناقص، إنزال الوزن بسرعة.", "safetyEn": "Warm up first. Use a weight you control with clean form and stop 1-2 reps before failure. Stop if you feel sharp joint or tendon pain; muscle effort is fine, pain is a signal to stop and adjust.", "safetyAr": "سخّن أولًا. استخدم وزنًا تتحكم فيه بحركة نظيفة وتوقف قبل الفشل بتكرار أو تكرارين. توقف إذا شعرت بألم حاد في مفصل أو وتر؛ جهد العضلة طبيعي، أما الألم فهو إشارة للتوقف والتعديل.", "isTendon": false, "isCustom": false, "favorite": false}, {"id": "calf_raises", "nameEn": "Calf Raises", "nameAr": "رفع السمانة", "muscleGroup": "Legs", "musclesEn": "Calves, ankle tendons", "musclesAr": "السمانة، أوتار الكاحل", "equipmentEn": "Calf machine, leg press, or step", "equipmentAr": "جهاز سمانة أو ضغط رجلين أو درجة", "instructionsEn": "1. Place the balls of your feet on the edge, heels free.\n2. Rise onto your toes as high as possible, pause at the top.\n3. Lower slowly below parallel for a stretch. Slow tempo builds tendon capacity.", "instructionsAr": "1. ضع مقدمة القدمين على الحافة والكعبان حران.\n2. اصعد على أصابع قدميك لأعلى ما يمكن وتوقف في الأعلى.\n3. أنزل ببطء أسفل المستوى للتمدد. الإيقاع البطيء يبني قدرة الأوتار.", "mistakesEn": "Bouncing quickly, bending knees to help, partial range.", "mistakesAr": "الارتداد بسرعة، ثني الركبتين للمساعدة، مدى ناقص.", "safetyEn": "Tendons adapt more slowly than muscles. Progress resistance very gradually, keep the movement slow and controlled, and never train through tendon or joint pain. Rest at least 48 hours before loading the same tendon hard again.", "safetyAr": "الأوتار تتكيف ببطء أكبر من العضلات. زد المقاومة تدريجيًا جدًا، وحافظ على حركة بطيئة ومتحكم بها، ولا تتمرن أبدًا رغم ألم الوتر أو المفصل. ارتاح 48 ساعة على الأقل قبل تحميل نفس الوتر بقوة من جديد.", "isTendon": true, "isCustom": false, "favorite": false}, {"id": "wall_sit", "nameEn": "Wall Sit", "nameAr": "جلوس على الحائط", "muscleGroup": "Legs", "musclesEn": "Quadriceps, knee tendons", "musclesAr": "الفخذ الأمامي، أوتار الركبة", "equipmentEn": "Wall", "equipmentAr": "حائط", "instructionsEn": "1. Back flat against a wall, feet about two steps out.\n2. Slide down until thighs are near parallel to the floor, knees over ankles.\n3. Hold the position breathing steadily for the target time.", "instructionsAr": "1. الظهر مستوٍ على الحائط والقدمان على بعد خطوتين تقريبًا.\n2. انزلق للأسفل حتى يصبح الفخذان موازيين للأرض تقريبًا والركبتان فوق الكاحلين.\n3. اثبت في الوضع وتنفس بثبات للوقت المطلوب.", "mistakesEn": "Knees past toes with pain, holding breath, sliding too deep too soon.", "mistakesAr": "تجاوز الركبتين لأصابع القدم مع ألم، حبس النفس، النزول العميق بسرعة.", "safetyEn": "Tendons adapt more slowly than muscles. Progress resistance very gradually, keep the movement slow and controlled, and never train through tendon or joint pain. Rest at least 48 hours before loading the same tendon hard again.", "safetyAr": "الأوتار تتكيف ببطء أكبر من العضلات. زد المقاومة تدريجيًا جدًا، وحافظ على حركة بطيئة ومتحكم بها، ولا تتمرن أبدًا رغم ألم الوتر أو المفصل. ارتاح 48 ساعة على الأقل قبل تحميل نفس الوتر بقوة من جديد.", "isTendon": true, "isCustom": false, "favorite": false}, {"id": "wrist_curls", "nameEn": "Wrist Curls", "nameAr": "ثني المعصم", "muscleGroup": "Forearms", "musclesEn": "Wrist flexors, forearm", "musclesAr": "عضلات ثني المعصم، الساعد", "equipmentEn": "Light dumbbell or cable", "equipmentAr": "دمبل خفيف أو كابل", "instructionsEn": "1. Rest forearms on a bench or thighs, wrists free, palms up, light weight.\n2. Curl the weight up using only the wrists.\n3. Lower slowly to a gentle stretch. Keep it light and pain-free.", "instructionsAr": "1. أرح الساعدين على مقعد أو الفخذين والمعصمان حران وراحتا اليد للأعلى ووزن خفيف.\n2. اثنِ الوزن للأعلى باستخدام المعصمين فقط.\n3. أنزل ببطء حتى تمدد لطيف. حافظ على وزن خفيف وبدون ألم.", "mistakesEn": "Moving the whole forearm, weight too heavy, rushing.", "mistakesAr": "تحريك الساعد كاملًا، وزن ثقيل أكثر من اللازم، الاستعجال.", "safetyEn": "Tendons adapt more slowly than muscles. Progress resistance very gradually, keep the movement slow and controlled, and never train through tendon or joint pain. Rest at least 48 hours before loading the same tendon hard again.", "safetyAr": "الأوتار تتكيف ببطء أكبر من العضلات. زد المقاومة تدريجيًا جدًا، وحافظ على حركة بطيئة ومتحكم بها، ولا تتمرن أبدًا رغم ألم الوتر أو المفصل. ارتاح 48 ساعة على الأقل قبل تحميل نفس الوتر بقوة من جديد.", "isTendon": true, "isCustom": false, "favorite": false}, {"id": "wrist_extension", "nameEn": "Wrist Extension", "nameAr": "تمديد المعصم", "muscleGroup": "Forearms", "musclesEn": "Wrist extensors, forearm", "musclesAr": "عضلات تمديد المعصم، الساعد", "equipmentEn": "Very light dumbbell or cable", "equipmentAr": "دمبل خفيف جدًا أو كابل", "instructionsEn": "1. Rest forearms on a bench or thighs, wrists free, palms down, very light weight.\n2. Lift the back of the hand up using only the wrists.\n3. Lower slowly. Extensors are weaker than flexors, so use less weight than wrist curls.", "instructionsAr": "1. أرح الساعدين على مقعد أو الفخذين والمعصمان حران وراحتا اليد للأسفل ووزن خفيف جدًا.\n2. ارفع ظهر اليد للأعلى باستخدام المعصمين فقط.\n3. أنزل ببطء. عضلات التمديد أضعف من الثني، فاستخدم وزنًا أقل من ثني المعصم.", "mistakesEn": "Using the same weight as wrist curls, swinging, pain in the elbow.", "mistakesAr": "استخدام نفس وزن ثني المعصم، الأرجحة، ألم في المرفق.", "safetyEn": "Tendons adapt more slowly than muscles. Progress resistance very gradually, keep the movement slow and controlled, and never train through tendon or joint pain. Rest at least 48 hours before loading the same tendon hard again.", "safetyAr": "الأوتار تتكيف ببطء أكبر من العضلات. زد المقاومة تدريجيًا جدًا، وحافظ على حركة بطيئة ومتحكم بها، ولا تتمرن أبدًا رغم ألم الوتر أو المفصل. ارتاح 48 ساعة على الأقل قبل تحميل نفس الوتر بقوة من جديد.", "isTendon": true, "isCustom": false, "favorite": false}, {"id": "pronation_supination", "nameEn": "Forearm Pronation / Supination", "nameAr": "تدوير الساعد", "muscleGroup": "Forearms", "musclesEn": "Forearm rotators, grip", "musclesAr": "عضلات تدوير الساعد، القبضة", "equipmentEn": "Light dumbbell held at one end, or hammer", "equipmentAr": "دمبل خفيف ممسوك من طرفه أو مطرقة", "instructionsEn": "1. Elbow bent 90 degrees and pinned to your side, holding a light dumbbell by one end.\n2. Slowly rotate the forearm so the palm turns down, then up, through a comfortable range.\n3. Move slowly both ways; the long lever makes light weight feel heavy.", "instructionsAr": "1. المرفق مثني 90 درجة وملتصق بجانبك وأمسك دمبل خفيفًا من طرفه.\n2. دوّر الساعد ببطء حتى تنقلب راحة اليد للأسفل ثم للأعلى ضمن مدى مريح.\n3. تحرك ببطء في الاتجاهين؛ الذراع الطويلة تجعل الوزن الخفيف ثقيلًا.", "mistakesEn": "Elbow drifting away from the body, rotating the shoulder instead, weight too heavy.", "mistakesAr": "ابتعاد المرفق عن الجسم، تدوير الكتف بدل الساعد، وزن ثقيل أكثر من اللازم.", "safetyEn": "Tendons adapt more slowly than muscles. Progress resistance very gradually, keep the movement slow and controlled, and never train through tendon or joint pain. Rest at least 48 hours before loading the same tendon hard again.", "safetyAr": "الأوتار تتكيف ببطء أكبر من العضلات. زد المقاومة تدريجيًا جدًا، وحافظ على حركة بطيئة ومتحكم بها، ولا تتمرن أبدًا رغم ألم الوتر أو المفصل. ارتاح 48 ساعة على الأقل قبل تحميل نفس الوتر بقوة من جديد.", "isTendon": true, "isCustom": false, "favorite": false}, {"id": "farmers_carry", "nameEn": "Farmer's Carry", "nameAr": "حمل المزارع", "muscleGroup": "Forearms", "musclesEn": "Grip, forearms, traps, core", "musclesAr": "القبضة، الساعد، الرقبة، البطن", "equipmentEn": "Heavy dumbbells or farmer handles", "equipmentAr": "دمبل ثقيل أو مقابض حمل", "instructionsEn": "1. Pick up a heavy dumbbell in each hand with a flat back.\n2. Stand tall, shoulders back, and walk slowly for the target time or distance.\n3. Set the weights down with control. If space is crowded, hold still in place instead.", "instructionsAr": "1. ارفع دمبل ثقيلًا في كل يد مع ظهر مستقيم.\n2. قف مستقيمًا والكتفان للخلف وامشِ ببطء للوقت أو المسافة المطلوبة.\n3. أنزل الأوزان بتحكم. إذا كان المكان مزدحمًا، اثبت في مكانك بدل المشي.", "mistakesEn": "Rounding the back to pick up, shrugging to ears, leaning to one side.", "mistakesAr": "تقويس الظهر عند الرفع، رفع الكتفين للأذنين، الميل لجهة واحدة.", "safetyEn": "Tendons adapt more slowly than muscles. Progress resistance very gradually, keep the movement slow and controlled, and never train through tendon or joint pain. Rest at least 48 hours before loading the same tendon hard again.", "safetyAr": "الأوتار تتكيف ببطء أكبر من العضلات. زد المقاومة تدريجيًا جدًا، وحافظ على حركة بطيئة ومتحكم بها، ولا تتمرن أبدًا رغم ألم الوتر أو المفصل. ارتاح 48 ساعة على الأقل قبل تحميل نفس الوتر بقوة من جديد.", "isTendon": true, "isCustom": false, "favorite": false}, {"id": "light_walking", "nameEn": "Light Walking", "nameAr": "مشي خفيف", "muscleGroup": "Cardio", "musclesEn": "Whole body recovery, circulation", "musclesAr": "استشفاء الجسم كاملًا، الدورة الدموية", "equipmentEn": "Treadmill or outdoors", "equipmentAr": "جهاز مشي أو في الخارج", "instructionsEn": "Walk at an easy pace where you can talk comfortably for 15-20 minutes. This is recovery, not a workout: it helps blood flow without adding fatigue.", "instructionsAr": "امشِ بإيقاع سهل تستطيع معه الكلام براحة لمدة 15-20 دقيقة. هذا استشفاء وليس تمرينًا: يساعد على تدفق الدم دون إضافة تعب.", "mistakesEn": "Turning recovery into a hard session, skipping it completely every week.", "mistakesAr": "تحويل الاستشفاء إلى جلسة قوية، تخطيه تمامًا كل أسبوع.", "safetyEn": "Warm up first. Use a weight you control with clean form and stop 1-2 reps before failure. Stop if you feel sharp joint or tendon pain; muscle effort is fine, pain is a signal to stop and adjust.", "safetyAr": "سخّن أولًا. استخدم وزنًا تتحكم فيه بحركة نظيفة وتوقف قبل الفشل بتكرار أو تكرارين. توقف إذا شعرت بألم حاد في مفصل أو وتر؛ جهد العضلة طبيعي، أما الألم فهو إشارة للتوقف والتعديل.", "isTendon": false, "isCustom": false, "favorite": false}, {"id": "shoulder_mobility", "nameEn": "Gentle Shoulder Mobility", "nameAr": "مرونة كتف لطيفة", "muscleGroup": "Mobility", "musclesEn": "Shoulders, upper back", "musclesAr": "الكتف، أعلى الظهر", "equipmentEn": "None, or light band", "equipmentAr": "بدون أدوات أو شريط خفيف", "instructionsEn": "Slow arm circles, cross-body stretches and gentle rotations through a pain-free range for 2-3 minutes. Keep everything easy; this is mobility, not strength work.", "instructionsAr": "دوائر ذراع بطيئة وتمددات عبر الجسم ودورانات لطيفة ضمن مدى بدون ألم لمدة 2-3 دقائق. اجعل كل شيء سهلًا؛ هذه مرونة وليست قوة.", "mistakesEn": "Forcing range with pain, bouncing stretches, heavy band resistance.", "mistakesAr": "فرض المدى مع ألم، تمدد بالارتداد، مقاومة شريط ثقيلة.", "safetyEn": "Warm up first. Use a weight you control with clean form and stop 1-2 reps before failure. Stop if you feel sharp joint or tendon pain; muscle effort is fine, pain is a signal to stop and adjust.", "safetyAr": "سخّن أولًا. استخدم وزنًا تتحكم فيه بحركة نظيفة وتوقف قبل الفشل بتكرار أو تكرارين. توقف إذا شعرت بألم حاد في مفصل أو وتر؛ جهد العضلة طبيعي، أما الألم فهو إشارة للتوقف والتعديل.", "isTendon": false, "isCustom": false, "favorite": false}, {"id": "wrist_mobility", "nameEn": "Gentle Wrist Mobility", "nameAr": "مرونة معصم لطيفة", "muscleGroup": "Mobility", "musclesEn": "Wrists, forearms", "musclesAr": "المعصم، الساعد", "equipmentEn": "None", "equipmentAr": "بدون أدوات", "instructionsEn": "Slow wrist circles, gentle flexion and extension stretches, and finger spreads for 2-3 minutes, all pain-free. Prepares wrists for pressing and grip work.", "instructionsAr": "دوائر معصم بطيئة وتمددات ثني وتمديد لطيفة وفتح الأصابع لمدة 2-3 دقائق، كلها بدون ألم. تجهز المعصمين للضغط وعمل القبضة.", "mistakesEn": "Forcing painful angles, loading bodyweight on cold wrists.", "mistakesAr": "فرض زوايا مؤلمة، تحميل وزن الجسم على معصمين باردين.", "safetyEn": "Tendons adapt more slowly than muscles. Progress resistance very gradually, keep the movement slow and controlled, and never train through tendon or joint pain. Rest at least 48 hours before loading the same tendon hard again.", "safetyAr": "الأوتار تتكيف ببطء أكبر من العضلات. زد المقاومة تدريجيًا جدًا، وحافظ على حركة بطيئة ومتحكم بها، ولا تتمرن أبدًا رغم ألم الوتر أو المفصل. ارتاح 48 ساعة على الأقل قبل تحميل نفس الوتر بقوة من جديد.", "isTendon": true, "isCustom": false, "favorite": false}], "programDays": [{"dayOfWeek": 1, "titleEn": "Push", "titleAr": "دفع", "type": "WORKOUT"}, {"dayOfWeek": 2, "titleEn": "Pull", "titleAr": "سحب", "type": "WORKOUT"}, {"dayOfWeek": 3, "titleEn": "Recovery", "titleAr": "استشفاء", "type": "RECOVERY"}, {"dayOfWeek": 4, "titleEn": "Legs", "titleAr": "رجلين", "type": "WORKOUT"}, {"dayOfWeek": 5, "titleEn": "Upper Body", "titleAr": "الجزء العلوي", "type": "WORKOUT"}, {"dayOfWeek": 6, "titleEn": "Grip & Mobility", "titleAr": "قبضة ومرونة", "type": "OPTIONAL"}, {"dayOfWeek": 7, "titleEn": "Rest", "titleAr": "راحة", "type": "REST"}], "programExercises": [{"dayOfWeek": 1, "exerciseId": "bench_press", "sets": 3, "repsText": "8-12", "restSec": 120}, {"dayOfWeek": 1, "exerciseId": "incline_db_press", "sets": 3, "repsText": "10", "restSec": 90}, {"dayOfWeek": 1, "exerciseId": "shoulder_press", "sets": 2, "repsText": "10", "restSec": 90}, {"dayOfWeek": 1, "exerciseId": "lateral_raises", "sets": 2, "repsText": "12-15", "restSec": 60}, {"dayOfWeek": 1, "exerciseId": "triceps_pushdown", "sets": 2, "repsText": "12", "restSec": 60}, {"dayOfWeek": 2, "exerciseId": "lat_pulldown", "sets": 3, "repsText": "10", "restSec": 90}, {"dayOfWeek": 2, "exerciseId": "seated_cable_row", "sets": 3, "repsText": "10", "restSec": 90}, {"dayOfWeek": 2, "exerciseId": "face_pull", "sets": 2, "repsText": "15", "restSec": 60}, {"dayOfWeek": 2, "exerciseId": "hammer_curl", "sets": 2, "repsText": "12", "restSec": 60}, {"dayOfWeek": 2, "exerciseId": "wrist_extension", "sets": 2, "repsText": "15", "restSec": 45}, {"dayOfWeek": 3, "exerciseId": "light_walking", "sets": 1, "repsText": "15-20 min", "restSec": 0}, {"dayOfWeek": 3, "exerciseId": "shoulder_mobility", "sets": 1, "repsText": "2-3 min", "restSec": 0}, {"dayOfWeek": 3, "exerciseId": "wrist_mobility", "sets": 1, "repsText": "2-3 min", "restSec": 0}, {"dayOfWeek": 4, "exerciseId": "squat", "sets": 3, "repsText": "10", "restSec": 120}, {"dayOfWeek": 4, "exerciseId": "leg_press", "sets": 2, "repsText": "12", "restSec": 90}, {"dayOfWeek": 4, "exerciseId": "leg_curl", "sets": 2, "repsText": "12", "restSec": 60}, {"dayOfWeek": 4, "exerciseId": "calf_raises", "sets": 3, "repsText": "12", "restSec": 60}, {"dayOfWeek": 4, "exerciseId": "wall_sit", "sets": 2, "repsText": "20 sec", "restSec": 60}, {"dayOfWeek": 5, "exerciseId": "incline_chest_press", "sets": 3, "repsText": "10", "restSec": 90}, {"dayOfWeek": 5, "exerciseId": "chest_supported_row", "sets": 3, "repsText": "10", "restSec": 90}, {"dayOfWeek": 5, "exerciseId": "lat_pulldown", "sets": 2, "repsText": "12", "restSec": 90}, {"dayOfWeek": 5, "exerciseId": "lateral_raises", "sets": 2, "repsText": "15", "restSec": 60}, {"dayOfWeek": 5, "exerciseId": "biceps_curl", "sets": 2, "repsText": "12", "restSec": 60}, {"dayOfWeek": 5, "exerciseId": "triceps_extension", "sets": 2, "repsText": "12", "restSec": 60}, {"dayOfWeek": 6, "exerciseId": "wrist_curls", "sets": 2, "repsText": "15", "restSec": 45}, {"dayOfWeek": 6, "exerciseId": "wrist_extension", "sets": 2, "repsText": "15", "restSec": 45}, {"dayOfWeek": 6, "exerciseId": "pronation_supination", "sets": 2, "repsText": "12", "restSec": 45}, {"dayOfWeek": 6, "exerciseId": "shoulder_mobility", "sets": 1, "repsText": "2-3 min", "restSec": 0}], "strings": {"en": {"app_name": "NG7 FITNESS", "tagline": "Train Smarter. Build Strength.", "get_started": "Get Started", "welcome_desc": "Your strength, grip and tendon training — planned, tracked and progressing, in Arabic and English.", "your_name": "Your name", "language": "Language", "units": "Units", "experience": "Experience", "beginner": "Beginner", "intermediate": "Intermediate", "advanced": "Advanced", "goal": "Primary goal", "goal_strength": "Strength", "goal_muscle": "Muscle", "goal_boxing": "Boxing speed", "goal_health": "Health", "home": "Home", "workouts": "Workouts", "progress": "Progress", "profile": "Profile", "hey": "Hey", "ready": "Ready to build real strength?", "weekly_progress": "Weekly Progress", "workouts_done": "workouts done", "todays_plan": "Today's Plan", "start_workout": "Start Workout", "continue_workout": "Continue Workout", "view_day": "View day", "rest_day": "Rest day — recovery is training too.", "recovery_day": "Recovery day — light and easy.", "activity": "Your Activity", "sessions_week": "Sessions this week", "minutes_week": "Minutes this week", "sets_week": "Sets this week", "insights": "Progress Insights", "no_data_yet": "No workouts recorded yet. Your first session will appear here — every champion started with day one.", "weekly_goal": "Weekly goal", "tendon_grip": "Tendon & Grip Training", "tendon_grip_desc": "Slow, progressive loading for wrists, forearms and grip.", "this_week": "This week", "previous_week": "Previous week", "next_week": "Next week", "not_started": "Not Started", "in_progress": "In Progress", "completed": "Completed", "rest": "Rest", "recovery": "Recovery", "optional": "Optional", "missed": "Missed", "exercises": "Exercises", "sets": "sets", "reps": "reps", "watch_video": "Watch Exercise Video", "target_muscles": "Target muscles", "equipment": "Equipment", "instructions": "How to perform", "mistakes": "Common mistakes", "safety": "Safety", "rest_time": "Rest", "seconds": "sec", "favorite": "Favorite", "edit": "Edit", "save": "Save", "cancel": "Cancel", "delete": "Delete", "add_exercise": "Add exercise", "replace": "Replace", "remove": "Remove", "custom_exercise": "Create custom exercise", "exercise_name_en": "Name (English)", "exercise_name_ar": "Name (Arabic)", "muscle_group": "Muscle group", "rename_day": "Rename day / change type", "day_title_en": "Day title (English)", "day_title_ar": "Day title (Arabic)", "day_type": "Day type", "type_workout": "Workout", "type_recovery": "Recovery", "type_optional": "Optional", "type_rest": "Rest", "reset_plan": "Reset plan to default", "reset_plan_confirm": "Reset the weekly plan to the NG7 default? Your workout history stays.", "move_up": "Move up", "move_down": "Move down", "live_workout": "Live Workout", "pause": "Pause", "resume": "Resume", "finish": "Finish workout", "finish_confirm": "Finish this workout and mark the day completed?", "set": "Set", "weight": "Weight", "add_set": "Add set", "skip_exercise": "Skip exercise", "skipped": "Skipped", "notes": "Notes", "session_notes": "Session notes", "rest_timer": "Rest Timer", "custom": "Custom", "reset": "Reset", "skip": "Skip", "daily_progress": "Day progress", "workout_complete": "Workout complete!", "great_job": "Great job. Consistency beats intensity — you showed up and finished.", "new_pr": "New personal record!", "weekly_goal_reached": "Weekly goal reached. Strong week!", "summary": "Workout Summary", "completed_workouts": "Completed", "incomplete_workouts": "Incomplete", "total_exercises": "Exercises", "total_sets": "Sets", "total_duration": "Duration", "most_trained": "Most trained", "muscle_focus": "Muscle Focus", "personal_records": "Personal Records", "best_weight": "Best weight", "no_records": "No records yet — finish a workout with logged weights and your PRs will appear here.", "week": "Week", "month": "Month", "year": "Year", "all": "All", "strength_chart": "Top weight over time", "settings": "Settings", "notifications": "Workout reminders", "reminder_time": "Reminder time", "reminder_days": "Reminder days", "test_notification": "Send test notification", "rest_default": "Default rest timer", "vibration": "Vibration", "sound": "Sound", "haptics": "Haptic feedback", "export_data": "Export data (JSON)", "delete_data": "Delete all data", "delete_confirm": "Delete ALL workout history, plan edits and settings? This cannot be undone.", "export_done": "Export saved.", "version": "NG7 FITNESS v1.0 — Train Smarter. Build Strength.", "minutes": "min", "optional_session": "Optional light session", "est_duration": "Est. duration", "encourage_1": "Small steps every week build real strength.", "encourage_2": "Rest days are where muscles repair and grow.", "encourage_3": "Technique first, weight second — always.", "encourage_4": "You do not need a perfect week, just a consistent one.", "encourage_5": "Strong tendons, strong grip, strong punches.", "encourage_6": "Show up today; future you says thanks.", "encourage_7": "Progress is progress, even when it is slow.", "reminder_title": "NG7 FITNESS", "reminder_body": "Time for today's workout. Small steps, real strength.", "rest_done_title": "Rest finished", "rest_done_body": "Next set — you have got this.", "test_notif_body": "Notifications work. See you at the gym.", "library": "Exercise library", "search": "Search exercises", "progression": "Progression", "tendon_progression": "Add a little resistance only when the current level feels easy and pain-free for two sessions in a row. Slow tempo (2-3 seconds each way) and full control matter more than weight.", "pick_exercise": "Pick an exercise", "kg": "kg", "lb": "lb", "install_app": "Install app", "import_data": "Import backup (JSON)", "notif_permission": "Notification permission", "enable_notifications": "Enable notifications", "reminder_limit": "Reminders fire while the app is open or installed and recently used; browsers cannot guarantee exact background reminders.", "all_exercises": "All exercises", "back": "Back", "done": "Done", "today": "Today", "duration": "Duration", "edit_plan_hint": "Tap Edit to rename the day, change its type, and add, remove, replace or reorder exercises.", "import_done": "Backup imported.", "import_error": "Could not import that file.", "confirm": "Confirm", "add": "Add", "estimated": "Estimated", "level": "All levels", "about_workout": "About this workout", "about_push": "Build chest, shoulder and triceps strength with pressing movements.", "about_pull": "Build back strength, biceps and forearm capacity with pulling movements.", "about_recovery": "Light movement and mobility so your body repairs and grows.", "about_legs": "Maintain balanced lower-body strength for power and speed.", "about_upper": "Balanced upper-body session combining pushing and pulling.", "about_grip": "Optional light grip and mobility work that must not interfere with recovery.", "about_rest": "Complete recovery. Rest is where progress happens.", "open_video_note": "Opens a YouTube search for this exact exercise.", "all_time": "All", "celebrate_text": "Great work — another step stronger. Rest well and come back ready.", "common_mistakes": "Common mistakes", "consistency": "Consistency", "create_custom": "Create custom exercise", "custom_seconds": "Custom seconds", "data_local": "All data stays on this device. Export a backup to keep it safe.", "day_name_ar": "Day name (Arabic)", "day_name_en": "Day name (English)", "delete_data_text": "This deletes your plan edits, history and settings on this device. Export a backup first if you want to keep them.", "delete_exercise": "Delete exercise", "deleted": "Deleted", "exercises_done": "Exercises done", "exported": "Backup exported", "finish_text": "Finish this workout and mark the day completed?", "finish_workout": "Finish workout", "goal_general": "General fitness", "great": "Great", "group_arms": "Arms", "group_back": "Back", "group_cardio": "Cardio", "group_chest": "Chest", "group_custom": "Custom", "group_grip": "Grip & forearms", "group_legs": "Legs", "group_mobility": "Mobility", "group_shoulders": "Shoulders", "hello": "Hello", "how_to": "How to perform", "incomplete": "Incomplete", "mark_complete": "Mark set complete", "minutes_short": "min", "motivation_1": "Your first workout starts your story. One session at a time.", "motivation_2": "Strong, controlled reps. You have got this.", "motivation_3": "Every session counts — including recovery days. Progress is built, not rushed.", "name_required": "Enter an exercise name", "need_two_sessions": "Log this exercise in two sessions to see the trend.", "no_account": "No account needed. Your data stays on your device.", "notes_hint": "How did it feel? Anything to remember?", "notif_denied": "Notifications are blocked. Allow them in browser/site settings.", "notif_unsupported": "Notifications are not supported in this browser.", "preferences": "Preferences", "primary_goal": "Primary goal", "progress_insights": "Progress insights", "progress_sub": "Your real recorded training", "progression_text": "When you reach the top of the rep range on every set with clean form, add a small amount of weight next time (about 1–2.5 kg) or one extra rep. Small steps, every week.", "remove_set": "Remove set", "reset_plan_text": "Restore the default weekly program? Your workout history stays.", "rest_day_text": "Rest is where progress happens. Sleep well, eat well, come back stronger.", "rest_done": "Rest complete", "rest_seconds": "Rest (seconds)", "resume_exercise": "Resume exercise", "safety_generic": "Warm up first, use controlled form, and stop if you feel sharp joint pain. Progress gradually.", "saved": "Saved", "session_time": "Session time", "sets_done": "Sets done", "strength_progress": "Strength progress", "tendon_grip_sub": "Wrist, forearm and grip strength with safe progression", "tendon_safety": "Tendons adapt more slowly than muscles. Progress gradually, keep reps controlled, and never train through tendon or joint pain. Leave at least 48 hours before loading the same tendon hard again.", "test_notification_body": "Notifications work. You are ready to train.", "test_sent": "Test notification sent", "total_sessions": "total sessions", "training_time": "Training time", "weekly_goal_hit": "Weekly goal reached — excellent consistency!", "weekly_plan": "Your editable weekly program", "weekly_summary": "Summary", "welcome_text": "Train smarter, build real strength, and track every step.", "workout": "Workout", "workout_reminders": "Workout reminders", "workouts_completed": "workouts completed", "your_data": "Your data", "replace_exercise": "Replace exercise"}, "ar": {"app_name": "NG7 FITNESS", "tagline": "تدرّب بذكاء. ابنِ قوتك.", "get_started": "ابدأ الآن", "welcome_desc": "تدريب القوة والقبضة والأوتار — مخطط ومتابَع ويتقدم، بالعربية والإنجليزية.", "your_name": "اسمك", "language": "اللغة", "units": "الوحدات", "experience": "الخبرة", "beginner": "مبتدئ", "intermediate": "متوسط", "advanced": "متقدم", "goal": "الهدف الأساسي", "goal_strength": "قوة", "goal_muscle": "عضلات", "goal_boxing": "سرعة بوكس", "goal_health": "صحة", "home": "الرئيسية", "workouts": "التمارين", "progress": "التقدم", "profile": "حسابي", "hey": "أهلًا", "ready": "جاهز تبني قوة حقيقية؟", "weekly_progress": "تقدم الأسبوع", "workouts_done": "تمرين منجز", "todays_plan": "خطة اليوم", "start_workout": "ابدأ التمرين", "continue_workout": "أكمل التمرين", "view_day": "عرض اليوم", "rest_day": "يوم راحة — الاستشفاء جزء من التدريب.", "recovery_day": "يوم استشفاء — خفيف وسهل.", "activity": "نشاطك", "sessions_week": "جلسات هذا الأسبوع", "minutes_week": "دقائق هذا الأسبوع", "sets_week": "مجموعات هذا الأسبوع", "insights": "رؤى التقدم", "no_data_yet": "لا توجد تمارين مسجلة بعد. جلستك الأولى ستظهر هنا — كل بطل بدأ بيوم أول.", "weekly_goal": "هدف الأسبوع", "tendon_grip": "تدريب الأوتار والقبضة", "tendon_grip_desc": "تحميل بطيء ومتدرج للمعصم والساعد والقبضة.", "this_week": "هذا الأسبوع", "previous_week": "الأسبوع السابق", "next_week": "الأسبوع التالي", "not_started": "لم يبدأ", "in_progress": "قيد التنفيذ", "completed": "مكتمل", "rest": "راحة", "recovery": "استشفاء", "optional": "اختياري", "missed": "فائت", "exercises": "التمارين", "sets": "مجموعات", "reps": "تكرار", "watch_video": "مشاهدة فيديو التمرين", "target_muscles": "العضلات المستهدفة", "equipment": "المعدات", "instructions": "طريقة الأداء", "mistakes": "أخطاء شائعة", "safety": "السلامة", "rest_time": "الراحة", "seconds": "ث", "favorite": "المفضلة", "edit": "تعديل", "save": "حفظ", "cancel": "إلغاء", "delete": "حذف", "add_exercise": "إضافة تمرين", "replace": "استبدال", "remove": "إزالة", "custom_exercise": "إنشاء تمرين مخصص", "exercise_name_en": "الاسم (إنجليزي)", "exercise_name_ar": "الاسم (عربي)", "muscle_group": "مجموعة العضلات", "rename_day": "تسمية اليوم / تغيير النوع", "day_title_en": "عنوان اليوم (إنجليزي)", "day_title_ar": "عنوان اليوم (عربي)", "day_type": "نوع اليوم", "type_workout": "تمرين", "type_recovery": "استشفاء", "type_optional": "اختياري", "type_rest": "راحة", "reset_plan": "إعادة الخطة للافتراضي", "reset_plan_confirm": "إعادة الخطة الأسبوعية لافتراضي NG7؟ سجل تمارينك يبقى.", "move_up": "نقل للأعلى", "move_down": "نقل للأسفل", "live_workout": "تمرين مباشر", "pause": "إيقاف مؤقت", "resume": "استئناف", "finish": "إنهاء التمرين", "finish_confirm": "إنهاء هذا التمرين واعتبار اليوم مكتملًا؟", "set": "مجموعة", "weight": "الوزن", "add_set": "إضافة مجموعة", "skip_exercise": "تخطي التمرين", "skipped": "تم تخطيه", "notes": "ملاحظات", "session_notes": "ملاحظات الجلسة", "rest_timer": "مؤقت الراحة", "custom": "مخصص", "reset": "تصفير", "skip": "تخطي", "daily_progress": "تقدم اليوم", "workout_complete": "اكتمل التمرين!", "great_job": "عمل رائع. الاستمرارية أهم من الشدة — حضرت وأنهيت.", "new_pr": "رقم قياسي شخصي جديد!", "weekly_goal_reached": "حققت هدف الأسبوع. أسبوع قوي!", "summary": "ملخص التمرين", "completed_workouts": "مكتمل", "incomplete_workouts": "غير مكتمل", "total_exercises": "تمارين", "total_sets": "مجموعات", "total_duration": "المدة", "most_trained": "الأكثر تدريبًا", "muscle_focus": "تركيز العضلات", "personal_records": "الأرقام القياسية", "best_weight": "أفضل وزن", "no_records": "لا أرقام بعد — أنهِ تمرينًا بأوزان مسجلة وستظهر أرقامك هنا.", "week": "أسبوع", "month": "شهر", "year": "سنة", "all": "الكل", "strength_chart": "أعلى وزن عبر الوقت", "settings": "الإعدادات", "notifications": "تذكيرات التمرين", "reminder_time": "وقت التذكير", "reminder_days": "أيام التذكير", "test_notification": "إرسال إشعار تجريبي", "rest_default": "مؤقت الراحة الافتراضي", "vibration": "الاهتزاز", "sound": "الصوت", "haptics": "الاهتزاز اللمسي", "export_data": "تصدير البيانات (JSON)", "delete_data": "حذف كل البيانات", "delete_confirm": "حذف كل سجل التمارين وتعديلات الخطة والإعدادات؟ لا يمكن التراجع.", "export_done": "تم حفظ التصدير.", "version": "NG7 FITNESS v1.0 — تدرّب بذكاء. ابنِ قوتك.", "minutes": "دقيقة", "optional_session": "جلسة خفيفة اختيارية", "est_duration": "المدة التقريبية", "encourage_1": "خطوات صغيرة كل أسبوع تبني قوة حقيقية.", "encourage_2": "أيام الراحة هي وقت إصلاح العضلات ونموها.", "encourage_3": "الحركة الصح أولًا، والوزن ثانيًا — دائمًا.", "encourage_4": "لا تحتاج أسبوعًا مثاليًا، فقط أسبوعًا مستمرًا.", "encourage_5": "أوتار قوية، قبضة قوية، لكمات قوية.", "encourage_6": "احضر اليوم؛ نفسك في المستقبل تشكرك.", "encourage_7": "التقدم تقدم، حتى لو كان بطيئًا.", "reminder_title": "NG7 FITNESS", "reminder_body": "حان وقت تمرين اليوم. خطوات صغيرة، قوة حقيقية.", "rest_done_title": "انتهت الراحة", "rest_done_body": "المجموعة التالية — أنت قدها.", "test_notif_body": "الإشعارات تعمل. نراك في النادي.", "library": "مكتبة التمارين", "search": "ابحث عن تمرين", "progression": "التدرج", "tendon_progression": "زد المقاومة قليلًا فقط عندما يصبح المستوى الحالي سهلًا وبدون ألم لجلستين متتاليتين. الإيقاع البطيء (2-3 ثوانٍ في كل اتجاه) والتحكم الكامل أهم من الوزن.", "pick_exercise": "اختر تمرينًا", "kg": "كغ", "lb": "رطل", "install_app": "تثبيت التطبيق", "import_data": "استيراد نسخة احتياطية (JSON)", "notif_permission": "إذن الإشعارات", "enable_notifications": "تفعيل الإشعارات", "reminder_limit": "تصل التذكيرات أثناء فتح التطبيق أو بعد تثبيته واستخدامه مؤخرًا؛ المتصفحات لا تضمن تذكيرات خلفية دقيقة.", "all_exercises": "كل التمارين", "back": "رجوع", "done": "تم", "today": "اليوم", "duration": "المدة", "edit_plan_hint": "اضغط تعديل لتسمية اليوم وتغيير نوعه وإضافة أو إزالة أو استبدال أو إعادة ترتيب التمارين.", "import_done": "تم استيراد النسخة الاحتياطية.", "import_error": "تعذر استيراد هذا الملف.", "confirm": "تأكيد", "add": "إضافة", "estimated": "تقريبي", "level": "كل المستويات", "about_workout": "عن هذا التمرين", "about_push": "ابنِ قوة الصدر والكتف والترايسبس بحركات الدفع.", "about_pull": "ابنِ قوة الظهر والبايسبس والساعد بحركات السحب.", "about_recovery": "حركة خفيفة ومرونة حتى يصلح جسمك نفسه وينمو.", "about_legs": "حافظ على قوة متوازنة للجزء السفلي من أجل القوة والسرعة.", "about_upper": "جلسة متوازنة للجزء العلوي تجمع الدفع والسحب.", "about_grip": "عمل خفيف اختياري للقبضة والمرونة لا يتعارض مع الاستشفاء.", "about_rest": "استشفاء كامل. الراحة هي وقت حدوث التقدم.", "open_video_note": "يفتح بحث يوتيوب عن هذا التمرين بالضبط.", "all_time": "الكل", "celebrate_text": "عمل رائع — خطوة أخرى نحو القوة. ارتاح جيدًا وعد مستعدًا.", "common_mistakes": "أخطاء شائعة", "consistency": "الاستمرارية", "create_custom": "إنشاء تمرين مخصص", "custom_seconds": "ثوانٍ مخصصة", "data_local": "كل البيانات تبقى على هذا الجهاز. صدّر نسخة احتياطية لحفظها.", "day_name_ar": "اسم اليوم (عربي)", "day_name_en": "اسم اليوم (إنجليزي)", "delete_data_text": "سيحذف هذا تعديلات خطتك وسجلك وإعداداتك على هذا الجهاز. صدّر نسخة احتياطية أولًا إن أردت الاحتفاظ بها.", "delete_exercise": "حذف التمرين", "deleted": "تم الحذف", "exercises_done": "تمارين منجزة", "exported": "تم تصدير النسخة الاحتياطية", "finish_text": "إنهاء هذا التمرين ووضع علامة اكتمال على اليوم؟", "finish_workout": "إنهاء التمرين", "goal_general": "لياقة عامة", "great": "رائع", "group_arms": "الذراعان", "group_back": "الظهر", "group_cardio": "كارديو", "group_chest": "الصدر", "group_custom": "مخصص", "group_grip": "القبضة والساعد", "group_legs": "الرجلان", "group_mobility": "المرونة", "group_shoulders": "الكتفان", "hello": "مرحبًا", "how_to": "طريقة التنفيذ", "incomplete": "غير مكتمل", "mark_complete": "وضع علامة إكمال المجموعة", "minutes_short": "دقيقة", "motivation_1": "تمرينك الأول يبدأ قصتك. جلسة واحدة في كل مرة.", "motivation_2": "تكرارات قوية ومتحكم بها. أنت قادر على هذا.", "motivation_3": "كل جلسة مهمة — بما فيها أيام الاستشفاء. التقدم يُبنى ولا يُستعجل.", "name_required": "أدخل اسم التمرين", "need_two_sessions": "سجّل هذا التمرين في جلستين لرؤية الاتجاه.", "no_account": "لا حاجة لحساب. بياناتك تبقى على جهازك.", "notes_hint": "كيف كان شعورك؟ أي شيء تريد تذكره؟", "notif_denied": "الإشعارات محظورة. اسمح بها في إعدادات المتصفح/الموقع.", "notif_unsupported": "الإشعارات غير مدعومة في هذا المتصفح.", "preferences": "التفضيلات", "primary_goal": "الهدف الأساسي", "progress_insights": "رؤى التقدم", "progress_sub": "تدريبك المسجل الحقيقي", "progression_text": "عندما تصل إلى أعلى نطاق التكرارات في كل مجموعة بشكل نظيف، أضف وزنًا صغيرًا في المرة القادمة (حوالي 1–2.5 كغ) أو تكرارًا إضافيًا. خطوات صغيرة كل أسبوع.", "remove_set": "إزالة مجموعة", "reset_plan_text": "استعادة البرنامج الأسبوعي الافتراضي؟ سجل تمرينك يبقى.", "rest_day_text": "الراحة هي وقت حدوث التقدم. نم جيدًا وكل جيدًا وعد أقوى.", "rest_done": "انتهت الراحة", "rest_seconds": "الراحة (ثوانٍ)", "resume_exercise": "استئناف التمرين", "safety_generic": "سخّن أولًا، واستخدم شكلًا متحكمًا به، وتوقف إذا شعرت بألم حاد في المفصل. تقدم تدريجيًا.", "saved": "تم الحفظ", "session_time": "وقت الجلسة", "sets_done": "مجموعات منجزة", "strength_progress": "تقدم القوة", "tendon_grip_sub": "قوة المعصم والساعد والقبضة بتقدم آمن", "tendon_safety": "الأوتار تتكيف أبطأ من العضلات. تقدم تدريجيًا، وحافظ على تكرارات متحكم بها، ولا تتدرب أبدًا رغم ألم الوتر أو المفصل. اترك 48 ساعة على الأقل قبل تحميل الوتر نفسه بقوة مجددًا.", "test_notification_body": "الإشعارات تعمل. أنت مستعد للتدريب.", "test_sent": "تم إرسال إشعار الاختبار", "total_sessions": "جلسات إجمالية", "training_time": "وقت التدريب", "weekly_goal_hit": "تم تحقيق الهدف الأسبوعي — استمرارية ممتازة!", "weekly_plan": "برنامجك الأسبوعي القابل للتعديل", "weekly_summary": "الملخص", "welcome_text": "تدرّب بذكاء، وابنِ قوة حقيقية، وتابع كل خطوة.", "workout": "تمرين", "workout_reminders": "تذكيرات التمرين", "workouts_completed": "تمارين مكتملة", "your_data": "بياناتك", "replace_exercise": "استبدال تمرين"}}};
+const LS_KEY = "ng7fitness_v1";
+const GROUP_COLORS = {Chest:"#438BFF",Back:"#765BFF",Shoulders:"#8BD8FF",Arms:"#58D9A5",
+  Legs:"#FF9F43",Grip:"#FFD166",Mobility:"#B9A8FF",Cardio:"#FF6B7A",Custom:"#A9BBD8"};
+const GROUP_ICONS = {Chest:"🏋️",Back:"🧲",Shoulders:"🔺",Arms:"💪",Legs:"🦵",
+  Grip:"✊",Mobility:"🧘",Cardio:"🚶",Custom:"⭐"};
+
+function defaultPrefs(){return{onboarded:false,name:"",language:"en",units:"kg",
+  experience:"beginner",goal:"strength",notifications:false,reminderHour:17,reminderMinute:30,
+  reminderDays:[1,2,4,5],restDefaultSec:90,vibration:true,sound:true,haptics:true,weeklyGoal:4};}
+function seedState(){
+  return {version:1,prefs:defaultPrefs(),
+    exercises:JSON.parse(JSON.stringify(DATA.exercises)),
+    programDays:JSON.parse(JSON.stringify(DATA.programDays)),
+    programExercises:DATA.programExercises.map((p,i)=>({id:"pe"+i,...p,sortOrder:i})),
+    sessions:{}};
+}
+let state;
+try{ state = JSON.parse(localStorage.getItem(LS_KEY)) || seedState(); }
+catch(e){ state = seedState(); }
+if(!state.prefs) state = seedState();
+function save(){ try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){} }
+
+const ui = {view:"home",date:null,exerciseId:null,from:"home",weekOffset:0,
+  progressRange:"week",prExercise:null,editDay:false,ob:null,search:"",pickerFor:null};
+let deferredInstall = null;
+window.addEventListener("beforeinstallprompt",(e)=>{e.preventDefault();deferredInstall=e;render();});
+
+/* ---------- i18n / helpers ---------- */
+const lang = ()=>state.prefs.language;
+const t = (k)=> (DATA.strings[lang()] && DATA.strings[lang()][k]) || DATA.strings.en[k] || k;
+const esc = (s)=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const exName = (e)=> lang()==="ar" ? e.nameAr : e.nameEn;
+const exSub  = (e)=> lang()==="ar" ? e.nameEn : e.nameAr;
+const dayTitle = (d)=> lang()==="ar" ? d.titleAr : d.titleEn;
+const groupName = (g)=> t("group_"+g.toLowerCase()) !== "group_"+g.toLowerCase() ? t("group_"+g.toLowerCase()) : g;
+function videoUrl(e){return "https://www.youtube.com/results?search_query="+
+  encodeURIComponent(e.nameEn+" proper form").replace(/%20/g,"+");}
+function toast(msg){const el=document.getElementById("toast");el.textContent=msg;
+  el.classList.add("show");clearTimeout(toast._h);toast._h=setTimeout(()=>el.classList.remove("show"),2600);}
+function buzz(p){ if(state.prefs.vibration && navigator.vibrate) navigator.vibrate(p); }
+function beep(){ if(!state.prefs.sound) return;
+  try{const ctx=beep._c||(beep._c=new (window.AudioContext||window.webkitAudioContext)());
+    [880,1174,1568].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();
+      o.frequency.value=f;o.type="sine";g.gain.value=.18;o.connect(g);g.connect(ctx.destination);
+      o.start(ctx.currentTime+i*.16);o.stop(ctx.currentTime+i*.16+.15);});}catch(e){} }
+
+/* ---------- dates ---------- */
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const todayIso=()=>iso(new Date());
+function parseIso(s){const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c);}
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x;}
+function dowMon(d){return ((d.getDay()+6)%7)+1;} // Mon=1..Sun=7
+function mondayOf(d){return addDays(d,-(dowMon(d)-1));}
+function fmtDate(s){return parseIso(s).toLocaleDateString(lang()==="ar"?"ar":"en-GB",
+  {weekday:"long",day:"numeric",month:"long",year:"numeric"});}
+function fmtShort(s){return parseIso(s).toLocaleDateString(lang()==="ar"?"ar":"en-GB",{day:"numeric",month:"short"});}
+function fmtDur(sec){sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+  return h? h+":"+pad(m)+":"+pad(s) : m+":"+pad(s);}
+function fmtDurLong(sec){const m=Math.round(sec/60);return m>=60? Math.floor(m/60)+"h "+(m%60)+"m" : m+" "+t("minutes_short");}
+const DAY_NAMES={en:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+  ar:["الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"]};
+const DAY_SHORT={en:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+  ar:["اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت","أحد"]};
+
+/* ---------- program / sessions ---------- */
+const exerciseById=id=>state.exercises.find(e=>e.id===id);
+const programDay=dow=>state.programDays.find(d=>d.dayOfWeek===dow);
+function programItems(dow){return state.programExercises.filter(p=>p.dayOfWeek===dow)
+  .sort((a,b)=>a.sortOrder-b.sortOrder);}
+function sessionFor(dateIso){return state.sessions[dateIso]||null;}
+function dayStatus(dateIso){
+  const dow=dowMon(parseIso(dateIso)), pd=programDay(dow), s=sessionFor(dateIso);
+  if(s&&s.status==="COMPLETED")return{key:"completed",color:"green"};
+  if(s&&s.status==="IN_PROGRESS")return{key:"in_progress",color:"blue"};
+  if(pd&&(pd.type==="REST"||pd.type==="RECOVERY"))return{key:pd.type==="REST"?"rest":"recovery",color:"purple"};
+  if(dateIso<todayIso()&&pd&&pd.type==="WORKOUT")return{key:"missed",color:"orange"};
+  return{key:"not_started",color:"grey"};
+}
+function completionPct(dateIso){
+  const s=sessionFor(dateIso);
+  if(s){const sets=s.items.filter(i=>!i.skipped).flatMap(i=>i.sets);
+    if(!sets.length)return s.status==="COMPLETED"?100:0;
+    return Math.round(100*sets.filter(x=>x.done).length/sets.length);}
+  const items=programItems(dowMon(parseIso(dateIso)));
+  return items.length?0:(programDay(dowMon(parseIso(dateIso)))?.type==="REST"?100:0);
+}
+function lastSet(exId){
+  const dates=Object.keys(state.sessions).sort().reverse();
+  for(const d of dates){const s=state.sessions[d];
+    const item=s.items.find(i=>i.exerciseId===exId);
+    if(item){const done=[...item.sets].reverse().find(x=>x.done&&(x.weightKg>0||x.reps>0));
+      if(done)return done;}}
+  return null;
+}
+function ensureSession(dateIso){
+  let s=sessionFor(dateIso);
+  if(s)return s;
+  const dow=dowMon(parseIso(dateIso));
+  s={date:dateIso,status:"IN_PROGRESS",startedAt:Date.now(),finishedAt:null,
+     durationSec:0,runningSince:Date.now(),notes:"",
+     items:programItems(dow).map(p=>{
+       const last=lastSet(p.exerciseId);
+       const repsNum=parseInt(p.repsText)||10;
+       return{exerciseId:p.exerciseId,skipped:false,
+         sets:Array.from({length:p.sets},()=>({weightKg:last?last.weightKg:0,
+           reps:last?last.reps:repsNum,done:false}))};})};
+  state.sessions[dateIso]=s;save();return s;
+}
+function sessionElapsed(s){
+  return s.durationSec + (s.runningSince? Math.floor((Date.now()-s.runningSince)/1000):0);
+}
+function completedSessions(){return Object.values(state.sessions).filter(s=>s.status==="COMPLETED");}
+function weekDates(offset){const mon=addDays(mondayOf(new Date()),offset*7);
+  return Array.from({length:7},(_,i)=>iso(addDays(mon,i)));}
+function weekProgress(offset=0){
+  const dates=weekDates(offset);
+  const planned=dates.filter(d=>{const pd=programDay(dowMon(parseIso(d)));
+    return pd&&(pd.type==="WORKOUT"||pd.type==="OPTIONAL");});
+  const done=planned.filter(d=>sessionFor(d)?.status==="COMPLETED").length;
+  return{done,planned:planned.length,pct:planned.length?Math.round(100*done/planned.length):0,dates};
+}
+function rangeStart(range){
+  const now=new Date();
+  if(range==="week")return iso(mondayOf(now));
+  if(range==="month")return iso(addDays(now,-29));
+  if(range==="year")return iso(addDays(now,-364));
+  return "0000-01-01";
+}
+function statsFor(range){
+  const from=rangeStart(range);
+  const inRange=Object.values(state.sessions).filter(s=>s.date>=from);
+  const done=inRange.filter(s=>s.status==="COMPLETED");
+  let sets=0,exercises=0;const muscle={};
+  inRange.forEach(s=>s.items.forEach(i=>{if(i.skipped)return;
+    const d=i.sets.filter(x=>x.done).length;
+    if(d>0){exercises++;sets+=d;const g=exerciseById(i.exerciseId)?.muscleGroup||"Custom";
+      muscle[g]=(muscle[g]||0)+d;}}));
+  const incomplete=inRange.filter(s=>s.status!=="COMPLETED").length;
+  const duration=done.reduce((a,s)=>a+(s.durationSec||0),0);
+  const most=Object.entries(muscle).sort((a,b)=>b[1]-a[1])[0];
+  return{done:done.length,incomplete,sets,exercises,duration,muscle,
+    mostTrained:most?most[0]:null,sessions:inRange};
+}
+function personalRecords(){
+  const map={};
+  Object.values(state.sessions).forEach(s=>s.items.forEach(i=>{
+    i.sets.forEach(x=>{if(!x.done||x.weightKg<=0)return;
+      const cur=map[i.exerciseId];
+      if(!cur||x.weightKg>cur.weightKg||(x.weightKg===cur.weightKg&&x.reps>cur.reps))
+        map[i.exerciseId]={exerciseId:i.exerciseId,weightKg:x.weightKg,reps:x.reps,date:s.date};});}));
+  return Object.values(map).sort((a,b)=>b.weightKg-a.weightKg);
+}
+function weightHistory(exId){
+  const byDate={};
+  Object.values(state.sessions).forEach(s=>{const item=s.items.find(i=>i.exerciseId===exId);
+    if(!item)return;const top=Math.max(0,...item.sets.filter(x=>x.done).map(x=>x.weightKg));
+    if(top>0)byDate[s.date]=Math.max(byDate[s.date]||0,top);});
+  return Object.entries(byDate).sort().map(([date,kg])=>({date,kg}));
+}
+const toDisplay=kg=>state.prefs.units==="lb"?Math.round(kg*2.20462*2)/2:kg;
+const fromDisplay=v=>state.prefs.units==="lb"?Math.round(v/2.20462*100)/100:v;
+const unitLbl=()=>state.prefs.units==="lb"?t("lb"):t("kg");
+function estMinutes(dow){const items=programItems(dow);
+  const sec=items.reduce((a,p)=>a+p.sets*(45+p.restSec),0);
+  return Math.max(10,Math.round(sec/60/5)*5);}
+
+/* ---------- notifications ---------- */
+async function notify(title,body){
+  if(!("Notification"in window)||Notification.permission!=="granted")return false;
+  try{
+    if("serviceWorker"in navigator){
+      const reg=await navigator.serviceWorker.getRegistration();
+      if(reg){await reg.showNotification(title,{body,icon:"icon.svg",
+        badge:"icon.svg",vibrate:[120,60,120]});return true;}
+    }
+    new Notification(title,{body,icon:"icon.svg"});return true;
+  }catch(e){return false;}
+}
+function reminderCheck(){
+  const p=state.prefs;
+  if(!p.notifications||!("Notification"in window)||Notification.permission!=="granted")return;
+  const now=new Date();
+  if(!p.reminderDays.includes(dowMon(now)))return;
+  if(now.getHours()!==p.reminderHour||now.getMinutes()!==p.reminderMinute)return;
+  const key="ng7_last_reminder";
+  if(localStorage.getItem(key)===todayIso())return;
+  localStorage.setItem(key,todayIso());
+  const pd=programDay(dowMon(now));
+  notify(t("reminder_title"), t("reminder_body")+" — "+(pd?dayTitle(pd):""));
+}
+setInterval(reminderCheck,30000);
+
+/* ---------- charts (inline SVG, no library) ---------- */
+function barChart(values,labels,color="#438BFF"){
+  const max=Math.max(1,...values),W=320,H=130,bw=W/values.length;
+  let bars="";
+  values.forEach((v,i)=>{const h=Math.max(3,(H-34)*v/max),x=i*bw+bw*.22,y=H-22-h;
+    bars+=`<rect x="${x}" y="${y}" width="${bw*.56}" height="${h}" rx="6" fill="${color}" opacity="${v?1:.25}"/>`+
+      `<text x="${i*bw+bw/2}" y="${H-6}" fill="#A9BBD8" font-size="10" text-anchor="middle">${esc(labels[i])}</text>`+
+      (v?`<text x="${i*bw+bw/2}" y="${y-5}" fill="#F5F8FF" font-size="10" font-weight="700" text-anchor="middle">${v}</text>`:"");});
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${bars}</svg>`;
+}
+function lineChart(points){
+  if(points.length<2)return "";
+  const W=320,H=130,padL=8,padR=8,padT=14,padB=22;
+  const vals=points.map(p=>p.kg),min=Math.min(...vals),max=Math.max(...vals);
+  const span=(max-min)||1;
+  const X=i=>padL+(W-padL-padR)*i/(points.length-1);
+  const Y=v=>padT+(H-padT-padB)*(1-(v-min)/span);
+  const path=points.map((p,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(p.kg).toFixed(1)).join(" ");
+  const area=path+` L${X(points.length-1)} ${H-padB} L${X(0)} ${H-padB} Z`;
+  const dots=points.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.kg)}" r="3.5" fill="#8BD8FF"/>`).join("");
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">
+    <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8BD8FF"/><stop offset="1" stop-color="#765BFF"/></linearGradient></defs>
+    <path d="${area}" fill="rgba(67,139,255,.18)"/>
+    <path d="${path}" fill="none" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/>${dots}
+    <text x="${padL}" y="${H-6}" fill="#A9BBD8" font-size="10">${esc(fmtShort(points[0].date))}</text>
+    <text x="${W-padR}" y="${H-6}" fill="#A9BBD8" font-size="10" text-anchor="end">${esc(fmtShort(points[points.length-1].date))}</text>
+  </svg>`;
+}
+function donut(segments){
+  const total=segments.reduce((a,s)=>a+s.value,0);
+  if(!total)return "";
+  const R=52,C=2*Math.PI*R;let off=0,parts="";
+  segments.forEach(s=>{const frac=s.value/total;
+    parts+=`<circle cx="70" cy="70" r="${R}" fill="none" stroke="${s.color}" stroke-width="20"
+      stroke-dasharray="${(frac*C).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-off*C).toFixed(1)}"
+      transform="rotate(-90 70 70)"/>`;off+=frac;});
+  return `<svg viewBox="0 0 140 140" style="width:140px;height:140px" role="img">${parts}
+    <text x="70" y="66" fill="#F5F8FF" font-size="20" font-weight="800" text-anchor="middle">${total}</text>
+    <text x="70" y="84" fill="#A9BBD8" font-size="10" text-anchor="middle">${esc(t("sets_done"))}</text></svg>`;
+}
+
+/* ---------- shared UI pieces ---------- */
+function logoMark(size=118){
+  return `<div class="logo-mark" style="width:${size}px;height:${size}px">
+    <svg width="58" height="30" viewBox="0 0 58 30" aria-hidden="true"><defs><linearGradient id="ng7bar" x1="0" x2="1"><stop offset="0" stop-color="#8BD8FF"/><stop offset=".55" stop-color="#438BFF"/><stop offset="1" stop-color="#765BFF"/></linearGradient></defs><g fill="url(#ng7bar)"><rect x="2" y="8" width="6" height="14" rx="3"/><rect x="10" y="4" width="6" height="22" rx="3"/><rect x="42" y="4" width="6" height="22" rx="3"/><rect x="50" y="8" width="6" height="14" rx="3"/><rect x="16" y="13" width="26" height="4" rx="2"/></g></svg><div class="ng7">NG7</div></div>`;
+}
+function statusPill(dateIso){
+  const st=dayStatus(dateIso);
+  return `<span class="pill ${st.color}"><span class="dot ${st.color}"></span>${esc(t(st.key))}</span>`;
+}
+function exerciseRow(p,dateIso){
+  const e=exerciseById(p.exerciseId);if(!e)return "";
+  return `<button class="exrow" data-action="open-exercise" data-id="${e.id}" data-from="day" data-date="${dateIso}">
+    <span class="exicon">${GROUP_ICONS[e.muscleGroup]||"🏋️"}</span>
+    <span class="grow"><strong>${esc(exName(e))}</strong><br>
+      <span class="muted small">${p.sets} × ${esc(p.repsText)} · ${esc(groupName(e.muscleGroup))}</span></span>
+    <span class="chev">›</span></button>`;
+}
+function headerRow(title,sub){
+  return `<div class="row between" style="margin-bottom:14px">
+    <div class="grow"><h1>${esc(title)}</h1>${sub?`<p class="muted small" style="margin:0">${esc(sub)}</p>`:""}</div>
+    <div class="avatar">${esc((state.prefs.name||"N").trim().charAt(0).toUpperCase()||"N")}</div></div>`;
+}
+
+/* ---------- onboarding ---------- */
+function viewOnboarding(){
+  if(!ui.ob)ui.ob={name:state.prefs.name,language:state.prefs.language,units:state.prefs.units,
+    experience:state.prefs.experience,goal:state.prefs.goal};
+  const ob=ui.ob;
+  const chips=(field,opts)=>`<div class="chiprow">${opts.map(([v,l])=>
+    `<button class="chip ${ob[field]===v?"on":""}" data-action="ob-set" data-field="${field}" data-value="${v}">${esc(l)}</button>`).join("")}</div>`;
+  return `<div class="view">
+    <div class="logo-wrap">${logoMark()}
+      <h1 style="margin-top:16px">NG7 FITNESS</h1>
+      <p class="muted">${esc(t("tagline"))}</p>
+      <p class="small">${esc(t("welcome_text"))}</p></div>
+    <div class="card">
+      <label class="field"><span>${esc(t("your_name"))}</span>
+        <input type="text" id="ob-name" value="${esc(ob.name)}" placeholder="Nabil" autocomplete="name"></label>
+      <label class="field"><span>${esc(t("language"))}</span>
+        ${chips("language",[["en","English"],["ar","العربية"]])}</label>
+      <label class="field"><span>${esc(t("units"))}</span>
+        ${chips("units",[["kg",t("kg")],["lb",t("lb")]])}</label>
+      <label class="field"><span>${esc(t("experience"))}</span>
+        ${chips("experience",[["beginner",t("beginner")],["intermediate",t("intermediate")],["advanced",t("advanced")]])}</label>
+      <label class="field"><span>${esc(t("primary_goal"))}</span>
+        ${chips("goal",[["strength",t("goal_strength")],["muscle",t("goal_muscle")],
+          ["boxing",t("goal_boxing")],["general",t("goal_general")]])}</label>
+      <button class="btn" data-action="ob-finish">${esc(t("get_started"))}</button>
+      <p class="tiny muted" style="text-align:center;margin-top:10px">${esc(t("no_account"))}</p>
+    </div></div>`;
+}
+
+/* ---------- home ---------- */
+function viewHome(){
+  const today=todayIso(),dow=dowMon(new Date()),pd=programDay(dow);
+  const wp=weekProgress(0),st=statsFor("week"),all=statsFor("all");
+  const name=state.prefs.name||"";
+  const greet=t("hello")+(name?", "+name:"")+" 👋";
+  const items=programItems(dow);
+  const hist=weightHistory(personalRecords()[0]?.exerciseId||"");
+  const insight=hist.length>=2?lineChart(hist):null;
+  const consistency=wp.planned?Math.round(100*Math.min(wp.done,state.prefs.weeklyGoal)/state.prefs.weeklyGoal):0;
+  return `<div class="view">
+    ${headerRow(greet,fmtDate(today))}
+    ${deferredInstall?`<div class="card"><div class="row between">
+      <div class="grow"><h3>${esc(t("install_app"))}</h3>
+      <p class="muted small" style="margin:0">NG7 FITNESS</p></div>
+      <button class="btn small" data-action="install">${esc(t("install_app"))}</button></div></div>`:""}
+    <div class="card">
+      <div class="row between"><h3>${esc(t("weekly_progress"))}</h3>
+        <strong style="font-size:22px">${wp.pct}%</strong></div>
+      <div class="progressbar"><div style="width:${wp.pct}%"></div></div>
+      <p class="muted small" style="margin-top:8px">${wp.done}/${wp.planned} ${esc(t("workouts_completed"))}
+        · ${esc(t("weekly_goal"))}: ${state.prefs.weeklyGoal}</p>
+    </div>
+    <div class="card">
+      <div class="row between"><h3>${esc(t("todays_plan"))}</h3>${statusPill(today)}</div>
+      <div class="bigvisual">${pd&&pd.type==="REST"?"😴":pd&&pd.type==="RECOVERY"?"🧘":"🏋️"}</div>
+      <h2 style="margin:0 0 4px">${esc(pd?dayTitle(pd):"")}</h2>
+      <p class="muted small">${items.length} ${esc(t("exercises"))} · ~${estMinutes(dow)} ${esc(t("minutes_short"))}
+        · ${completionPct(today)}% ${esc(t("completed"))}</p>
+      ${pd&&pd.type!=="REST"
+        ?`<button class="btn" data-action="start-live" data-date="${today}">${esc(t("start_workout"))}</button>
+          <button class="btn ghost" style="margin-top:10px" data-action="open-day" data-date="${today}">${esc(t("view_day"))}</button>`
+        :`<p>${esc(t("rest_day_text"))}</p>
+          <button class="btn ghost" data-action="open-day" data-date="${today}">${esc(t("view_day"))}</button>`}
+    </div>
+    <div class="statgrid">
+      <div class="stat"><div class="num">${st.done}</div><div class="lbl">${esc(t("sessions_week"))}</div></div>
+      <div class="stat"><div class="num">${fmtDurLong(st.duration)}</div><div class="lbl">${esc(t("training_time"))}</div></div>
+      <div class="stat"><div class="num">${consistency}%</div><div class="lbl">${esc(t("consistency"))}</div></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>${esc(t("progress_insights"))}</h3>
+      ${insight||`<div class="empty"><div class="big">📈</div><p>${esc(t("no_data_yet"))}</p>
+        <p class="small">${esc(t("motivation_1"))}</p></div>`}
+      ${all.done?`<p class="muted small">${all.done} ${esc(t("total_sessions"))} · ${all.sets} ${esc(t("sets_done"))}</p>`:""}
+    </div>
+    <button class="exrow" data-action="nav" data-view="tendon">
+      <span class="exicon">✊</span>
+      <span class="grow"><strong>${esc(t("tendon_grip"))}</strong><br>
+      <span class="muted small">${esc(t("tendon_grip_sub"))}</span></span><span class="chev">›</span></button>
+    <button class="exrow" data-action="nav" data-view="library">
+      <span class="exicon">📚</span>
+      <span class="grow"><strong>${esc(t("library"))}</strong><br>
+      <span class="muted small">${state.exercises.length} ${esc(t("exercises"))}</span></span><span class="chev">›</span></button>
+  </div>`;
+}
+
+/* ---------- workouts / calendar ---------- */
+function viewWorkouts(){
+  const dates=weekDates(ui.weekOffset),wp=weekProgress(ui.weekOffset);
+  const sel=ui.date&&dates.includes(ui.date)?ui.date:(ui.weekOffset===0?todayIso():dates[0]);
+  const cal=dates.map((d,i)=>{const st=dayStatus(d);
+    return `<button class="day ${d===todayIso()?"today":""} ${d===sel?"sel":""}"
+      data-action="select-date" data-date="${d}">${parseIso(d).getDate()}
+      <span class="dot ${st.color}"></span></button>`;}).join("");
+  const dayCards=dates.map(d=>{const dow=dowMon(parseIso(d)),pd=programDay(dow);
+    const items=programItems(dow);
+    return `<button class="exrow" data-action="open-day" data-date="${d}">
+      <span class="exicon">${pd.type==="REST"?"😴":pd.type==="RECOVERY"?"🧘":pd.type==="OPTIONAL"?"✊":"🏋️"}</span>
+      <span class="grow"><strong>${esc(DAY_NAMES[lang()][dow-1])} — ${esc(dayTitle(pd))}</strong><br>
+      <span class="muted small">${fmtShort(d)} · ${items.length} ${esc(t("exercises"))} · ${completionPct(d)}%</span></span>
+      ${statusPill(d)}<span class="chev">›</span></button>`;}).join("");
+  return `<div class="view">
+    ${headerRow(t("workouts"),t("weekly_plan"))}
+    <div class="card">
+      <div class="row between">
+        <button class="iconbtn" data-action="week" data-dir="-1" aria-label="${esc(t("previous_week"))}">‹</button>
+        <strong>${esc(fmtShort(dates[0]))} – ${esc(fmtShort(dates[6]))}</strong>
+        <button class="iconbtn" data-action="week" data-dir="1" aria-label="${esc(t("next_week"))}">›</button>
+      </div>
+      <div class="cal" style="margin-top:12px">
+        ${DAY_SHORT[lang()].map(d=>`<div class="dow">${esc(d)}</div>`).join("")}${cal}
+      </div>
+      <div class="progressbar" style="margin-top:14px"><div style="width:${wp.pct}%"></div></div>
+      <p class="muted small" style="margin-top:8px">${wp.pct}% · ${wp.done}/${wp.planned} ${esc(t("workouts_completed"))}</p>
+      <div class="legend">
+        <span><span class="dot grey"></span>${esc(t("not_started"))}</span>
+        <span><span class="dot blue"></span>${esc(t("in_progress"))}</span>
+        <span><span class="dot green"></span>${esc(t("completed"))}</span>
+        <span><span class="dot purple"></span>${esc(t("recovery"))}/${esc(t("rest"))}</span>
+        <span><span class="dot orange"></span>${esc(t("missed"))}</span>
+      </div>
+    </div>
+    ${dayCards}
+  </div>`;
+}
+
+/* ---------- day detail + plan editing ---------- */
+function viewDay(){
+  const dateIso=ui.date||todayIso(),dow=dowMon(parseIso(dateIso)),pd=programDay(dow);
+  const items=programItems(dow),s=sessionFor(dateIso);
+  const aboutKey="about_"+(pd.type==="REST"?"rest":pd.type==="RECOVERY"?"recovery":
+    pd.type==="OPTIONAL"?"grip":dow===1?"push":dow===2?"pull":dow===4?"legs":"upper");
+  let body="";
+  if(ui.editDay){
+    body=`<p class="muted small">${esc(t("edit_plan_hint"))}</p>
+    <div class="card">
+      <label class="field"><span>${esc(t("day_name_en"))}</span>
+        <input type="text" data-bind="day-title-en" value="${esc(pd.titleEn)}"></label>
+      <label class="field"><span>${esc(t("day_name_ar"))}</span>
+        <input type="text" data-bind="day-title-ar" value="${esc(pd.titleAr)}"></label>
+      <label class="field"><span>${esc(t("day_type"))}</span>
+        <div class="chiprow">${["WORKOUT","RECOVERY","OPTIONAL","REST"].map(v=>
+          `<button class="chip ${pd.type===v?"on":""}" data-action="day-type" data-value="${v}">${esc(t(v.toLowerCase()))}</button>`).join("")}</div></label>
+    </div>
+    ${items.map((p,i)=>{const e=exerciseById(p.exerciseId);if(!e)return "";
+      return `<div class="card" style="padding:14px">
+        <div class="row"><span class="exicon">${GROUP_ICONS[e.muscleGroup]||"🏋️"}</span>
+          <strong class="grow">${esc(exName(e))}</strong>
+          <button class="iconbtn" data-action="pe-move" data-id="${p.id}" data-dir="-1" ${i===0?"disabled":""}>↑</button>
+          <button class="iconbtn" data-action="pe-move" data-id="${p.id}" data-dir="1" ${i===items.length-1?"disabled":""}>↓</button></div>
+        <div class="row" style="margin-top:10px">
+          <label class="field grow"><span>${esc(t("sets"))}</span>
+            <input type="number" min="1" max="10" data-bind="pe-sets" data-id="${p.id}" value="${p.sets}"></label>
+          <label class="field grow"><span>${esc(t("reps"))}</span>
+            <input type="text" data-bind="pe-reps" data-id="${p.id}" value="${esc(p.repsText)}"></label>
+          <label class="field grow"><span>${esc(t("rest_seconds"))}</span>
+            <input type="number" min="0" step="15" data-bind="pe-rest" data-id="${p.id}" value="${p.restSec}"></label>
+        </div>
+        <div class="row">
+          <button class="btn ghost small grow" data-action="pe-replace" data-id="${p.id}">${esc(t("replace"))}</button>
+          <button class="btn ghost small grow" data-action="pe-remove" data-id="${p.id}">${esc(t("remove"))}</button>
+        </div></div>`;}).join("")}
+    <button class="btn" data-action="pe-add">${esc(t("add_exercise"))}</button>
+    <button class="btn ghost" style="margin-top:10px" data-action="custom-exercise">${esc(t("create_custom"))}</button>
+    <button class="btn ghost" style="margin-top:10px" data-action="reset-plan">${esc(t("reset_plan"))}</button>`;
+  }else{
+    body=`<div class="card">
+      <div class="bigvisual">${pd.type==="REST"?"😴":pd.type==="RECOVERY"?"🧘":"🏋️"}</div>
+      <div class="row between"><h2 style="margin:0">${esc(dayTitle(pd))}</h2>${statusPill(dateIso)}</div>
+      <p class="muted small">${esc(DAY_NAMES[lang()][dow-1])} · ${esc(fmtDate(dateIso))}</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <span class="pill">⏱ ~${estMinutes(dow)} ${esc(t("minutes_short"))}</span>
+        <span class="pill">🏋️ ${items.length} ${esc(t("exercises"))}</span>
+        <span class="pill">📊 ${completionPct(dateIso)}%</span>
+        <span class="pill">${esc(t("level"))}</span>
+      </div>
+      <h3 style="margin-top:14px">${esc(t("about_workout"))}</h3>
+      <p class="muted">${esc(t(aboutKey))}</p>
+      <div class="progressbar"><div style="width:${completionPct(dateIso)}%"></div></div>
+    </div>
+    ${items.map(p=>exerciseRow(p,dateIso)).join("") ||
+      `<div class="card empty"><div class="big">😴</div><p>${esc(t("rest_day_text"))}</p></div>`}
+    ${s&&s.status==="COMPLETED"?`<div class="card"><h3>✅ ${esc(t("completed"))}</h3>
+      <p class="muted small">${esc(t("duration"))}: ${fmtDurLong(s.durationSec||0)}${s.notes?" · "+esc(s.notes):""}</p></div>`:""}
+    ${pd.type!=="REST"?`<button class="btn" data-action="start-live" data-date="${dateIso}">
+      ${s&&s.status==="IN_PROGRESS"?esc(t("continue_workout")):esc(t("start_workout"))}</button>`:""}`;
+  }
+  return `<div class="view">
+    <div class="row between" style="margin-bottom:14px">
+      <button class="iconbtn" data-action="nav" data-view="workouts" aria-label="${esc(t("back"))}">‹</button>
+      <h1 style="font-size:22px" class="grow">${esc(dayTitle(pd))}</h1>
+      <button class="btn ghost small" data-action="toggle-edit">${ui.editDay?esc(t("done")):esc(t("edit"))}</button>
+    </div>${body}</div>`;
+}
+
+/* ---------- exercise detail / tendon / library ---------- */
+function viewExercise(){
+  const e=exerciseById(ui.exerciseId);
+  if(!e)return viewHome();
+  const dow=ui.date?dowMon(parseIso(ui.date)):dowMon(new Date());
+  const p=programItems(dow).find(x=>x.exerciseId===e.id);
+  const last=lastSet(e.id);
+  const sec=(title,body)=>body?`<div class="card"><h3>${esc(title)}</h3><p class="steps">${esc(body)}</p></div>`:"";
+  return `<div class="view">
+    <div class="row between" style="margin-bottom:14px">
+      <button class="iconbtn" data-action="back-exercise" aria-label="${esc(t("back"))}">‹</button>
+      <h1 style="font-size:21px" class="grow">${esc(exName(e))}</h1>
+      <button class="iconbtn ${e.favorite?"fav":""}" data-action="fav" data-id="${e.id}"
+        aria-label="${esc(t("favorite"))}">${e.favorite?"★":"☆"}</button>
+    </div>
+    <div class="card">
+      <div class="bigvisual">${GROUP_ICONS[e.muscleGroup]||"🏋️"}</div>
+      <p class="muted">${esc(exSub(e))}</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <span class="pill">🎯 ${esc(lang()==="ar"?e.musclesAr:e.musclesEn)}</span>
+        <span class="pill">🧰 ${esc(lang()==="ar"?e.equipmentAr:e.equipmentEn)}</span>
+        ${p?`<span class="pill">🔁 ${p.sets} × ${esc(p.repsText)}</span>
+             <span class="pill">⏸ ${p.restSec}s ${esc(t("rest"))}</span>`:""}
+        ${last?`<span class="pill green">🏆 ${toDisplay(last.weightKg)} ${unitLbl()} × ${last.reps}</span>`:""}
+      </div>
+      <a class="btn" style="display:block;text-align:center;text-decoration:none;margin-top:16px"
+         href="${videoUrl(e)}" target="_blank" rel="noopener">▶ ${esc(t("watch_video"))}</a>
+      <p class="tiny muted" style="text-align:center;margin-top:8px">${esc(t("open_video_note"))}</p>
+    </div>
+    ${sec(t("how_to"),lang()==="ar"?e.instructionsAr:e.instructionsEn)}
+    ${sec(t("common_mistakes"),lang()==="ar"?e.mistakesAr:e.mistakesEn)}
+    ${sec(t("progression"),t("progression_text"))}
+    ${sec(t("safety"),lang()==="ar"?e.safetyAr:e.safetyEn)}
+    ${e.isCustom?`<button class="btn danger" data-action="delete-custom" data-id="${e.id}">${esc(t("delete_exercise"))}</button>`:""}
+  </div>`;
+}
+function viewTendon(){
+  const list=state.exercises.filter(e=>e.isTendon);
+  return `<div class="view">
+    <div class="row between" style="margin-bottom:14px">
+      <button class="iconbtn" data-action="nav" data-view="home" aria-label="${esc(t("back"))}">‹</button>
+      <h1 style="font-size:22px" class="grow">${esc(t("tendon_grip"))}</h1></div>
+    <div class="card"><h3>⚠️ ${esc(t("safety"))}</h3><p>${esc(t("tendon_safety"))}</p>
+      <p class="muted small">${esc(t("tendon_progression"))}</p></div>
+    ${list.map(e=>`<button class="exrow" data-action="open-exercise" data-id="${e.id}" data-from="tendon">
+      <span class="exicon">${GROUP_ICONS[e.muscleGroup]||"✊"}</span>
+      <span class="grow"><strong>${esc(exName(e))}</strong><br>
+      <span class="muted small">${esc(lang()==="ar"?e.musclesAr:e.musclesEn)}</span></span>
+      <span class="chev">›</span></button>`).join("")}
+  </div>`;
+}
+function viewLibrary(){
+  const q=ui.search.trim().toLowerCase();
+  const list=state.exercises.filter(e=>!q||e.nameEn.toLowerCase().includes(q)||e.nameAr.includes(q));
+  return `<div class="view">
+    <div class="row between" style="margin-bottom:14px">
+      <button class="iconbtn" data-action="nav" data-view="home" aria-label="${esc(t("back"))}">‹</button>
+      <h1 style="font-size:22px" class="grow">${esc(t("library"))}</h1></div>
+    <label class="field"><input type="text" id="lib-search" placeholder="${esc(t("search"))}"
+      value="${esc(ui.search)}"></label>
+    ${list.map(e=>`<button class="exrow" data-action="open-exercise" data-id="${e.id}" data-from="library">
+      <span class="exicon">${GROUP_ICONS[e.muscleGroup]||"🏋️"}</span>
+      <span class="grow"><strong>${esc(exName(e))}</strong>${e.favorite?" ★":""}<br>
+      <span class="muted small">${esc(groupName(e.muscleGroup))} · ${esc(lang()==="ar"?e.equipmentAr:e.equipmentEn)}</span></span>
+      <span class="chev">›</span></button>`).join("")}
+  </div>`;
+}
+
+/* ---------- live workout ---------- */
+let liveTick=null;
+function viewLive(){
+  const dateIso=ui.date||todayIso(),s=ensureSession(dateIso);
+  const dow=dowMon(parseIso(dateIso)),pd=programDay(dow);
+  const pct=completionPct(dateIso);
+  const items=s.items.map((item,ii)=>{
+    const e=exerciseById(item.exerciseId);if(!e)return "";
+    const p=programItems(dow).find(x=>x.exerciseId===e.id);
+    const rows=item.sets.map((x,si)=>`<div class="setrow">
+      <span class="setnum">${si+1}</span>
+      <input type="number" inputmode="decimal" min="0" step="0.5" aria-label="${esc(t("weight"))} ${unitLbl()}"
+        data-bind="set-weight" data-item="${ii}" data-set="${si}" value="${x.weightKg?toDisplay(x.weightKg):""}" placeholder="${unitLbl()}">
+      <input type="number" inputmode="numeric" min="0" aria-label="${esc(t("reps"))}"
+        data-bind="set-reps" data-item="${ii}" data-set="${si}" value="${x.reps||""}" placeholder="${esc(t("reps"))}">
+      <button class="checkbtn ${x.done?"done":""}" data-action="set-done" data-item="${ii}" data-set="${si}"
+        aria-label="${esc(t("mark_complete"))}">${x.done?"✓":"○"}</button>
+      <button class="iconbtn" style="width:34px;height:34px" data-action="set-remove"
+        data-item="${ii}" data-set="${si}" aria-label="${esc(t("remove_set"))}">−</button>
+    </div>`).join("");
+    return `<div class="card" style="${item.skipped?"opacity:.55":""}">
+      <div class="row">
+        <span class="exicon">${GROUP_ICONS[e.muscleGroup]||"🏋️"}</span>
+        <div class="grow"><strong>${esc(exName(e))}</strong><br>
+          <span class="muted small">${p?p.sets+" × "+esc(p.repsText)+" · "+p.restSec+"s "+esc(t("rest")):esc(groupName(e.muscleGroup))}</span></div>
+        <button class="iconbtn" data-action="open-exercise" data-id="${e.id}" data-from="live" data-date="${dateIso}">ⓘ</button>
+      </div>
+      ${item.skipped?`<p class="muted" style="margin-top:10px">${esc(t("skipped"))}</p>`:
+        `<div class="row muted tiny" style="margin:12px 0 6px">
+           <span style="width:34px;text-align:center">#</span>
+           <span class="grow" style="text-align:center">${esc(t("weight"))} (${unitLbl()})</span>
+           <span class="grow" style="text-align:center">${esc(t("reps"))}</span>
+           <span style="width:44px"></span><span style="width:34px"></span></div>${rows}`}
+      <div class="row" style="margin-top:8px">
+        ${item.skipped
+          ?`<button class="btn ghost small grow" data-action="item-skip" data-item="${ii}">${esc(t("resume_exercise"))}</button>`
+          :`<button class="btn ghost small grow" data-action="set-add" data-item="${ii}">+ ${esc(t("add_set"))}</button>
+            <button class="btn ghost small grow" data-action="rest-open" data-sec="${p?p.restSec:state.prefs.restDefaultSec}">⏸ ${esc(t("rest_timer"))}</button>
+            <button class="btn ghost small grow" data-action="item-skip" data-item="${ii}">${esc(t("skip"))}</button>`}
+      </div></div>`;
+  }).join("");
+  return `<div class="view">
+    <div class="row between" style="margin-bottom:14px">
+      <button class="iconbtn" data-action="open-day" data-date="${dateIso}" aria-label="${esc(t("back"))}">‹</button>
+      <h1 style="font-size:22px" class="grow">${esc(pd?dayTitle(pd):"")}</h1>
+      ${statusPill(dateIso)}</div>
+    <div class="card" style="text-align:center">
+      <div class="muted small">${esc(t("session_time"))}</div>
+      <div id="live-clock" style="font-size:42px;font-weight:900;font-variant-numeric:tabular-nums">${fmtDur(sessionElapsed(s))}</div>
+      <div class="progressbar"><div style="width:${pct}%"></div></div>
+      <p class="muted small" style="margin:8px 0">${pct}% ${esc(t("completed"))} · ${esc(t("motivation_2"))}</p>
+      <button class="btn ghost small" data-action="live-pause">${s.runningSince?"⏸ "+esc(t("pause")):"▶ "+esc(t("resume"))}</button>
+    </div>
+    ${items||`<div class="card empty"><p>${esc(t("rest_day_text"))}</p></div>`}
+    <div class="card">
+      <label class="field" style="margin:0"><span>${esc(t("notes"))}</span>
+        <textarea rows="2" data-bind="session-notes" placeholder="${esc(t("notes_hint"))}">${esc(s.notes||"")}</textarea></label>
+    </div>
+    <button class="btn" data-action="finish-open">🏁 ${esc(t("finish_workout"))}</button>
+  </div>`;
+}
+function startLiveTick(){
+  clearInterval(liveTick);
+  if(ui.view!=="live")return;
+  liveTick=setInterval(()=>{
+    const el=document.getElementById("live-clock"),s=sessionFor(ui.date);
+    if(el&&s)el.textContent=fmtDur(sessionElapsed(s));
+  },500);
+}
+
+/* ---------- rest timer ---------- */
+const rest={total:90,left:90,running:false,endAt:0,tick:null};
+function openRest(sec){
+  rest.total=rest.left=Math.max(5,sec||state.prefs.restDefaultSec);
+  rest.running=true;rest.endAt=Date.now()+rest.left*1000;
+  drawRest();clearInterval(rest.tick);
+  rest.tick=setInterval(()=>{
+    if(!rest.running)return;
+    rest.left=Math.max(0,Math.round((rest.endAt-Date.now())/1000));
+    drawRest();
+    if(rest.left<=0){clearInterval(rest.tick);rest.running=false;
+      buzz([200,100,200,100,400]);beep();
+      if(state.prefs.notifications)notify(t("rest_done"),t("rest_done_body"));
+      toast(t("rest_done"));}
+  },250);
+}
+function drawRest(){
+  const root=document.getElementById("sheet-root");
+  if(!root.querySelector("#rest-num")){root.innerHTML=restSheetHtml();}
+  const num=root.querySelector("#rest-num"),bar=root.querySelector("#rest-bar"),
+        btn=root.querySelector("#rest-toggle");
+  if(num)num.textContent=fmtDur(rest.left);
+  if(bar){const C=2*Math.PI*84;bar.style.strokeDasharray=C;
+    bar.style.strokeDashoffset=C*(1-(rest.total?rest.left/rest.total:0));}
+  if(btn)btn.textContent=rest.running?"⏸ "+t("pause"):"▶ "+t("resume");
+}
+function restSheetHtml(){
+  return `<div class="sheet-back" data-action="sheet-back"><div class="sheet" onclick="event.stopPropagation()">
+    <div class="grab"></div>
+    <h2 style="text-align:center;margin-top:0">${esc(t("rest_timer"))}</h2>
+    <div class="timerwrap">
+      <svg width="200" height="200" viewBox="0 0 200 200">
+        <defs><linearGradient id="ringgrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8BD8FF"/><stop offset="1" stop-color="#765BFF"/></linearGradient></defs>
+        <circle class="ring track" cx="100" cy="100" r="84" fill="none" stroke-width="13"/>
+        <circle id="rest-bar" class="ring bar" cx="100" cy="100" r="84" fill="none" stroke-width="13"
+          transform="rotate(-90 100 100)"/>
+      </svg>
+      <div class="timernum" id="rest-num">${fmtDur(rest.left)}</div>
+    </div>
+    <div class="chiprow" style="justify-content:center">
+      ${[60,90,120,180].map(v=>`<button class="chip ${rest.total===v?"on":""}" data-action="rest-preset" data-sec="${v}">${v}s</button>`).join("")}
+    </div>
+    <div class="row">
+      <input type="number" id="rest-custom" min="5" max="1800" placeholder="${esc(t("custom_seconds"))}" class="grow">
+      <button class="btn ghost small" data-action="rest-custom-set">${esc(t("set"))}</button>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn grow" id="rest-toggle" data-action="rest-toggle">${rest.running?"⏸ "+esc(t("pause")):"▶ "+esc(t("resume"))}</button>
+      <button class="btn ghost grow" data-action="rest-reset">${esc(t("reset"))}</button>
+      <button class="btn ghost grow" data-action="sheet-close">${esc(t("skip"))}</button>
+    </div></div></div>`;
+}
+
+/* ---------- progress ---------- */
+function viewProgress(){
+  const range=ui.progressRange,st=statsFor(range),prs=personalRecords();
+  if(!ui.prExercise&&prs.length)ui.prExercise=prs[0].exerciseId;
+  const hist=ui.prExercise?weightHistory(ui.prExercise):[];
+  // bar chart buckets
+  let bars="",labels=[];
+  if(range==="week"){
+    const dates=weekDates(0);
+    bars=dates.map(d=>{const s=sessionFor(d);if(!s)return 0;
+      return s.items.reduce((a,i)=>a+i.sets.filter(x=>x.done).length,0);});
+    labels=DAY_SHORT[lang()];
+  }else{
+    const n=range==="month"?5:range==="year"?12:8,step=range==="month"?7:range==="year"?30:7;
+    bars=Array.from({length:n},(_,i)=>{
+      const end=addDays(new Date(),-(n-1-i)*step),start=addDays(end,-(step-1));
+      return Object.values(state.sessions).filter(s=>s.date>=iso(start)&&s.date<=iso(end))
+        .reduce((a,s)=>a+s.items.reduce((x,i)=>x+i.sets.filter(y=>y.done).length,0),0);});
+    labels=bars.map((_,i)=>String(i+1));
+  }
+  const segs=Object.entries(st.muscle).sort((a,b)=>b[1]-a[1])
+    .map(([g,v])=>({label:g,value:v,color:GROUP_COLORS[g]||"#A9BBD8"}));
+  const segBtn=(v,l)=>`<button class="${range===v?"on":""}" data-action="range" data-value="${v}">${esc(l)}</button>`;
+  return `<div class="view">
+    ${headerRow(t("progress"),t("progress_sub"))}
+    <div class="seg">${segBtn("week",t("week"))}${segBtn("month",t("month"))}${segBtn("year",t("year"))}${segBtn("all",t("all_time"))}</div>
+    <div class="card" style="margin-top:14px">
+      <h3>${esc(t("weekly_summary"))}</h3>
+      <div class="statgrid">
+        <div class="stat"><div class="num">${st.done}</div><div class="lbl">${esc(t("completed"))}</div></div>
+        <div class="stat"><div class="num">${st.incomplete}</div><div class="lbl">${esc(t("incomplete"))}</div></div>
+        <div class="stat"><div class="num">${fmtDurLong(st.duration)}</div><div class="lbl">${esc(t("duration"))}</div></div>
+        <div class="stat"><div class="num">${st.exercises}</div><div class="lbl">${esc(t("exercises_done"))}</div></div>
+        <div class="stat"><div class="num">${st.sets}</div><div class="lbl">${esc(t("sets_done"))}</div></div>
+        <div class="stat"><div class="num" style="font-size:16px;padding-top:4px">${st.mostTrained?esc(groupName(st.mostTrained)):"—"}</div>
+          <div class="lbl">${esc(t("most_trained"))}</div></div>
+      </div>
+      <p class="muted small" style="margin-top:10px">${esc(t("motivation_3"))}</p>
+    </div>
+    <div class="card"><h3>${esc(t("activity"))} · ${esc(t("sets_done"))}</h3>
+      ${bars.some(v=>v>0)?barChart(bars,labels):
+        `<div class="empty"><div class="big">📊</div><p>${esc(t("no_data_yet"))}</p></div>`}
+    </div>
+    <div class="card"><h3>${esc(t("muscle_focus"))}</h3>
+      ${segs.length?`<div class="row">${donut(segs)}
+        <div class="grow">${segs.map(s=>`<div class="row" style="margin-bottom:6px">
+          <span class="dot" style="background:${s.color}"></span>
+          <span class="grow">${esc(groupName(s.label))}</span><strong>${s.value}</strong></div>`).join("")}</div></div>`
+        :`<div class="empty"><p>${esc(t("no_data_yet"))}</p></div>`}
+    </div>
+    <div class="card"><h3>${esc(t("strength_progress"))}</h3>
+      ${prs.length?`<div class="chiprow">${prs.map(p=>{const e=exerciseById(p.exerciseId);
+          return e?`<button class="chip ${ui.prExercise===p.exerciseId?"on":""}"
+            data-action="pr-select" data-id="${p.exerciseId}">${esc(exName(e))}</button>`:"";}).join("")}</div>
+        ${hist.length>=2?lineChart(hist):`<div class="empty"><p>${esc(t("need_two_sessions"))}</p></div>`}`
+        :`<div class="empty"><div class="big">🏆</div><p>${esc(t("no_data_yet"))}</p></div>`}
+    </div>
+    <h2>${esc(t("personal_records"))}</h2>
+    ${prs.length?prs.map(p=>{const e=exerciseById(p.exerciseId);if(!e)return "";
+      return `<button class="exrow" data-action="open-exercise" data-id="${e.id}" data-from="progress">
+        <span class="exicon">🏆</span>
+        <span class="grow"><strong>${esc(exName(e))}</strong><br>
+        <span class="muted small">${esc(fmtShort(p.date))}</span></span>
+        <strong>${toDisplay(p.weightKg)} ${unitLbl()} × ${p.reps}</strong><span class="chev">›</span></button>`;}).join("")
+      :`<div class="card empty"><p>${esc(t("no_data_yet"))}</p></div>`}
+  </div>`;
+}
+
+/* ---------- profile / settings ---------- */
+function switchRow(label,sub,key){
+  return `<div class="settingrow"><div class="grow"><strong>${esc(label)}</strong>
+    ${sub?`<br><span class="muted small">${esc(sub)}</span>`:""}</div>
+    <label class="switch"><input type="checkbox" data-bind="pref-bool" data-key="${key}"
+      ${state.prefs[key]?"checked":""}><span class="track"></span></label></div>`;
+}
+function viewProfile(){
+  const p=state.prefs;
+  const chips=(field,opts)=>`<div class="chiprow">${opts.map(([v,l])=>
+    `<button class="chip ${String(p[field])===String(v)?"on":""}" data-action="pref-set"
+      data-field="${field}" data-value="${v}">${esc(l)}</button>`).join("")}</div>`;
+  const perm=("Notification"in window)?Notification.permission:"unsupported";
+  return `<div class="view">
+    ${headerRow(t("profile"),"NG7 FITNESS · v1.0")}
+    <div class="card">
+      <div class="row"><div class="avatar" style="width:64px;height:64px;font-size:28px">
+        ${esc((p.name||"N").trim().charAt(0).toUpperCase()||"N")}</div>
+        <label class="field grow" style="margin:0"><span>${esc(t("your_name"))}</span>
+          <input type="text" data-bind="pref-name" value="${esc(p.name)}" placeholder="Nabil"></label></div>
+    </div>
+    <div class="card">
+      <label class="field"><span>${esc(t("language"))}</span>
+        ${chips("language",[["en","English"],["ar","العربية"]])}</label>
+      <label class="field"><span>${esc(t("units"))}</span>
+        ${chips("units",[["kg",t("kg")],["lb",t("lb")]])}</label>
+      <label class="field"><span>${esc(t("experience"))}</span>
+        ${chips("experience",[["beginner",t("beginner")],["intermediate",t("intermediate")],["advanced",t("advanced")]])}</label>
+      <label class="field"><span>${esc(t("primary_goal"))}</span>
+        ${chips("goal",[["strength",t("goal_strength")],["muscle",t("goal_muscle")],
+          ["boxing",t("goal_boxing")],["general",t("goal_general")]])}</label>
+      <label class="field"><span>${esc(t("weekly_goal"))}</span>
+        ${chips("weeklyGoal",[[2,"2"],[3,"3"],[4,"4"],[5,"5"],[6,"6"]])}</label>
+      <label class="field" style="margin:0"><span>${esc(t("rest_default"))}</span>
+        ${chips("restDefaultSec",[[60,"60s"],[90,"90s"],[120,"120s"],[180,"180s"]])}</label>
+    </div>
+    <div class="card">
+      <h3>🔔 ${esc(t("notifications"))}</h3>
+      ${switchRow(t("workout_reminders"),t("reminder_limit"),"notifications")}
+      <div class="settingrow"><div class="grow"><strong>${esc(t("reminder_time"))}</strong></div>
+        <input type="time" style="width:130px" data-bind="reminder-time"
+          value="${pad(p.reminderHour)}:${pad(p.reminderMinute)}"></div>
+      <label class="field" style="margin-top:10px"><span>${esc(t("reminder_days"))}</span>
+        <div class="chiprow">${DAY_SHORT[lang()].map((d,i)=>
+          `<button class="chip ${p.reminderDays.includes(i+1)?"on":""}"
+            data-action="reminder-day" data-day="${i+1}">${esc(d)}</button>`).join("")}</div></label>
+      <p class="muted small">${esc(t("notif_permission"))}: ${esc(perm)}</p>
+      ${perm!=="granted"?`<button class="btn ghost" data-action="notif-enable">${esc(t("enable_notifications"))}</button>`:""}
+      <button class="btn ghost" style="margin-top:10px" data-action="notif-test">${esc(t("test_notification"))}</button>
+      ${deferredInstall?`<button class="btn" style="margin-top:10px" data-action="install">${esc(t("install_app"))}</button>`:""}
+    </div>
+    <div class="card">
+      <h3>${esc(t("preferences"))}</h3>
+      ${switchRow(t("vibration"),"", "vibration")}
+      ${switchRow(t("sound"),"", "sound")}
+      ${switchRow(t("haptics"),"", "haptics")}
+    </div>
+    <div class="card">
+      <h3>${esc(t("your_data"))}</h3>
+      <p class="muted small">${esc(t("data_local"))}</p>
+      <button class="btn ghost" data-action="export">${esc(t("export_data"))}</button>
+      <label class="btn ghost" style="display:block;text-align:center;margin-top:10px;cursor:pointer">
+        ${esc(t("import_data"))}
+        <input type="file" accept="application/json,.json" data-bind="import-file" hidden></label>
+      <button class="btn ghost" style="margin-top:10px" data-action="reset-plan">${esc(t("reset_plan"))}</button>
+      <button class="btn danger" style="margin-top:10px" data-action="delete-open">${esc(t("delete_data"))}</button>
+    </div>
+    <p class="tiny muted" style="text-align:center">NG7 FITNESS · ${esc(t("tagline"))}</p>
+  </div>`;
+}
+
+/* ---------- sheets ---------- */
+function openSheet(html){
+  document.getElementById("sheet-root").innerHTML=
+    `<div class="sheet-back" data-action="sheet-back"><div class="sheet" onclick="event.stopPropagation()">
+      <div class="grab"></div>${html}</div></div>`;
+}
+function closeSheet(){clearInterval(rest.tick);rest.running=false;
+  document.getElementById("sheet-root").innerHTML="";}
+function pickerSheet(mode,peId){
+  ui.pickerFor={mode,peId};
+  openSheet(`<h2 style="margin-top:0">${esc(t(mode==="replace"?"replace_exercise":"add_exercise"))}</h2>
+    <label class="field"><input type="text" id="pick-search" placeholder="${esc(t("search"))}"></label>
+    <div id="pick-list">${pickerList("")}</div>`);
+  const inp=document.getElementById("pick-search");
+  inp.addEventListener("input",()=>{
+    document.getElementById("pick-list").innerHTML=pickerList(inp.value);});
+}
+function pickerList(q){
+  q=q.trim().toLowerCase();
+  return state.exercises.filter(e=>!q||e.nameEn.toLowerCase().includes(q)||e.nameAr.includes(q))
+    .map(e=>`<button class="exrow" data-action="pick" data-id="${e.id}">
+      <span class="exicon">${GROUP_ICONS[e.muscleGroup]||"🏋️"}</span>
+      <span class="grow"><strong>${esc(exName(e))}</strong><br>
+      <span class="muted small">${esc(groupName(e.muscleGroup))}</span></span>
+      <span class="chev">›</span></button>`).join("");
+}
+function customSheet(){
+  openSheet(`<h2 style="margin-top:0">${esc(t("create_custom"))}</h2>
+    <label class="field"><span>${esc(t("exercise_name_en"))}</span><input type="text" id="ce-en"></label>
+    <label class="field"><span>${esc(t("exercise_name_ar"))}</span><input type="text" id="ce-ar"></label>
+    <label class="field"><span>${esc(t("muscle_group"))}</span>
+      <select id="ce-group">${Object.keys(GROUP_COLORS).map(g=>
+        `<option value="${g}">${esc(groupName(g))}</option>`).join("")}</select></label>
+    <label class="field"><span>${esc(t("equipment"))}</span><input type="text" id="ce-equip"></label>
+    <label class="field"><span>${esc(t("how_to"))}</span><textarea id="ce-how" rows="3"></textarea></label>
+    <button class="btn" data-action="custom-save">${esc(t("save"))}</button>`);
+}
+function confirmSheet(title,body,action,danger=true){
+  openSheet(`<h2 style="margin-top:0">${esc(title)}</h2><p class="muted">${esc(body)}</p>
+    <button class="btn ${danger?"danger":""}" data-action="${action}">${esc(t("confirm"))}</button>
+    <button class="btn ghost" style="margin-top:10px" data-action="sheet-close">${esc(t("cancel"))}</button>`);
+}
+function celebrateSheet(newPrs,weeklyGoalHit){
+  buzz([120,60,120,60,260]);beep();
+  openSheet(`<div class="celebrate"><div class="burst">🎉</div>
+    <h2>${esc(t("workout_complete"))}</h2><p>${esc(t("celebrate_text"))}</p>
+    ${newPrs.length?`<p><strong>🏆 ${esc(t("new_pr"))}:</strong><br>${newPrs.map(p=>{
+      const e=exerciseById(p.exerciseId);
+      return esc(e?exName(e):"")+" — "+toDisplay(p.weightKg)+" "+unitLbl()+" × "+p.reps;}).join("<br>")}</p>`:""}
+    ${weeklyGoalHit?`<p><strong>🔥 ${esc(t("weekly_goal_hit"))}</strong></p>`:""}
+    <button class="btn" data-action="sheet-close">${esc(t("great"))}</button></div>`);
+}
+
+/* ---------- finish workout ---------- */
+function finishWorkout(){
+  const dateIso=ui.date,s=sessionFor(dateIso);if(!s)return;
+  const before=personalRecords();
+  const beforeMap=Object.fromEntries(before.map(p=>[p.exerciseId,p.weightKg]));
+  if(s.runningSince){s.durationSec=sessionElapsed(s);s.runningSince=null;}
+  s.status="COMPLETED";s.finishedAt=Date.now();save();
+  const newPrs=personalRecords().filter(p=>
+    s.items.some(i=>i.exerciseId===p.exerciseId&&i.sets.some(x=>x.done&&x.weightKg===p.weightKg))&&
+    (beforeMap[p.exerciseId]===undefined||p.weightKg>beforeMap[p.exerciseId]));
+  const wp=weekProgress(0);
+  const goalHit=wp.done>=state.prefs.weeklyGoal;
+  if(state.prefs.notifications)notify(t("workout_complete"),t("celebrate_text"));
+  ui.view="day";render();
+  celebrateSheet(newPrs,goalHit);
+}
+
+/* ---------- render ---------- */
+const NAV=[["home","🏠"],["workouts","📅"],["progress","📊"],["profile","👤"]];
+function render(){
+  document.documentElement.lang=lang();
+  document.documentElement.dir=lang()==="ar"?"rtl":"ltr";
+  const app=document.getElementById("app"),nav=document.getElementById("bottomnav");
+  if(!state.prefs.onboarded){app.innerHTML=viewOnboarding();nav.hidden=true;return;}
+  const views={home:viewHome,workouts:viewWorkouts,day:viewDay,exercise:viewExercise,
+    live:viewLive,tendon:viewTendon,library:viewLibrary,progress:viewProgress,profile:viewProfile};
+  app.innerHTML=(views[ui.view]||viewHome)();
+  nav.hidden=false;
+  nav.innerHTML=NAV.map(([v,ic])=>`<button class="${ui.view===v?"on":""}" data-action="nav" data-view="${v}">
+    <span class="ic">${ic}</span>${esc(t(v))}</button>`).join("");
+  startLiveTick();
+  const ls=document.getElementById("lib-search");
+  if(ls)ls.addEventListener("input",()=>{ui.search=ls.value;
+    const pos=ls.selectionStart;render();
+    const n=document.getElementById("lib-search");if(n){n.focus();n.setSelectionRange(pos,pos);}});
+}
+function go(view,opts={}){Object.assign(ui,{view,...opts});window.scrollTo({top:0});render();}
+
+/* ---------- actions ---------- */
+document.addEventListener("click",async(ev)=>{
+  const el=ev.target.closest("[data-action]");
+  if(state.prefs.haptics&&ev.target.closest("button")&&navigator.vibrate)navigator.vibrate(8);
+  if(!el)return;
+  const a=el.dataset.action,d=el.dataset;
+  const dateIso=ui.date||todayIso();
+  switch(a){
+    case "nav": ui.editDay=false;go(d.view);break;
+    case "open-day": ui.editDay=false;go("day",{date:d.date});break;
+    case "select-date": ui.date=d.date;go("day",{date:d.date});break;
+    case "week": ui.weekOffset+=Number(d.dir);render();break;
+    case "open-exercise": go("exercise",{exerciseId:d.id,from:d.from||ui.view,
+      date:d.date||ui.date});break;
+    case "back-exercise":
+      if(ui.from==="day"||ui.from==="live")go(ui.from,{date:ui.date});
+      else go(ui.from||"home");break;
+    case "fav":{const e=exerciseById(d.id);if(e){e.favorite=!e.favorite;save();render();}break;}
+    case "delete-custom":{
+      state.exercises=state.exercises.filter(e=>e.id!==d.id);
+      state.programExercises=state.programExercises.filter(p=>p.exerciseId!==d.id);
+      save();toast(t("deleted"));go("library");break;}
+    case "toggle-edit": ui.editDay=!ui.editDay;render();break;
+    case "day-type":{const pd=programDay(dowMon(parseIso(dateIso)));
+      if(pd){pd.type=d.value;save();render();}break;}
+    case "pe-move":{
+      const dow=dowMon(parseIso(dateIso)),items=programItems(dow);
+      const i=items.findIndex(p=>p.id===d.id),j=i+Number(d.dir);
+      if(i>=0&&j>=0&&j<items.length){
+        const tmp=items[i].sortOrder;items[i].sortOrder=items[j].sortOrder;items[j].sortOrder=tmp;
+        save();render();}break;}
+    case "pe-remove":
+      state.programExercises=state.programExercises.filter(p=>p.id!==d.id);
+      save();render();break;
+    case "pe-add": pickerSheet("add");break;
+    case "pe-replace": pickerSheet("replace",d.id);break;
+    case "pick":{
+      const dow=dowMon(parseIso(dateIso));
+      if(ui.pickerFor?.mode==="replace"){
+        const p=state.programExercises.find(x=>x.id===ui.pickerFor.peId);
+        if(p)p.exerciseId=d.id;
+      }else{
+        const max=Math.max(-1,...programItems(dow).map(p=>p.sortOrder));
+        state.programExercises.push({id:"pe"+Date.now(),dayOfWeek:dow,exerciseId:d.id,
+          sets:3,repsText:"10",restSec:90,sortOrder:max+1});
+      }
+      save();closeSheet();render();break;}
+    case "custom-exercise": customSheet();break;
+    case "custom-save":{
+      const en=document.getElementById("ce-en").value.trim();
+      const ar=document.getElementById("ce-ar").value.trim();
+      if(!en&&!ar){toast(t("name_required"));break;}
+      const e={id:"custom_"+Date.now(),nameEn:en||ar,nameAr:ar||en,
+        muscleGroup:document.getElementById("ce-group").value,
+        musclesEn:"",musclesAr:"",
+        equipmentEn:document.getElementById("ce-equip").value.trim(),
+        equipmentAr:document.getElementById("ce-equip").value.trim(),
+        instructionsEn:document.getElementById("ce-how").value.trim(),
+        instructionsAr:document.getElementById("ce-how").value.trim(),
+        mistakesEn:"",mistakesAr:"",safetyEn:t("safety_generic"),safetyAr:t("safety_generic"),
+        isTendon:false,isCustom:true,favorite:false};
+      state.exercises.push(e);
+      const dow=dowMon(parseIso(dateIso));
+      const max=Math.max(-1,...programItems(dow).map(p=>p.sortOrder));
+      state.programExercises.push({id:"pe"+Date.now(),dayOfWeek:dow,exerciseId:e.id,
+        sets:3,repsText:"10",restSec:90,sortOrder:max+1});
+      save();closeSheet();render();toast(t("saved"));break;}
+    case "reset-plan":
+      confirmSheet(t("reset_plan"),t("reset_plan_text"),"reset-plan-do");break;
+    case "reset-plan-do":{
+      const fresh=seedState();
+      state.programDays=fresh.programDays;state.programExercises=fresh.programExercises;
+      save();closeSheet();render();toast(t("saved"));break;}
+    case "start-live": ensureSession(d.date);go("live",{date:d.date});break;
+    case "live-pause":{const s=sessionFor(dateIso);if(!s)break;
+      if(s.runningSince){s.durationSec=sessionElapsed(s);s.runningSince=null;}
+      else s.runningSince=Date.now();
+      save();render();break;}
+    case "set-done":{const s=sessionFor(dateIso);
+      const x=s.items[Number(d.item)].sets[Number(d.set)];
+      x.done=!x.done;save();render();
+      if(x.done)buzz(30);break;}
+    case "set-add":{const s=sessionFor(dateIso),item=s.items[Number(d.item)];
+      const last=item.sets[item.sets.length-1];
+      item.sets.push({weightKg:last?last.weightKg:0,reps:last?last.reps:10,done:false});
+      save();render();break;}
+    case "set-remove":{const s=sessionFor(dateIso),item=s.items[Number(d.item)];
+      if(item.sets.length>1)item.sets.splice(Number(d.set),1);
+      save();render();break;}
+    case "item-skip":{const s=sessionFor(dateIso),item=s.items[Number(d.item)];
+      item.skipped=!item.skipped;save();render();break;}
+    case "rest-open": openRest(Number(d.sec));break;
+    case "rest-preset": openRest(Number(d.sec));break;
+    case "rest-custom-set":{
+      const v=Number(document.getElementById("rest-custom").value);
+      if(v>=5)openRest(v);break;}
+    case "rest-toggle":
+      if(rest.running){rest.left=Math.max(0,Math.round((rest.endAt-Date.now())/1000));rest.running=false;}
+      else{rest.endAt=Date.now()+rest.left*1000;rest.running=true;}
+      drawRest();break;
+    case "rest-reset": openRest(rest.total);break;
+    case "finish-open":
+      confirmSheet(t("finish_workout"),t("finish_text"),"finish-do",false);break;
+    case "finish-do": closeSheet();finishWorkout();break;
+    case "range": ui.progressRange=d.value;render();break;
+    case "pr-select": ui.prExercise=d.id;render();break;
+    case "ob-set":
+      ui.ob[d.field]=d.value;
+      if(d.field==="language"){state.prefs.language=d.value;}
+      render();break;
+    case "ob-finish":{
+      const name=document.getElementById("ob-name").value.trim();
+      Object.assign(state.prefs,ui.ob,{name,onboarded:true});
+      save();ui.ob=null;go("home");toast(t("welcome_text"));break;}
+    case "pref-set":{
+      let v=d.value;
+      if(d.field==="weeklyGoal"||d.field==="restDefaultSec")v=Number(v);
+      state.prefs[d.field]=v;save();render();break;}
+    case "reminder-day":{
+      const day=Number(d.day),arr=state.prefs.reminderDays;
+      state.prefs.reminderDays=arr.includes(day)?arr.filter(x=>x!==day):[...arr,day].sort();
+      save();render();break;}
+    case "notif-enable":{
+      if(!("Notification"in window)){toast(t("notif_unsupported"));break;}
+      const perm=await Notification.requestPermission();
+      if(perm==="granted"){state.prefs.notifications=true;save();
+        notify(t("reminder_title"),t("test_notification_body"));}
+      render();break;}
+    case "notif-test":{
+      if(!("Notification"in window)){toast(t("notif_unsupported"));break;}
+      if(Notification.permission!=="granted"){
+        const perm=await Notification.requestPermission();
+        if(perm!=="granted"){toast(t("notif_denied"));render();break;}
+        state.prefs.notifications=true;save();}
+      const ok=await notify(t("reminder_title"),t("test_notification_body"));
+      toast(ok?t("test_sent"):t("notif_denied"));render();break;}
+    case "install":{
+      if(deferredInstall){deferredInstall.prompt();
+        const choice=await deferredInstall.userChoice;
+        if(choice.outcome==="accepted")deferredInstall=null;
+        render();}
+      break;}
+    case "export":{
+      const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+      const aEl=document.createElement("a");
+      aEl.href=URL.createObjectURL(blob);
+      aEl.download="ng7-fitness-backup-"+todayIso()+".json";
+      aEl.click();setTimeout(()=>URL.revokeObjectURL(aEl.href),4000);
+      toast(t("exported"));break;}
+    case "delete-open":
+      confirmSheet(t("delete_data"),t("delete_data_text"),"delete-do");break;
+    case "delete-do":
+      localStorage.removeItem(LS_KEY);state=seedState();save();
+      closeSheet();ui.ob=null;go("home");render();toast(t("deleted"));break;
+    case "sheet-close": closeSheet();break;
+    case "sheet-back": if(ev.target===el)closeSheet();break;
+  }
+});
+document.addEventListener("change",async(ev)=>{
+  const el=ev.target.closest("[data-bind]");if(!el)return;
+  const b=el.dataset.bind,d=el.dataset,dateIso=ui.date||todayIso();
+  switch(b){
+    case "day-title-en":{const pd=programDay(dowMon(parseIso(dateIso)));
+      if(pd){pd.titleEn=el.value;save();}break;}
+    case "day-title-ar":{const pd=programDay(dowMon(parseIso(dateIso)));
+      if(pd){pd.titleAr=el.value;save();}break;}
+    case "pe-sets":{const p=state.programExercises.find(x=>x.id===d.id);
+      if(p){p.sets=Math.min(10,Math.max(1,Number(el.value)||1));save();}break;}
+    case "pe-reps":{const p=state.programExercises.find(x=>x.id===d.id);
+      if(p){p.repsText=el.value.trim()||"10";save();}break;}
+    case "pe-rest":{const p=state.programExercises.find(x=>x.id===d.id);
+      if(p){p.restSec=Math.max(0,Number(el.value)||0);save();}break;}
+    case "set-weight":{const s=sessionFor(dateIso);
+      s.items[Number(d.item)].sets[Number(d.set)].weightKg=
+        fromDisplay(Math.max(0,Number(el.value)||0));save();break;}
+    case "set-reps":{const s=sessionFor(dateIso);
+      s.items[Number(d.item)].sets[Number(d.set)].reps=
+        Math.max(0,Number(el.value)||0);save();break;}
+    case "session-notes":{const s=sessionFor(dateIso);
+      if(s){s.notes=el.value;save();}break;}
+    case "pref-name": state.prefs.name=el.value.trim();save();render();break;
+    case "pref-bool":{
+      state.prefs[d.key]=el.checked;save();
+      if(d.key==="notifications"&&el.checked&&"Notification"in window&&
+         Notification.permission==="default"){
+        const perm=await Notification.requestPermission();
+        if(perm!=="granted"){state.prefs.notifications=false;save();toast(t("notif_denied"));}
+      }
+      render();break;}
+    case "reminder-time":{
+      const[h,m]=el.value.split(":").map(Number);
+      if(!isNaN(h)){state.prefs.reminderHour=h;state.prefs.reminderMinute=m||0;save();}
+      break;}
+    case "import-file":{
+      const file=el.files&&el.files[0];if(!file)break;
+      try{
+        const parsed=JSON.parse(await file.text());
+        if(!parsed.prefs||!Array.isArray(parsed.exercises)||!parsed.sessions)
+          throw new Error("bad backup");
+        state=parsed;save();toast(t("import_done"));go("home");
+      }catch(e){toast(t("import_error"));}
+      break;}
+  }
+});
+
+/* ---------- init ---------- */
+if("serviceWorker"in navigator&&location.protocol.startsWith("http")){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  });
+}
+render();
+reminderCheck();

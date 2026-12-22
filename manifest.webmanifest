@@ -1,0 +1,28 @@
+{
+  "name": "NG7 FITNESS",
+  "short_name": "NG7 FITNESS",
+  "description": "Train Smarter. Build Strength. Bilingual workout tracker, local-first and offline.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071329",
+  "theme_color": "#071329",
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
