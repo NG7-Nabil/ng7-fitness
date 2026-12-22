@@ -1,6 +1,6 @@
 # NG7 FITNESS — Web App (PWA)
 
-**Train Smarter. Build Strength.** Bilingual (Arabic/English, full RTL) Liquid Glass
+**Train Smarter. Build Strength.** Trilingual (Arabic/English/French, full RTL for Arabic) Liquid Glass
 workout tracker. Local-first: no account, no server, your data stays on your device,
 works offline after first load.
 
