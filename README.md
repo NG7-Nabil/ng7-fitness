@@ -99,3 +99,28 @@ Serve the folder with any static server, e.g. `python3 -m http.server`.
   نسخة الملف الواحد والنسخة المستضافة).
 - **حذف كل البيانات** يمسح كل شيء على الجهاز بعد التأكيد.
 - مسح بيانات موقع Chrome يحذف بيانات التطبيق أيضًا — صدّر نسخة احتياطية أولًا.
+
+## What's new in v2 (2026-12-22)
+
+- **Liquid Glass sliding pill** bottom navigation (iOS-style): the glass capsule
+  glides to the tapped tab with a spring + stretch morph; same treatment on the
+  Progress segmented control. RTL-correct, respects reduced-motion.
+- **Exercise pictures** in rows, detail hero and live workout (19 of 25 exercises;
+  the rest use a generated glass illustration). Pictures need one online load,
+  then the service worker caches them for offline use.
+  Image credits: wger.de contributors (Everkinetic, Franpol, carlos3c, 54str,
+  clafal, Workout Guru and others), Creative Commons CC-BY-SA 3.0/4.0.
+  Note: free-exercise-db was rejected for images because its README warns the
+  images may not be public domain despite the Unlicense dataset.
+- **Workout time control**: Training / Searching for machine / Machine busy
+  (waiting) / Paused / Resting states with big buttons. Searching and waiting
+  never count as training time. Timestamp-based, so closing the app mid-wait
+  keeps exact times. Breakdown shown live, on completion, in day history and
+  Progress totals.
+- **Smart Queue**: machine busy → do the next exercise and come back later
+  (badge + last-one reminder), or one-tap same-muscle alternative swap.
+- **Smart suggestion** (+2.5 kg / +1 rep from last session), **warm-up ramp
+  generator**, **plate calculator**, per-set **effort** (easy/good/hard),
+  and a 3-tap **readiness check** (sleep/soreness/energy) that adjusts the
+  day's intensity note. No fabricated health metrics.
+- v1 data migrates automatically (same localStorage key, schema v2).

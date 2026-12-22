@@ -181,3 +181,78 @@ svg.chart{width:100%;height:auto;display:block}
 .empty{text-align:center;padding:26px 14px;color:var(--muted)}
 .empty .big{font-size:44px;margin-bottom:8px}
 @media (min-width:700px){ #app{padding-top:34px} }
+
+/* ===== NG7 FITNESS v2: liquid glass sliding pill, images, time control ===== */
+#bottomnav{overflow:hidden}
+#bottomnav .nav-pill{position:absolute;top:8px;bottom:8px;left:0;width:0;border-radius:20px;z-index:0;
+  background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(139,216,255,.20) 45%,rgba(118,91,255,.30));
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -8px 16px rgba(67,139,255,.25),0 8px 22px rgba(0,0,0,.35);
+  backdrop-filter:blur(10px) saturate(1.7);-webkit-backdrop-filter:blur(10px) saturate(1.7);
+  transition:transform .48s cubic-bezier(.34,1.45,.64,1),width .48s cubic-bezier(.34,1.45,.64,1);
+  will-change:transform,width;pointer-events:none}
+#bottomnav .nav-pill::after{content:"";position:absolute;inset:2px 8px auto;height:42%;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+#bottomnav button{position:relative;z-index:1}
+#bottomnav button.on{background:transparent;box-shadow:none;color:#fff}
+#bottomnav button.on .ic{transform:scale(1.18)}
+#bottomnav button .ic{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.seg{position:relative;overflow:hidden}
+.seg .seg-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;z-index:0;
+  background:var(--grad);box-shadow:0 6px 16px rgba(67,139,255,.4),inset 0 1px 0 rgba(255,255,255,.45);
+  transition:transform .42s cubic-bezier(.34,1.45,.64,1),width .42s cubic-bezier(.34,1.45,.64,1);pointer-events:none}
+.seg button{position:relative;z-index:1}
+.seg button.on{background:transparent;box-shadow:none}
+@media (prefers-reduced-motion:reduce){
+  #bottomnav .nav-pill,.seg .seg-pill{transition:none}
+  .view,.logo-mark,.celebrate .burst{animation:none}
+}
+.exthumb{width:56px;height:56px;flex:0 0 auto;border-radius:16px;overflow:hidden;position:relative;
+  background:linear-gradient(150deg,rgba(139,216,255,.3),rgba(118,91,255,.28));
+  border:1px solid rgba(200,230,255,.4);display:flex;align-items:center;justify-content:center}
+.exthumb img{width:100%;height:100%;object-fit:contain;background:#F4F8FF;display:block}
+.exthumb .fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+.exthumb.noimg .fallback{display:flex}
+.exhero{height:230px;border-radius:22px;margin-bottom:14px;overflow:hidden;position:relative;
+  background:radial-gradient(ellipse at 30% 20%,rgba(139,216,255,.35),transparent 60%),
+             radial-gradient(ellipse at 78% 88%,rgba(118,91,255,.5),transparent 62%),
+             linear-gradient(160deg,#16305E,#0A1B3A);
+  border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.exhero img{width:100%;height:100%;object-fit:contain;background:#F4F8FF;display:block}
+.exhero .fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+.exhero.noimg .fallback{display:flex}
+.hero-title{font-size:34px;line-height:1.05;font-weight:900;letter-spacing:.5px;margin:2px 0 6px;
+  background:linear-gradient(90deg,#F5F8FF,#8BD8FF 55%,#B9A8FF);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.statepill{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:14px;
+  padding:7px 16px;border-radius:999px;border:1px solid var(--border);background:var(--glass)}
+.statepill.training{color:var(--success)} .statepill.searching{color:var(--light)}
+.statepill.waiting{color:var(--orange)} .statepill.paused{color:var(--muted)}
+.statepill.resting{color:#B9A8FF}
+.statepill .pulse{width:9px;height:9px;border-radius:50%;background:currentColor;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+.timegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.timegrid .stat{padding:10px 6px}
+.timegrid .num{font-size:17px;font-variant-numeric:tabular-nums}
+.statebtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.statebtns .btn{padding:12px 6px;font-size:14px}
+.statebtns .btn.active{outline:2px solid var(--light);outline-offset:1px}
+.badge-wait{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#1A1206;
+  background:linear-gradient(90deg,#FFD166,var(--orange));padding:4px 11px;border-radius:999px}
+.suggest{display:flex;align-items:center;gap:10px;margin-top:10px;padding:11px 13px;border-radius:16px;
+  background:linear-gradient(160deg,rgba(88,217,165,.18),rgba(67,139,255,.10));
+  border:1px solid rgba(88,217,165,.45);font-size:14px}
+.effortrow{display:flex;align-items:center;gap:7px;margin:-2px 0 10px;padding-inline-start:42px}
+.effortrow .lbl{font-size:12px;color:var(--muted);font-weight:700}
+.effortchip{appearance:none;cursor:pointer;font:inherit;font-size:12px;font-weight:750;color:var(--muted);
+  background:var(--glass2);border:1px solid var(--border);border-radius:999px;padding:5px 12px;transition:all .15s ease}
+.effortchip:active{transform:scale(.93)}
+.effortchip.on{background:var(--grad);color:#fff;border-color:transparent}
+.readyrow{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.readyrow .lbl{width:86px;flex:0 0 auto;font-weight:700;font-size:14px}
+.readyrow .chiprow{padding:0;flex-wrap:nowrap}
+.banner{display:flex;gap:10px;align-items:center;padding:13px 15px;border-radius:18px;margin-bottom:14px;
+  background:linear-gradient(160deg,rgba(255,209,102,.22),rgba(255,159,67,.12));
+  border:1px solid rgba(255,209,102,.55);font-weight:650}
+.platerow{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid rgba(180,220,255,.14)}
+.platerow:last-child{border-bottom:0}
