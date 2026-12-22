@@ -8,7 +8,8 @@ const GROUP_COLORS = {Chest:"#438BFF",Back:"#765BFF",Shoulders:"#8BD8FF",Arms:"#
 const GROUP_ICONS = {Chest:"🏋️",Back:"🧲",Shoulders:"🔺",Arms:"💪",Legs:"🦵",
   Forearms:"✊",Grip:"✊",Mobility:"🧘",Cardio:"🚶",Custom:"⭐"};
 
-function defaultPrefs(){return{onboarded:false,name:"",language:"en",units:"kg",
+function detectLang(){const l=((navigator.language||"en")+"").toLowerCase();return l.startsWith("fr")?"fr":l.startsWith("ar")?"ar":"en";}
+function defaultPrefs(){return{onboarded:false,name:"",language:detectLang(),units:"kg",
   experience:"beginner",goal:"strength",notifications:false,reminderHour:17,reminderMinute:30,
   reminderDays:[1,2,4,5],restDefaultSec:90,vibration:true,sound:true,haptics:true,weeklyGoal:4};}
 function seedState(){
@@ -22,7 +23,7 @@ function emptyBuckets(){return{training:0,searching:0,waiting:0,paused:0,resting
 function migrateState(st){
   if(!st||!st.prefs||!Array.isArray(st.exercises))return seedState();
   st.prefs=Object.assign(defaultPrefs(),st.prefs);
-  if(!["en","ar","fr"].includes(st.prefs.language))st.prefs.language="en";
+  if(!["en","ar","fr"].includes(st.prefs.language))st.prefs.language=detectLang();
   /* merge newer localized fields (e.g. French) into stored data, keeping user edits */
   const seedEx=Object.fromEntries(DATA.exercises.map(e=>[e.id,e]));
   st.exercises.forEach(e=>{const s=seedEx[e.id];if(!s)return;

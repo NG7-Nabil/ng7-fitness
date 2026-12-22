@@ -1,4 +1,4 @@
-const CACHE = "ng7-fitness-v4";
+const CACHE = "ng7-fitness-v5";
 const IMG_CACHE = "ng7-images-v1";
 const SHELL = [
   "./", "./index.html", "./styles.css", "./app.js",
