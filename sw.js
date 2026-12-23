@@ -1,8 +1,8 @@
-/* NG7 FITNESS service worker v8.
+/* NG7 FITNESS service worker v10.
    Shell = network-first so a published update reaches installed copies on the
    next online open; cache is the offline fallback. Exercise pictures stay
    cache-first. Only successful responses are ever cached. */
-const CACHE = "ng7-fitness-v9";
+const CACHE = "ng7-fitness-v10";
 const IMG_CACHE = "ng7-images-v1";
 const SHELL = [
   "./", "./index.html", "./styles.css", "./app.js",
@@ -51,8 +51,9 @@ async function cacheFirst(request) {
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
-  // Exercise pictures (wger.de): cache-first so they work offline after first view.
-  if (url.origin === "https://wger.de" && url.pathname.startsWith("/media/exercise-images/")) {
+  // Exercise pictures (wger.de / Wikimedia): cache-first, offline after first view.
+  if ((url.origin === "https://wger.de" && url.pathname.startsWith("/media/exercise-images/")) ||
+      url.origin === "https://thumb.wikimedia.org") {
     e.respondWith(
       caches.open(IMG_CACHE).then(async (cache) => {
         const hit = await cache.match(e.request);

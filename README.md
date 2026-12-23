@@ -41,9 +41,12 @@ Option B — hosted PWA (full install + offline + notifications):
 
 ## Features
 
-Onboarding (language/units/experience/goal), editable weekly program
-(Mon Push, Tue Pull, Wed Recovery, Thu Legs, Fri Upper, Sat Grip optional,
-Sun Rest), weekly calendar with status colors and week navigation, exercise
+Onboarding (language/units/experience/goal), editable weekly program —
+Nabil's FINAL TRAINING PROGRAM (Mon Upper Body Strength, Tue Lower Body
+Strength, Wed Rest, Thu Light Recovery & Mobility Support, Fri Full Body
+Strength, Sat Athletic Conditioning, Sun Complete Rest; 2 hours reserved
+per session, not continuous training; gym machines/dumbbells/cables/cardio
+only, no home-exercise section), weekly calendar with status colors and week navigation, exercise
 detail with instructions/mistakes/safety/favorite + Watch Exercise Video
 (YouTube search for the exact exercise), live workout logging with session
 timer, set editing, skip, notes, explicit finish, rest timer with
@@ -99,6 +102,25 @@ Serve the folder with any static server, e.g. `python3 -m http.server`.
   نسخة الملف الواحد والنسخة المستضافة).
 - **حذف كل البيانات** يمسح كل شيء على الجهاز بعد التأكيد.
 - مسح بيانات موقع Chrome يحذف بيانات التطبيق أيضًا — صدّر نسخة احتياطية أولًا.
+
+## Final Training Program (2026-12-23, SW ng7-fitness-v10)
+
+The whole program was replaced with Nabil's FINAL TRAINING PROGRAM
+(strength, kickboxing preparation, mobility): 5 gym days, Wednesday and
+Sunday complete rest, general rules shown in-app, rest defaults 90–120s
+main / 60–90s accessory, duration and per-side logging (bike, treadmill,
+farmer's carry, Pallof/woodchop/external rotation), Thursday 1–2 set
+ranges labelled honestly. A one-time migration replaces the old program on
+installed copies while preserving history, PRs, settings, favorites and
+custom exercises; later edits are never overwritten. Every program
+exercise has a real instructional picture (wger.de / Wikimedia Commons,
+Creative Commons, credits in-app) except Cable Woodchop, which uses the
+glass fallback illustration — no licensed matching picture was found.
+Close matches: Biceps Curl Machine (preacher-curl illustration), Reverse
+Pec Deck (cable rear-delt fly), Assisted Pull-up (pull-up illustration),
+Farmer's Carry (farmer's walk photo with strongman implements).
+Home Back Mobility from the original spec was removed at Nabil's
+correction («لا تحط تمارين البيت») — do not re-add home exercises.
 
 ## What's new in v2 (2026-12-22)
 
