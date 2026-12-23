@@ -1002,7 +1002,7 @@ function viewProgress(){
   }
   const segs=Object.entries(st.muscle).sort((a,b)=>b[1]-a[1])
     .map(([g,v])=>({label:g,value:v,color:GROUP_COLORS[g]||"#A9BBD8"}));
-  const segBtn=(v,l)=>`<button class="${range===v?"on":""}" data-action="range" data-value="${v}">${esc(l)}</button>`;
+  const segBtn=(v,l)=>`<button class="${range===v?"on":""}" aria-pressed="${range===v}" data-action="range" data-value="${v}">${esc(l)}</button>`;
   return `<div class="view">
     ${headerRow(t("progress"),t("progress_sub"))}
     <div class="seg" data-pill="progress"><span class="seg-pill"></span>${segBtn("week",t("week"))}${segBtn("month",t("month"))}${segBtn("year",t("year"))}${segBtn("all",t("all_time"))}</div>
@@ -1229,6 +1229,7 @@ function render(){
   nav.hidden=false;
   renderNav(nav);
   positionPills();
+  document.querySelectorAll("[data-pill]").forEach(attachSegDrag);
   startLiveTick();
   const ls=document.getElementById("lib-search");
   if(ls)ls.addEventListener("input",()=>{ui.search=ls.value;
@@ -1302,36 +1303,36 @@ function paintNavDrag(d){
   d.pill.style.transform=
     `translateX(${d.currentX}px) scale(${st.x.toFixed(3)},${st.y.toFixed(3)})`;
 }
-function attachNavDrag(nav){
-  if(!nav||nav._dragBound)return;
-  nav._dragBound=true;
-  nav.addEventListener("pointerdown",ev=>{
+function attachPillDrag(box,opts){
+  if(!box||box._dragBound)return;
+  box._dragBound=true;
+  box.addEventListener("pointerdown",ev=>{
     if(navDrag||ev.isPrimary===false)return;
     if(ev.pointerType==="mouse"&&ev.button!==0)return;
-    const pill=nav.querySelector(".nav-pill");
-    const buttons=[...nav.querySelectorAll("button")];
+    const pill=box.querySelector(opts.pill);
+    const buttons=[...box.querySelectorAll("button")];
     if(!pill||!buttons.length)return;
-    const geo=buttons.map(b=>({view:b.dataset.view,x:b.offsetLeft,w:b.offsetWidth,
+    const geo=buttons.map(b=>({view:opts.value(b),x:b.offsetLeft,w:b.offsetWidth,
       center:b.offsetLeft+b.offsetWidth/2}));
     const activeIndex=Math.max(0,buttons.findIndex(b=>b.classList.contains("on")));
     const width=pill.offsetWidth||geo[activeIndex].w;
-    const rect=nav.getBoundingClientRect();
+    const rect=box.getBoundingClientRect();
     const fingerX=ev.clientX-rect.left;
     const targetX=navFingerX(geo,width,fingerX);
-    navDrag={id:ev.pointerId,nav,pill,buttons,geo,activeIndex,rectLeft:rect.left,
+    navDrag={id:ev.pointerId,box,nav:box,opts,pill,buttons,geo,activeIndex,rectLeft:rect.left,
       startClientX:ev.clientX,targetX,
       currentX:pill._geo?pill._geo.x:geo[activeIndex].x,
       width,moved:false,lastX:ev.clientX,lastT:performance.now(),velocity:0,raf:0,
       reduced:typeof reducedMotion==="function"&&reducedMotion()};
     const d=navDrag;
     pill.style.width=width+"px";
-    nav.classList.add("dragging");
+    box.classList.add("dragging");
     const near=navNearestIndex(geo.map(g=>g.center),targetX+width/2);
     buttons.forEach((b,i)=>b.classList.toggle("drag-near",i===near));
-    /* Capture on the pressed button (not the nav) so the tap click still
-       targets that button; gap/padding presses capture on the nav. */
+    /* Capture on the pressed button (not the box) so the tap click still
+       targets that button; gap/padding presses capture on the box. */
     const btn=ev.target.closest?ev.target.closest("button"):null;
-    try{(btn||nav).setPointerCapture(ev.pointerId);}catch(e){}
+    try{(btn||box).setPointerCapture(ev.pointerId);}catch(e){}
     /* Glide under the finger immediately (direct, no rebound); once he
        actually drags, painting switches to synchronous 1:1 tracking. */
     const glide=()=>{
@@ -1344,7 +1345,7 @@ function attachNavDrag(nav){
     };
     glide();
   });
-  nav.addEventListener("pointermove",ev=>{
+  box.addEventListener("pointermove",ev=>{
     const d=navDrag;
     if(!d||ev.pointerId!==d.id)return;
     const dx=ev.clientX-d.startClientX;
@@ -1376,21 +1377,22 @@ function attachNavDrag(nav){
          off-center, settle the pill back onto it; another tab's click
          re-renders and positionPills lands it there. */
       const btn=ev.target.closest?ev.target.closest("button"):null;
-      if(!btn||btn.dataset.view===d.geo[d.activeIndex].view)
+      if(!btn||d.opts.value(btn)===d.geo[d.activeIndex].view)
         movePill(d.pill,d.buttons[d.activeIndex]);
+      else if(d.opts.onTap)d.opts.onTap(d);
       return;
     }
     suppressNavClickUntil=Date.now()+400;
     const rel=navDragRelease(d.geo.map(g=>g.center),
       d.targetX+d.width/2,d.activeIndex);
     if(rel.changed){
-      buzz(8);ui.editDay=false;go(d.geo[rel.index].view);
+      buzz(8);d.opts.onSelect(d,rel.index);
     }else{
       movePill(d.pill,d.buttons[d.activeIndex]);
     }
   };
-  nav.addEventListener("pointerup",ev=>finish(ev,false));
-  nav.addEventListener("pointercancel",ev=>finish(ev,true));
+  box.addEventListener("pointerup",ev=>finish(ev,false));
+  box.addEventListener("pointercancel",ev=>finish(ev,true));
 }
 function cancelNavDrag(){
   const d=navDrag;if(!d)return;
@@ -1401,11 +1403,26 @@ function cancelNavDrag(){
   if(d.moved)suppressNavClickUntil=Date.now()+400;
   movePill(d.pill,d.buttons[d.activeIndex]);
 }
+function attachNavDrag(nav){
+  attachPillDrag(nav,{pill:".nav-pill",value:b=>b.dataset.view,
+    onSelect:(d,i)=>{ui.editDay=false;go(d.geo[i].view);}});
+}
+/* Progress range pill (Semaine/Mois/Année/Tout): same finger drag as the
+   bottom menu. On release/tap the pill's current position is handed to
+   positionPills via ui._pillGeo, so the re-rendered pill starts exactly
+   where the finger left it and settles smoothly — no snap, no flicker. */
+function attachSegDrag(box){
+  attachPillDrag(box,{pill:".seg-pill",value:b=>b.dataset.value,
+    onTap:d=>{ui._pillGeo[box.dataset.pill]={x:d.currentX,w:d.width};},
+    onSelect:(d,i)=>{ui._pillGeo[box.dataset.pill]={x:d.targetX,w:d.width};
+      ui.progressRange=d.geo[i].view;render();}});
+}
 function positionPills(){
   const nav=document.getElementById("bottomnav");
-  if(nav&&!nav.hidden&&!navDrag)
+  if(nav&&!nav.hidden&&!(navDrag&&navDrag.box===nav))
     movePill(nav.querySelector(".nav-pill"),nav.querySelector("button.on"));
   document.querySelectorAll("[data-pill]").forEach(box=>{
+    if(navDrag&&navDrag.box===box)return;
     const pill=box.querySelector(".seg-pill"),btn=box.querySelector("button.on");
     if(!pill||!btn)return;
     const key=box.dataset.pill,prev=ui._pillGeo[key];
@@ -1423,7 +1440,7 @@ window.addEventListener("blur",cancelNavDrag);
 document.addEventListener("click",async(ev)=>{
   const el=ev.target.closest("[data-action]");
   /* The click that ends a menu drag must not also fire as a tab tap. */
-  if(el&&el.dataset.action==="nav"&&Date.now()<suppressNavClickUntil)return;
+  if(el&&(el.dataset.action==="nav"||el.dataset.action==="range")&&Date.now()<suppressNavClickUntil)return;
   if(state.prefs.haptics&&ev.target.closest("button")&&navigator.vibrate)navigator.vibrate(8);
   if(!el)return;
   const a=el.dataset.action,d=el.dataset;
