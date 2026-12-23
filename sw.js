@@ -1,8 +1,8 @@
-/* NG7 FITNESS service worker v6.
+/* NG7 FITNESS service worker v7.
    Shell = network-first so a published update reaches installed copies on the
    next online open; cache is the offline fallback. Exercise pictures stay
    cache-first. Only successful responses are ever cached. */
-const CACHE = "ng7-fitness-v6";
+const CACHE = "ng7-fitness-v7";
 const IMG_CACHE = "ng7-images-v1";
 const SHELL = [
   "./", "./index.html", "./styles.css", "./app.js",

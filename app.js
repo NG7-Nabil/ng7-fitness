@@ -1261,10 +1261,112 @@ function renderNav(nav){
     const on=b.dataset.view===active;
     b.classList.toggle("on",on);
     if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+  attachNavDrag(nav);
+}
+/* Draggable bottom-menu pill (like the NG7 dock): press and drag, the glass
+   pill follows the finger with a subtle liquid stretch; tabs do not switch
+   while passing over them — on release it settles directly (no rebound)
+   onto the nearest tab and opens it. Geometry comes from real button boxes
+   (offsetLeft), so RTL and LTR behave identically. Pure helpers first so
+   the regression suite can test the geometry both ways. */
+function clampNavDrag(x,min,max){return Math.min(max,Math.max(min,x));}
+function navNearestIndex(centers,x){
+  let best=0,bd=Infinity;
+  centers.forEach((c,i)=>{const d=Math.abs(c-x);if(d<bd){bd=d;best=i;}});
+  return best;
+}
+function navDragRelease(centers,pillCenter,activeIndex){
+  const index=navNearestIndex(centers,pillCenter);
+  return{index,changed:index!==activeIndex};
+}
+function navDragStretch(velocity,reduced){
+  if(reduced)return{x:1,y:1};
+  const s=Math.min(.14,Math.abs(velocity)*.09);
+  return{x:Number((1+s).toFixed(3)),y:Number((1-s*.55).toFixed(3))};
+}
+function navDragStep(current,target,reduced){
+  return reduced?target:current+(target-current)*.8;
+}
+let navDrag=null,suppressNavClickUntil=0;
+function attachNavDrag(nav){
+  if(!nav||nav._dragBound)return;
+  nav._dragBound=true;
+  nav.addEventListener("pointerdown",ev=>{
+    if(navDrag||ev.isPrimary===false)return;
+    if(ev.pointerType==="mouse"&&ev.button!==0)return;
+    const btn=ev.target.closest?ev.target.closest("button"):null;
+    const pill=nav.querySelector(".nav-pill");
+    const buttons=[...nav.querySelectorAll("button")];
+    if(!btn||!pill||!buttons.length)return;
+    const geo=buttons.map(b=>({view:b.dataset.view,x:b.offsetLeft,w:b.offsetWidth,
+      center:b.offsetLeft+b.offsetWidth/2}));
+    const activeIndex=Math.max(0,buttons.findIndex(b=>b.classList.contains("on")));
+    const startX=geo[activeIndex].x;
+    navDrag={id:ev.pointerId,nav,pill,buttons,geo,activeIndex,
+      startClientX:ev.clientX,startX,targetX:startX,currentX:startX,
+      width:geo[activeIndex].w,moved:false,lastX:ev.clientX,
+      lastT:performance.now(),velocity:0,raf:0,
+      reduced:typeof reducedMotion==="function"&&reducedMotion(),
+      minX:Math.min(...geo.map(g=>g.x)),maxX:Math.max(...geo.map(g=>g.x))};
+    try{btn.setPointerCapture(ev.pointerId);}catch(e){}
+  });
+  nav.addEventListener("pointermove",ev=>{
+    const d=navDrag;
+    if(!d||ev.pointerId!==d.id)return;
+    const dx=ev.clientX-d.startClientX;
+    if(!d.moved&&Math.abs(dx)<6)return;
+    if(!d.moved){d.moved=true;d.nav.classList.add("dragging");}
+    ev.preventDefault();
+    const now=performance.now(),dt=Math.max(1,now-d.lastT);
+    d.velocity=d.velocity*.6+((ev.clientX-d.lastX)/dt)*.4;
+    d.lastX=ev.clientX;d.lastT=now;
+    d.targetX=clampNavDrag(d.startX+dx,d.minX,d.maxX);
+    const near=navNearestIndex(d.geo.map(g=>g.center),d.targetX+d.width/2);
+    d.buttons.forEach((b,i)=>b.classList.toggle("drag-near",i===near));
+    const paint=()=>{
+      d.raf=0;
+      d.currentX=navDragStep(d.currentX,d.targetX,d.reduced);
+      const st=navDragStretch(d.velocity,d.reduced);
+      d.pill.style.transform=
+        `translateX(${d.currentX}px) scale(${st.x.toFixed(3)},${st.y.toFixed(3)})`;
+      if(Math.abs(d.targetX-d.currentX)>.4)d.raf=requestAnimationFrame(paint);
+    };
+    if(!d.raf)d.raf=requestAnimationFrame(paint);
+  });
+  const finish=(ev,cancelled)=>{
+    const d=navDrag;
+    if(!d||ev.pointerId!==d.id)return;
+    navDrag=null;
+    if(d.raf)cancelAnimationFrame(d.raf);
+    d.nav.classList.remove("dragging");
+    d.buttons.forEach(b=>b.classList.remove("drag-near"));
+    if(!d.moved)return; /* plain tap: the click handler does its usual job */
+    suppressNavClickUntil=Date.now()+400;
+    if(cancelled){movePill(d.pill,d.buttons[d.activeIndex]);return;}
+    const rel=navDragRelease(d.geo.map(g=>g.center),
+      d.targetX+d.width/2,d.activeIndex);
+    if(rel.changed){
+      buzz(8);ui.editDay=false;go(d.geo[rel.index].view);
+    }else{
+      movePill(d.pill,d.buttons[d.activeIndex]);
+    }
+  };
+  nav.addEventListener("pointerup",ev=>finish(ev,false));
+  nav.addEventListener("pointercancel",ev=>finish(ev,true));
+}
+function cancelNavDrag(){
+  const d=navDrag;if(!d)return;
+  navDrag=null;
+  if(d.raf)cancelAnimationFrame(d.raf);
+  d.nav.classList.remove("dragging");
+  d.buttons.forEach(b=>b.classList.remove("drag-near"));
+  if(d.moved){suppressNavClickUntil=Date.now()+400;
+    movePill(d.pill,d.buttons[d.activeIndex]);}
 }
 function positionPills(){
   const nav=document.getElementById("bottomnav");
-  if(nav&&!nav.hidden)movePill(nav.querySelector(".nav-pill"),nav.querySelector("button.on"));
+  if(nav&&!nav.hidden&&!(navDrag&&navDrag.moved))
+    movePill(nav.querySelector(".nav-pill"),nav.querySelector("button.on"));
   document.querySelectorAll("[data-pill]").forEach(box=>{
     const pill=box.querySelector(".seg-pill"),btn=box.querySelector("button.on");
     if(!pill||!btn)return;
@@ -1275,12 +1377,15 @@ function positionPills(){
   });
 }
 let resizeTick=null;
-window.addEventListener("resize",()=>{clearTimeout(resizeTick);
+window.addEventListener("resize",()=>{cancelNavDrag();clearTimeout(resizeTick);
   resizeTick=setTimeout(()=>{positionPills();drawStars();},120);});
+window.addEventListener("blur",cancelNavDrag);
 
 /* ---------- actions ---------- */
 document.addEventListener("click",async(ev)=>{
   const el=ev.target.closest("[data-action]");
+  /* The click that ends a menu drag must not also fire as a tab tap. */
+  if(el&&el.dataset.action==="nav"&&Date.now()<suppressNavClickUntil)return;
   if(state.prefs.haptics&&ev.target.closest("button")&&navigator.vibrate)navigator.vibrate(8);
   if(!el)return;
   const a=el.dataset.action,d=el.dataset;
