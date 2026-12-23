@@ -1,11 +1,20 @@
-const CACHE = "ng7-fitness-v5";
+/* NG7 FITNESS service worker v6.
+   Shell = network-first so a published update reaches installed copies on the
+   next online open; cache is the offline fallback. Exercise pictures stay
+   cache-first. Only successful responses are ever cached. */
+const CACHE = "ng7-fitness-v6";
 const IMG_CACHE = "ng7-images-v1";
 const SHELL = [
   "./", "./index.html", "./styles.css", "./app.js",
-  "./manifest.webmanifest", "./icon.svg"
+  "./manifest.webmanifest", "./icon.svg", "./favicon.png",
+  "./icons/icon-192.png", "./icons/icon-512.png",
+  "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"
 ];
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // Per-file precache: one missing asset must never block the whole update.
+  e.waitUntil(caches.open(CACHE)
+    .then((c) => Promise.allSettled(SHELL.map((u) => c.add(u))))
+    .then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(
@@ -15,6 +24,30 @@ self.addEventListener("activate", (e) => {
       .then(() => self.clients.claim())
   );
 });
+async function networkFirst(request) {
+  const cache = await caches.open(CACHE);
+  try {
+    const res = await fetch(request);
+    if (res.ok) cache.put(request, res.clone());
+    return res;
+  } catch (err) {
+    const hit = await cache.match(request);
+    if (hit) return hit;
+    if (request.mode === "navigate") {
+      const shell = await cache.match("./index.html");
+      if (shell) return shell;
+    }
+    throw err;
+  }
+}
+async function cacheFirst(request) {
+  const cache = await caches.open(CACHE);
+  const hit = await cache.match(request);
+  if (hit) return hit;
+  const res = await fetch(request);
+  if (res.ok) cache.put(request, res.clone());
+  return res;
+}
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
@@ -32,15 +65,9 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   if (url.origin !== self.location.origin) return;
-  e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then((hit) =>
-      hit || fetch(e.request).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy));
-        return res;
-      }).catch(() => caches.match("./index.html"))
-    )
-  );
+  const isShell = e.request.mode === "navigate" ||
+    /\/(index\.html|app\.js|styles\.css|manifest\.webmanifest|sw\.js)?$/.test(url.pathname);
+  e.respondWith(isShell ? networkFirst(e.request) : cacheFirst(e.request));
 });
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();

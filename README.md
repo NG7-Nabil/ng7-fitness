@@ -124,3 +124,60 @@ Serve the folder with any static server, e.g. `python3 -m http.server`.
   and a 3-tap **readiness check** (sleep/soreness/energy) that adjusts the
   day's intensity note. No fabricated health metrics.
 - v1 data migrates automatically (same localStorage key, schema v2).
+
+## What's new in v3 (2026-12-23) — NG7 craft transferred into FITNESS
+
+At Nabil's request («حط مميزات من NG7 في NG7 fitness»), the NG7 main site's
+craft was adapted into FITNESS without changing the main site and without
+recoloring FITNESS (navy/violet identity kept):
+
+- Transparent liquid glass: the star field and glows show through cards;
+  lighter blur on phone (6px cards / 10px nav) and no backdrop blur on the
+  nav while scrolling, for smoothness.
+- Still star field with depth: drawn once, sleeps when idle, only answers
+  scroll with a small depth shift; fewer stars on phone.
+- A soft silver star appears where you tap.
+- Short cinematic entry (about 1s, tap to skip, off with reduced motion).
+- Glassy NG7 logo (header pill + onboarding mark) compresses like a water
+  droplet on tap — no show effects.
+- Direct motion everywhere: every easing is now cubic-bezier(.22,1,.36,1);
+  the old spring/overshoot pill, icon and celebration easings are gone.
+  The liquid-glass sliding pill nav/segmented control remains, gliding
+  directly to the tapped tab; subviews (day/live/library/tendon) now keep
+  the correct parent tab lit.
+- Luxury finish: thinner hairlines, softer shadows, tighter headline
+  tracking, focus-visible outlines, aria-pressed/current/labels, dialog
+  sheets with Escape to close.
+- Deliberately NOT transferred: idle clock, galaxy/space mode, admin, QR,
+  marquee/FAQ/showcase, and the personal water-droplet sound file.
+
+### Full-code audit fixes in v3
+
+- Sheet buttons were dead in a real browser: an inline
+  `onclick="event.stopPropagation()"` on the sheet stopped every inner
+  button click from reaching the delegated document handler. Removed
+  (backdrop-click-to-close already checks the exact target).
+- Personal records, strength history and "last set" no longer count
+  warm-up sets.
+- Onboarding name no longer wipes when tapping a language/units/goal chip;
+  language choice persists immediately.
+- A completed workout no longer offers "Start" again or opens a broken
+  live timer state; it shows the day summary.
+- Malformed storage/backup data is sanitized field-by-field instead of
+  crashing views; import validates shape before replacing data.
+- Imported exercise/program ids are escaped in attributes.
+- Manifest now references the real PNG icons (192/512/maskable), the page
+  links the PNG favicon + Apple touch icon, and notifications use the PNG
+  icon. Service worker v6 is network-first for the app shell (published
+  updates reach installed copies on the next online open, cache is the
+  offline fallback), precaches the icons, and only caches OK responses.
+- Dead code removed (unused helpers/action, idle floaty logo animation,
+  huge blur-filter glows replaced with radial gradients).
+- Regression suite: `../tests/regression.mjs` (not published) — 70 passed /
+  28 failed before v3, 107 passed / 0 failed after. Covers first-launch
+  language, all views in AR/EN/FR, nav mapping, workout buckets, Smart
+  Queue, rest timer, finish, PR warm-up exclusion, helpers, v1 migration,
+  malformed data, export/import round-trip, onboarding name, PWA/manifest/
+  SW checks, and no-overshoot/no-parked-ideas guards.
+- Still needs Nabil's phone check: real smoothness, entry/star feel,
+  install update arriving, and offline restart on the POCO X7 Pro.

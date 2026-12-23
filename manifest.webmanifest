@@ -1,7 +1,7 @@
 {
   "name": "NG7 FITNESS",
   "short_name": "NG7 FITNESS",
-  "description": "Train Smarter. Build Strength. Bilingual workout tracker, local-first and offline.",
+  "description": "Train Smarter. Build Strength. Trilingual (Arabic/English/French) workout tracker, local-first and offline.",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",
@@ -11,18 +11,35 @@
   "theme_color": "#071329",
   "lang": "en",
   "dir": "ltr",
+  "categories": [
+    "fitness",
+    "health",
+    "sports"
+  ],
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "maskable"
+      "purpose": "any"
     }
   ]
 }
