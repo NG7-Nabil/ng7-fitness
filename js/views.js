@@ -37,16 +37,19 @@ function estMinutes(S,dow){
     a+p.sets*((p.mode==='duration'||p.mode==='rounds'?(p.durationSec||60):45)+p.restSec),0);
   return Math.max(10,Math.round(sec/60/5)*5);}
 
-/* ---------- brand mark: barbell plates forming an upward step ----------
-   Distinct silhouette: three ascending plates + bar, electric blue on
-   charcoal. Not a ring, not the old navy/violet gradient. */
+/* ---------- brand mark: symmetric barbell (v13) ----------
+   Large electric-blue plate + smaller grey plate each side, white bar
+   protruding past both ends. Replaces the ascending-bars mark that
+   read as an audio recorder (Nabil 2026-12-28). Same geometry as
+   icon.svg / launcher icon, minus the NG7 wordmark (brand text sits
+   beside it in-app). */
 export function markSvg(size=26){
   return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
-    <rect x="4" y="20" width="40" height="5" rx="2.5" fill="#f4f6f8"/>
-    <rect x="8" y="13" width="6" height="19" rx="3" fill="#2f7bff"/>
-    <rect x="17" y="8" width="6" height="29" rx="3" fill="#2f7bff"/>
-    <rect x="27" y="13" width="6" height="19" rx="3" fill="rgba(244,246,248,.55)"/>
-    <rect x="36" y="17" width="5" height="11" rx="2.5" fill="rgba(244,246,248,.35)"/>
+    <rect x="3" y="21.5" width="42" height="5" rx="2.5" fill="#f4f6f8"/>
+    <rect x="7" y="15.5" width="4.5" height="17" rx="2" fill="#aeb9c6"/>
+    <rect x="36.5" y="15.5" width="4.5" height="17" rx="2" fill="#aeb9c6"/>
+    <rect x="13" y="10" width="6" height="28" rx="2.5" fill="#2f7bff"/>
+    <rect x="29" y="10" width="6" height="28" rx="2.5" fill="#2f7bff"/>
   </svg>`;
 }
 function header(S,title,sub){

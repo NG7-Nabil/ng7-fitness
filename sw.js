@@ -1,9 +1,9 @@
-/* NG7 FITNESS rebuild service worker — ng7-fitness-v12.
+/* NG7 FITNESS rebuild service worker — ng7-fitness-v13.
    Shell (HTML/CSS/JS modules/manifest/icons) is network-first so a
    published update reaches installed copies on the next online open;
    cache is the offline fallback. Exercise pictures (wger.de /
    Wikimedia) are cache-first. Only successful responses are cached. */
-const CACHE = "ng7-fitness-v12";
+const CACHE = "ng7-fitness-v13";
 const IMG_CACHE = "ng7-images-v1";
 const SHELL = [
   "./", "./index.html", "./css/design.css",
