@@ -4,10 +4,9 @@ Premium athletic performance platform. Deep charcoal / rich black /
 soft white / restrained electric blue. Trilingual Arabic (RTL) /
 English / French, local-first, offline PWA, no account.
 
-**Status: built and tested locally, NOT published.** `web/` (v10) is
-untouched; publishing = copy this folder over `web/` (or point Pages at
-it) after Nabil's go-ahead. Service worker is `ng7-fitness-v11`, so an
-installed v10 copy picks the rebuild up on its next online open.
+**Status: published.** Service worker is `ng7-fitness-v12` (safe-area
+fix: header clears the status bar / front camera in the APK and PWA),
+so an installed copy picks the update up on its next online open.
 
 ## Run locally
 
@@ -27,7 +26,7 @@ http(s), not `file://`.
 | `js/domain.js` | Pure logic: stats, PRs, readiness, boxing/rest math, nav geometry |
 | `js/views.js` | Render functions per screen + sheets |
 | `js/app.js` | Router, droplet nav, delegation, timers, boot, SW |
-| `sw.js` | `ng7-fitness-v11`: network-first shell (all modules precached), cache-first exercise images |
+| `sw.js` | `ng7-fitness-v12`: network-first shell (all modules precached), cache-first exercise images |
 
 ## Program (exact, editable, resettable)
 
