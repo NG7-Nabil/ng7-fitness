@@ -24,7 +24,7 @@ export function defaultPrefs(navLang){
     experience:'beginner',goal:'strength',notifications:false,
     reminderHour:17,reminderMinute:30,reminderDays:[1,2,4,5,6],
     restDefaultSec:90,vibration:true,sound:true,haptics:true,weeklyGoal:5,
-    autoRest:true,boxing:{rounds:3,workSec:120,restSec:60,prepSec:10}};
+    autoRest:true,entryAnimation:true,nameMigrationV15:true,boxing:{rounds:3,workSec:120,restSec:60,prepSec:10}};
 }
 export function seedState(navLang){
   return{version:3,programVersion:PROGRAM_VERSION,prefs:defaultPrefs(navLang),
@@ -47,7 +47,15 @@ function sanitizePrefs(raw,navLang){
   if(!['kg','lb'].includes(p.units))p.units='kg';
   if(!['beginner','intermediate','advanced'].includes(p.experience))p.experience='beginner';
   if(!['strength','muscle','boxing','general'].includes(p.goal))p.goal='strength';
-  p.name=str(p.name).slice(0,80);p.onboarded=!!p.onboarded;
+  p.name=str(p.name).slice(0,80).trim();p.onboarded=!!p.onboarded;
+  /* v15: no baked-in personal name. Older builds suggested one in the
+     name fields; clear that exact stored value once, whatever its
+     provenance, then remember the migration so a name typed later —
+     any name — is kept. */
+  if(!(raw&&raw.nameMigrationV15===true)){
+    if(/^(nabil|نبيل)$/i.test(p.name))p.name='';
+    p.nameMigrationV15=true;
+  }
   p.weeklyGoal=clamp(Math.round(num(p.weeklyGoal,5))||5,1,7);
   p.restDefaultSec=clamp(Math.round(num(p.restDefaultSec,90))||90,5,1800);
   p.reminderHour=clamp(Math.round(num(p.reminderHour,17)),0,23);
@@ -55,7 +63,7 @@ function sanitizePrefs(raw,navLang){
   p.reminderDays=Array.isArray(p.reminderDays)
     ?[...new Set(p.reminderDays.map(Number).filter(d=>d>=1&&d<=7))].sort()
     :[1,2,4,5,6];
-  ['notifications','vibration','sound','haptics','autoRest']
+  ['notifications','vibration','sound','haptics','autoRest','entryAnimation']
     .forEach(k=>p[k]=p[k]===undefined?defaultPrefs(navLang)[k]:!!p[k]);
   const b=(p.boxing&&typeof p.boxing==='object')?p.boxing:{};
   p.boxing={rounds:clamp(Math.round(num(b.rounds,3))||3,1,30),

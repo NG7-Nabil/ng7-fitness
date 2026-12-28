@@ -4,8 +4,9 @@ Premium athletic performance platform. Deep charcoal / rich black /
 soft white / restrained electric blue. Trilingual Arabic (RTL) /
 English / French, local-first, offline PWA, no account.
 
-**Status: published.** Service worker is `ng7-fitness-v14` (barbell logo
-with versioned icon URLs so installed copies re-mint their icon, safe-area
+**Status: published.** Service worker is `ng7-fitness-v15` (barbell logo
+with brand-new icon filenames so installed copies re-mint their icon,
+entry animation, no baked-in personal name, safe-area
 fix, empirical QA round: touch-drag, rest-sheet, clamps, blur),
 so an installed copy picks the update up on its next online open.
 
@@ -19,7 +20,7 @@ http(s), not `file://`.
 
 | File | Role |
 |---|---|
-| `index.html` | Shell only — no entry cinematic, no star canvas |
+| `index.html` | Shell + barbell entry animation (tap to skip, setting + reduced-motion off) |
 | `css/design.css` | Design tokens/components, RTL logical properties, responsive |
 | `js/data.js` | Exact program, 46-exercise library, licensed image map |
 | `js/i18n.js` | 440 UI strings × AR/EN/FR |
@@ -27,7 +28,7 @@ http(s), not `file://`.
 | `js/domain.js` | Pure logic: stats, PRs, readiness, boxing/rest math, nav geometry |
 | `js/views.js` | Render functions per screen + sheets |
 | `js/app.js` | Router, droplet nav, delegation, timers, boot, SW |
-| `sw.js` | `ng7-fitness-v14`: network-first shell (all modules precached), cache-first exercise images |
+| `sw.js` | `ng7-fitness-v15`: network-first shell (all modules precached), cache-first exercise images |
 
 ## Program (exact, editable, resettable)
 
@@ -124,8 +125,8 @@ standing cable fly, i.e. not the machine): Abdominal Crunch Machine,
 Biceps Curl Machine, Reverse Pec Deck. No accurate licensed image of
 these exact machines was found on wger/Commons (2026-12-28).
 
-Icons: new charcoal/electric-blue ascending-plates mark
-(`icon.svg`); PNG icons + favicon regenerated from the same drawing,
+Icons: charcoal/electric-blue symmetric barbell mark
+(`ng7-fitness-barbell.svg`); PNG icons + favicon regenerated from the same drawing,
 so no stale v10 identity remains.
 
 ## Performance

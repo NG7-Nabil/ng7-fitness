@@ -7,10 +7,20 @@
 <meta name="description" content="NG7 FITNESS — trilingual (Arabic/English/French) strength and boxing-conditioning tracker. Local-first, offline, no account.">
 <meta name="theme-color" content="#050607">
 <meta name="color-scheme" content="dark">
+<script>
+/* Decide before first paint: no entry flash when the setting is off
+   or the system asks for reduced motion. */
+try{
+  var ng7Prefs=(JSON.parse(localStorage.getItem('ng7fitness_v1')||'{}')||{}).prefs||{};
+  if(ng7Prefs.entryAnimation===false||
+     matchMedia('(prefers-reduced-motion: reduce)').matches)
+    document.documentElement.dataset.entry='off';
+}catch(e){}
+</script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=14">
-<link rel="icon" type="image/png" href="favicon.png?v=14">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=14">
+<link rel="icon" type="image/svg+xml" href="ng7-fitness-barbell.svg">
+<link rel="icon" type="image/png" href="ng7-fitness-barbell-favicon.png">
+<link rel="apple-touch-icon" href="icons/ng7-fitness-barbell-apple-touch-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -19,6 +29,19 @@
 <body>
 <main id="app"></main>
 <nav id="bottomnav" hidden aria-label="NG7 FITNESS"></nav>
+<div id="entry" aria-hidden="true">
+  <div class="entry-core">
+    <div class="entry-ring"></div>
+    <svg class="entry-mark" viewBox="0 0 512 360" role="presentation">
+      <rect class="entry-piece entry-bar" x="48" y="165" width="416" height="30" rx="15" fill="#f4f6f8"/>
+      <rect class="entry-piece entry-grey entry-left" x="80" y="92" width="42" height="176" rx="16" fill="#aeb9c6"/>
+      <rect class="entry-piece entry-grey entry-right" x="390" y="92" width="42" height="176" rx="16" fill="#aeb9c6"/>
+      <rect class="entry-piece entry-blue entry-left" x="134" y="48" width="56" height="264" rx="18" fill="#2f7bff"/>
+      <rect class="entry-piece entry-blue entry-right" x="322" y="48" width="56" height="264" rx="18" fill="#2f7bff"/>
+    </svg>
+    <div class="entry-word"><span>N</span><span>G</span><span class="entry-seven">7</span><span class="entry-fit">FITNESS</span></div>
+  </div>
+</div>
 <div id="sheet-root"></div>
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <noscript><p style="text-align:center;padding:24px;font-family:sans-serif">NG7 FITNESS needs JavaScript to track your training.</p></noscript>

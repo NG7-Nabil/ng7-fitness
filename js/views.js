@@ -40,8 +40,8 @@ function estMinutes(S,dow){
 /* ---------- brand mark: symmetric barbell (v13) ----------
    Large electric-blue plate + smaller grey plate each side, white bar
    protruding past both ends. Replaces the ascending-bars mark that
-   read as an audio recorder (Nabil 2026-12-28). Same geometry as
-   icon.svg / launcher icon, minus the NG7 wordmark (brand text sits
+   read as an audio recorder. Same geometry as
+   barbell SVG / launcher icon, minus the NG7 wordmark (brand text sits
    beside it in-app). */
 export function markSvg(size=26){
   return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
@@ -53,11 +53,11 @@ export function markSvg(size=26){
   </svg>`;
 }
 function header(S,title,sub){
-  const initial=(S.prefs.name||'N').trim().charAt(0).toUpperCase()||'N';
+  const initial=(S.prefs.name||'').trim().charAt(0).toUpperCase();
   return `<div class="brand"><div class="mark">${markSvg(26)}</div>
     <div class="who grow"><h1>${esc(title)}</h1>
     ${sub?`<div class="sub">${esc(sub)}</div>`:''}</div>
-    <div class="avatar" aria-hidden="true">${esc(initial)}</div></div>`;
+    <div class="avatar" aria-hidden="true">${initial?esc(initial):markSvg(24)}</div></div>`;
 }
 function backHeader(S,title,action='nav',extra=''){
   return `<div class="row" style="margin-bottom:16px">
@@ -159,7 +159,7 @@ export function viewOnboarding(S,ui){
     <div class="card">
       <label class="field"><span>${esc(t(S,'your_name'))}</span>
         <input type="text" id="ob-name" value="${esc(ob.name)}"
-          placeholder="Nabil" autocomplete="name"></label>
+          placeholder="${esc(t(S,'name_placeholder'))}" autocomplete="name"></label>
       <div class="field"><span>${esc(t(S,'language'))}</span>
         ${chips('language',[['ar','العربية'],['en','English'],['fr','Français']])}</div>
       <div class="field"><span>${esc(t(S,'units'))}</span>
@@ -902,10 +902,10 @@ export function viewProfile(S,ui){
     ${header(S,t(S,'profile'),t(S,'profile_sub'))}
     <div class="card"><div class="row">
       <div class="avatar" style="width:60px;height:60px;font-size:26px">
-        ${esc((p.name||'N').trim().charAt(0).toUpperCase()||'N')}</div>
+        ${(p.name||'').trim()?esc(p.name.trim().charAt(0).toUpperCase()):markSvg(34)}</div>
       <label class="field grow" style="margin:0"><span>${esc(t(S,'your_name'))}</span>
         <input type="text" data-bind="pref-name" value="${esc(p.name)}"
-          placeholder="Nabil"></label></div></div>
+          placeholder="${esc(t(S,'name_placeholder'))}"></label></div></div>
     <div class="card">
       <div class="field"><span>${esc(t(S,'language'))}</span>
         ${chips('language',[['ar','العربية'],['en','English'],['fr','Français']])}</div>
@@ -928,6 +928,7 @@ export function viewProfile(S,ui){
       ${switchRow(S,t(S,'vibration'),'', 'vibration')}
       ${switchRow(S,t(S,'sound'),'', 'sound')}
       ${switchRow(S,t(S,'haptics'),'', 'haptics')}
+      ${switchRow(S,t(S,'entry_animation'),t(S,'entry_animation_sub'),'entryAnimation')}
     </div>
     <div class="card"><h3>${esc(t(S,'notifications'))}</h3>
       ${switchRow(S,t(S,'workout_reminders'),t(S,'reminder_honest'),'notifications')}

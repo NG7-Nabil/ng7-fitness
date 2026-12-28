@@ -48,9 +48,9 @@ async function notify(title,body){
     if('serviceWorker'in navigator){
       const reg=await navigator.serviceWorker.getRegistration();
       if(reg){await reg.showNotification(title,{body,
-        icon:'icons/icon-192.png?v=14',badge:'icons/icon-192.png?v=14',
+        icon:'icons/ng7-fitness-barbell-192.png',badge:'icons/ng7-fitness-barbell-192.png',
         vibrate:[120,60,120]});return true;}}
-    new Notification(title,{body,icon:'icons/icon-192.png?v=14'});return true;
+    new Notification(title,{body,icon:'icons/ng7-fitness-barbell-192.png'});return true;
   }catch(e){return false;}}
 function reminderCheck(){
   const p=state.prefs;
@@ -70,7 +70,7 @@ window.addEventListener('beforeinstallprompt',e=>{
   if(state.prefs.onboarded&&(ui.view==='home'||ui.view==='profile'))render();});
 
 /* ================= bottom menu: liquid-glass droplet =================
-   Motion only (Nabil): glide + stretch + settle on nearest, like the
+   Motion only: glide + stretch + settle on nearest, like the
    reference reel. Content is FITNESS sections. Tap glides from the
    droplet's current position (never centers on the finger); drag keeps
    the grab offset (no first-frame jump), tracks 1:1, touch-action
@@ -1007,7 +1007,31 @@ document.addEventListener('keydown',ev=>{
     else startBoxing();}
 });
 
+/* ================= entry animation (open only) ================= */
+function setupEntry(){
+  const entry=document.getElementById('entry');
+  if(!entry)return;
+  if(state.prefs.entryAnimation===false||reduced()){
+    document.documentElement.dataset.entry='off';
+    entry.remove();return;
+  }
+  document.body.classList.add('entry-running');
+  let done=false;
+  const finish=skip=>{
+    if(done)return;done=true;
+    if(skip)document.documentElement.classList.add('entry-skip');
+    setTimeout(()=>{
+      entry.remove();
+      document.body.classList.remove('entry-running');
+      document.documentElement.classList.remove('entry-skip');
+    },skip?190:0);
+  };
+  entry.addEventListener('pointerdown',()=>finish(true),{once:true});
+  setTimeout(()=>finish(false),1120);
+}
+
 /* ================= boot ================= */
+setupEntry();
 buildNav();
 render(false);
 positionDropInstant();

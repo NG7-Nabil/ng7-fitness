@@ -1,19 +1,21 @@
-/* NG7 FITNESS rebuild service worker — ng7-fitness-v14.
+/* NG7 FITNESS rebuild service worker — ng7-fitness-v15.
    Shell (HTML/CSS/JS modules/manifest/icons) is network-first so a
    published update reaches installed copies on the next online open;
-   cache is the offline fallback. Icons are versioned (?v=14) and
-   network-first: cache-first icons at an unchanged URL served the old
-   logo forever (Nabil 2026-12-28). Exercise pictures (wger.de /
+   cache is the offline fallback. v15 icon files have brand-new
+   filenames (ng7-fitness-barbell-*) and are network-first: query
+   versioning alone did not refresh every installed copy, and Chrome
+   compares manifest icon URLs when deciding to re-mint a WebAPK.
+   Exercise pictures (wger.de /
    Wikimedia) are cache-first. Only successful responses are cached. */
-const CACHE = "ng7-fitness-v14";
+const CACHE = "ng7-fitness-v15";
 const IMG_CACHE = "ng7-images-v1";
 const SHELL = [
   "./", "./index.html", "./css/design.css",
   "./js/app.js", "./js/views.js", "./js/domain.js",
   "./js/store.js", "./js/data.js", "./js/i18n.js",
-  "./manifest.webmanifest", "./icon.svg?v=14", "./favicon.png?v=14",
-  "./icons/icon-192.png?v=14", "./icons/icon-512.png?v=14",
-  "./icons/icon-maskable-512.png?v=14", "./icons/apple-touch-icon.png?v=14"
+  "./manifest.webmanifest", "./ng7-fitness-barbell.svg", "./ng7-fitness-barbell-favicon.png",
+  "./icons/ng7-fitness-barbell-192.png", "./icons/ng7-fitness-barbell-512.png",
+  "./icons/ng7-fitness-barbell-maskable-512.png", "./icons/ng7-fitness-barbell-apple-touch-180.png"
 ];
 self.addEventListener("install", (e) => {
   /* Per-file precache: one missing asset must never block the update. */
@@ -29,8 +31,11 @@ self.addEventListener("activate", (e) => {
           .map((k) => caches.delete(k))))
       .then(() => caches.open(CACHE))
       .then((c) => c.keys().then((reqs) => Promise.all(reqs
-        .filter((r) => /\/(icons\/[^/]+|favicon\.png|icon\.svg)$/
-          .test(new URL(r.url).pathname) && !r.url.includes("v=14"))
+        .filter((r) => {
+          const path = new URL(r.url).pathname;
+          const isIcon = /\/(icons\/[^/]+|[^/]*favicon\.png|[^/]*\.svg)$/.test(path);
+          return isIcon && !path.includes("ng7-fitness-barbell");
+        })
         .map((r) => c.delete(r)))))
       .then(() => self.clients.claim())
   );
@@ -71,7 +76,7 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   if (url.origin !== self.location.origin) return;
-  const isIcon = /\/(icons\/[^/]+|favicon\.png|icon\.svg)$/.test(url.pathname);
+  const isIcon = /\/(icons\/[^/]+|[^/]*favicon\.png|[^/]*\.svg)$/.test(url.pathname);
   const isShell = isIcon || e.request.mode === "navigate" ||
     /\/(index\.html|app\.js|views\.js|domain\.js|store\.js|data\.js|i18n\.js|design\.css|manifest\.webmanifest|sw\.js)?$/
       .test(url.pathname);

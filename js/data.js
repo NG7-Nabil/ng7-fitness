@@ -1,5 +1,5 @@
 /* NG7 FITNESS rebuild — data layer.
-   Program: Nabil's exact rebuild program (2026-12-28). Exercise content:
+   Program: the exact rebuild program (2026-12-28). Exercise content:
    research/exercises.json (22 unique program exercises, trilingual) merged
    with the v10 library so history names/alternatives survive migration.
    Images: research/images.json — 20 verified licensed, 3 honest fallbacks
