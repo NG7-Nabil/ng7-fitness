@@ -13,6 +13,7 @@ import{programItems,programDay,exerciseById,sessionTimes,setTimerState,
   personalRecords,lastSet,plateCalc,warmupRamp,fmtDur,todayIso,parseIso,
   dowMon,clamp,num,clampWeight,clampReps,clampDuration,boxingPlan,boxingAt,
   restRemaining,tapTarget,dragX,releaseTarget,dropletStretch,easeGlide,
+  indicatorVisualX,
   nearestIndex,doneSets,sessionVolume,sessionSetCount}from'./domain.js';
 import{PROGRAM_DAYS,PROGRAM_EXERCISES}from'./data.js';
 
@@ -99,10 +100,13 @@ const navButtons=()=>navBtns;
 const navGeo=()=>navButtons().map(b=>({view:b.dataset.nav,
   x:b.offsetLeft,w:b.offsetWidth,center:b.offsetLeft+b.offsetWidth/2}));
 function paintDrop(x,w,sx=1,sy=1){
-  drop={x,w};
+  drop={x,w}; /* logical x: grab/release/settle math stays exact */
   const el=dropEl;if(!el)return;
   el.style.width=w+'px';
-  el.style.transform=`translateX(${x.toFixed(2)}px) scale(${sx},${sy})`;
+  /* painted x clamped inside the track (6px CSS padding): stretch
+     goes inward only, never pokes outside the frame at extremes */
+  const vx=indicatorVisualX(x,w,sx,navEl.clientWidth,6);
+  el.style.transform=`translateX(${vx.toFixed(2)}px) scale(${sx},${sy})`;
 }
 function markNav(activeView,nearView=null){
   navButtons().forEach(b=>{
@@ -248,7 +252,8 @@ document.addEventListener('pointermove',ev=>{
   if(!d.moved&&Math.abs(ev.clientX-d.startX)<6)return;
   d.moved=true;ev.preventDefault();
   const x=dragX(d.geo,d.width,ev.clientX-d.rectLeft,d.grabOffset);
-  d.pill.style.transform=`translateX(${x}px)`;
+  const vx=indicatorVisualX(x,d.width,1,d.box.clientWidth,4);
+  d.pill.style.transform=`translateX(${vx}px)`;
   const near=nearestIndex(d.centers,x+d.width/2);
   d.buttons.forEach((b,i)=>b.classList.toggle('on',i===near));
 });
@@ -275,16 +280,17 @@ function positionSeg(){
   if(!box)return;
   const pill=box.querySelector('.seg-pill'),btn=box.querySelector('button.on');
   if(!pill||!btn)return;
+  const segX=(x,w)=>indicatorVisualX(x,w,1,box.clientWidth,4);
   if(ui._segGeo){pill.style.transition='none';
     pill.style.width=ui._segGeo.w+'px';
-    pill.style.transform=`translateX(${ui._segGeo.x}px)`;
+    pill.style.transform=`translateX(${segX(ui._segGeo.x,ui._segGeo.w)}px)`;
     ui._segGeo=null;
     requestAnimationFrame(()=>{pill.style.transition='';
       pill.style.width=btn.offsetWidth+'px';
-      pill.style.transform=`translateX(${btn.offsetLeft}px)`;});
+      pill.style.transform=`translateX(${segX(btn.offsetLeft,btn.offsetWidth)}px)`;});
   }else{
     pill.style.width=btn.offsetWidth+'px';
-    pill.style.transform=`translateX(${btn.offsetLeft}px)`;}
+    pill.style.transform=`translateX(${segX(btn.offsetLeft,btn.offsetWidth)}px)`;}
 }
 
 /* ================= sessions ================= */

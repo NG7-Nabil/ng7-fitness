@@ -258,8 +258,29 @@ export function tapTarget(geo,index){return{x:geo[index].x,w:geo[index].w,index}
 /* Drag: grab offset = indicatorX - fingerX at press, kept for the whole
    drag so the first frame cannot jump and tracking is 1:1. */
 export function dragX(geo,width,fingerX,grabOffset){
-  const min=Math.min(...geo.map(g=>g.x)),max=Math.max(...geo.map(g=>g.x));
-  return clampNav(fingerX+grabOffset,min,max);
+  const min=Math.min(...geo.map(g=>g.x));
+  const max=Math.max(...geo.map(g=>g.x+g.w))-width;
+  return clampNav(fingerX+grabOffset,min,Math.max(min,max));
+}
+/* Track bounds (Nabil, 2026-12-28): the indicator must NEVER poke
+   outside its track at far-left/far-right drag. Stretch scales about
+   the centre, so at an extreme it grew past the track padding by up
+   to ~11px. indicatorVisualX shifts the PAINTED x inward just enough
+   that the stretched droplet stays inside [pad, trackW-pad] — stretch
+   inward only. The logical x (grab offset, release, settle) is
+   untouched, so 1:1 tracking and nearest-settle do not change; the
+   shift is exactly the would-be overflow and vanishes as stretch
+   decays. Coordinates: px inside the track padding box. */
+export function indicatorVisualX(x,w,sx,trackW,pad=6){
+  const scaled=w*Math.max(1,sx),half=(scaled-w)/2;
+  const lo=pad+half,hi=trackW-pad-scaled+half;
+  if(hi<lo)return(trackW-w)/2; /* wider than track: centre it */
+  return clampNav(x,lo,hi);
+}
+export function indicatorOverflow(x,w,sx,trackW,pad=6){
+  const scaled=w*Math.max(1,sx),half=(scaled-w)/2;
+  const left=x-half,right=x-half+scaled;
+  return Math.max(0,pad-left,right-(trackW-pad));
 }
 export function releaseTarget(geo,width,currentX,activeIndex){
   const index=nearestIndex(geo.map(g=>g.center),currentX+width/2);
