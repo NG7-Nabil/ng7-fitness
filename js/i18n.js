@@ -369,7 +369,7 @@ export const STRINGS={
   "group_forearms": "Forearms",
   "edit_exercise": "Edit exercise",
   "previous": "Previous",
-  "rounds": "rounds",
+  "rounds": "Rounds",
   "round": "Round",
   "boxing_timer": "Boxing round timer",
   "boxing_sub": "Giant digits, tap anywhere to pause.",
@@ -1255,7 +1255,7 @@ export const STRINGS={
   "group_forearms": "Avant-bras",
   "edit_exercise": "Modifier l’exercice",
   "previous": "Précédent",
-  "rounds": "rounds",
+  "rounds": "Rounds",
   "round": "Round",
   "boxing_timer": "Minuteur de rounds",
   "boxing_sub": "Chiffres géants, touche n’importe où pour pause.",
@@ -1333,7 +1333,6 @@ export const STRINGS={
  }
 };
 
-export const LANGS=['ar','en','fr'];
 export const dirOf=lang=>lang==='ar'?'rtl':'ltr';
 export const suffixOf=lang=>({ar:'Ar',en:'En',fr:'Fr'})[lang]||'En';
 export function t(lang,key){return (STRINGS[lang]&&STRINGS[lang][key])||STRINGS.en[key]||key;}

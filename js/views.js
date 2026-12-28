@@ -1064,7 +1064,7 @@ export function customSheetHtml(S,e=null){
 export function confirmSheetHtml(S,title,body,action,danger=true){
   return sheetWrap(`<h2 style="margin-top:0">${esc(title)}</h2>
     <p class="muted">${esc(body)}</p>
-    <button class="btn ${danger?'danger':'btn'}" data-action="${action}">
+    <button class="btn ${danger?'danger':''}" data-action="${action}">
       ${esc(t(S,'confirm'))}</button>
     <button class="btn ghost" style="margin-top:10px" data-action="sheet-close">
       ${esc(t(S,'cancel'))}</button>`);
@@ -1110,8 +1110,6 @@ export function completionSheetHtml(S,sess,newPrs,goalHit){
         <div class="lbl">${esc(t(S,'sets_done'))}</div></div>
       <div class="stat"><div class="num">${Math.round(sessionVolume(sess))}</div>
         <div class="lbl">${esc(t(S,'total_volume'))} (${unitLbl(S)})</div></div>
-      <div class="stat"><div class="num">${fmtDur(sessionTimes(sess).training)}</div>
-        <div class="lbl">${esc(t(S,'training_time_lbl'))}</div></div>
     </div>
     ${newPrs.length?`<p style="margin-top:16px" class="muted small">
         ${esc(t(S,'quiet_pr'))}</p><div>${newPrs.map(p=>{

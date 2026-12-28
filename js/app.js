@@ -48,9 +48,9 @@ async function notify(title,body){
     if('serviceWorker'in navigator){
       const reg=await navigator.serviceWorker.getRegistration();
       if(reg){await reg.showNotification(title,{body,
-        icon:'icons/icon-192.png',badge:'icons/icon-192.png',
+        icon:'icons/icon-192.png?v=14',badge:'icons/icon-192.png?v=14',
         vibrate:[120,60,120]});return true;}}
-    new Notification(title,{body,icon:'icons/icon-192.png'});return true;
+    new Notification(title,{body,icon:'icons/icon-192.png?v=14'});return true;
   }catch(e){return false;}}
 function reminderCheck(){
   const p=state.prefs;
@@ -84,21 +84,23 @@ const NAV_ICONS={
   profile:'<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/></svg>'};
 const navEl=document.getElementById('bottomnav');
 let navLang=null,drop={x:0,w:80},dropAnim=null,navDrag=null,
-  suppressNavClickUntil=0;
+  suppressNavClickUntil=0,navBtns=[],dropEl=null;
 function buildNav(){
   navLang=lang();
   navEl.innerHTML='<span class="nav-droplet" aria-hidden="true"></span>'+
     NAV_VIEWS.map(v=>`<button data-nav="${v}" aria-label="${esc(t(v))}">
       <span class="ic">${NAV_ICONS[v]}</span><span class="lbl">${esc(t(v))}</span>
       </button>`).join('');
+  /* cache: markNav/paintDrop run per animation frame while gliding */
+  navBtns=[...navEl.querySelectorAll('button[data-nav]')];
+  dropEl=navEl.querySelector('.nav-droplet');
 }
-const navButtons=()=>[...navEl.querySelectorAll('button[data-nav]')];
+const navButtons=()=>navBtns;
 const navGeo=()=>navButtons().map(b=>({view:b.dataset.nav,
   x:b.offsetLeft,w:b.offsetWidth,center:b.offsetLeft+b.offsetWidth/2}));
-const dropletEl=()=>navEl.querySelector('.nav-droplet');
 function paintDrop(x,w,sx=1,sy=1){
   drop={x,w};
-  const el=dropletEl();if(!el)return;
+  const el=dropEl;if(!el)return;
   el.style.width=w+'px';
   el.style.transform=`translateX(${x.toFixed(2)}px) scale(${sx},${sy})`;
 }
@@ -119,14 +121,16 @@ function glideDropTo(index,duration=320){
   cancelDropAnim();
   if(reduced()||duration<=0){paintDrop(target.x,target.w);return;}
   const fromX=drop.x,fromW=drop.w,start=performance.now();
+  const centers=geo.map(g=>g.center);let lastNear=null;
   const step=now=>{
     const p=Math.min(1,(now-start)/duration),e=easeGlide(p);
     const x=fromX+(target.x-fromX)*e;
     const w=fromW+(target.w-fromW)*e;
     const st=dropletStretch(p,target.x-fromX,false);
     paintDrop(x,w,st.sx,st.sy);
-    const near=geo[nearestIndex(geo.map(g=>g.center),x+w/2)];
-    markNav(navViewFor(ui.view),near?near.view:null);
+    const near=geo[nearestIndex(centers,x+w/2)];
+    if(near&&near.view!==lastNear){lastNear=near.view;
+      markNav(navViewFor(ui.view),near.view);}
     if(p<1)dropAnim=requestAnimationFrame(step);
     else{dropAnim=null;paintDrop(target.x,target.w,1,1);
       markNav(navViewFor(ui.view));}};
@@ -153,7 +157,8 @@ navEl.addEventListener('pointerdown',ev=>{
   cancelDropAnim(); /* start from exactly where the droplet is now */
   const rect=navEl.getBoundingClientRect();
   const fingerX=ev.clientX-rect.left;
-  navDrag={id:ev.pointerId,geo,rectLeft:rect.left,startX:ev.clientX,
+  navDrag={id:ev.pointerId,geo,centers:geo.map(g=>g.center),
+    rectLeft:rect.left,startX:ev.clientX,
     startT:performance.now(),moved:false,
     grabOffset:drop.x-fingerX, /* kept whole drag: no jump */
     activeIndex:Math.max(0,NAV_VIEWS.indexOf(navViewFor(ui.view))),
@@ -173,7 +178,7 @@ navEl.addEventListener('pointermove',ev=>{
   const st=reduced()?{sx:1,sy:1}
     :dropletStretch(.5,d.velocity*260,false);
   paintDrop(x,drop.w,st.sx,st.sy);
-  const near=d.geo[nearestIndex(d.geo.map(g=>g.center),x+drop.w/2)];
+  const near=d.geo[nearestIndex(d.centers,x+drop.w/2)];
   markNav(navViewFor(ui.view),near?near.view:null);
 });
 function endNavDrag(ev,cancelled){
@@ -187,7 +192,7 @@ function endNavDrag(ev,cancelled){
     const btn=ev.target.closest?ev.target.closest('button[data-nav]'):null;
     const fingerX=ev.clientX-d.rectLeft;
     const idx=btn?NAV_VIEWS.indexOf(btn.dataset.nav)
-      :nearestIndex(d.geo.map(g=>g.center),fingerX);
+      :nearestIndex(d.centers,fingerX);
     if(idx===d.activeIndex&&ui.view===NAV_VIEWS[idx]){
       glideDropTo(idx,220);return;}
     selectNav(NAV_VIEWS[idx]);return;
@@ -228,12 +233,15 @@ document.addEventListener('pointerdown',ev=>{
   const fingerX=ev.clientX-rect.left;
   const m=pill.style.transform.match(/translateX\(([-\d.]+)px\)/);
   const curX=m?parseFloat(m[1]):geo[0].x;
-  segDrag={id:ev.pointerId,box,pill,buttons,geo,rectLeft:rect.left,
+  segDrag={id:ev.pointerId,box,pill,buttons,geo,
+    centers:geo.map(g=>g.center),rectLeft:rect.left,
     startX:ev.clientX,moved:false,grabOffset:curX-fingerX,
     activeIndex:Math.max(0,buttons.findIndex(b=>b.classList.contains('on'))),
     width:pill.offsetWidth};
   pill.style.transition='none';
-  try{box.setPointerCapture(ev.pointerId);}catch(e){}
+  /* No setPointerCapture here: move/up listeners are on document, and
+     capture would retarget the tap's click to the box, so the button's
+     data-action would never fire (tap-to-select broken). */
 });
 document.addEventListener('pointermove',ev=>{
   const d=segDrag;if(!d||ev.pointerId!==d.id)return;
@@ -241,7 +249,7 @@ document.addEventListener('pointermove',ev=>{
   d.moved=true;ev.preventDefault();
   const x=dragX(d.geo,d.width,ev.clientX-d.rectLeft,d.grabOffset);
   d.pill.style.transform=`translateX(${x}px)`;
-  const near=nearestIndex(d.geo.map(g=>g.center),x+d.width/2);
+  const near=nearestIndex(d.centers,x+d.width/2);
   d.buttons.forEach((b,i)=>b.classList.toggle('on',i===near));
 });
 function endSegDrag(ev,cancelled){
@@ -344,9 +352,6 @@ function closeSheet(){
         ?r.prevState:'training');save();
       if(ui.view==='live')render();}}
 }
-document.addEventListener('keydown',ev=>{
-  if(ev.key==='Escape'&&sheetRoot.innerHTML)closeSheet();});
-
 /* ================= rest timer (timestamp, refresh-safe) ================= */
 function openRest(sec,dateIso){
   const total=clamp(Math.round(num(sec,state.prefs.restDefaultSec))||
@@ -359,19 +364,20 @@ function openRest(sec,dateIso){
     date:dateIso||'',prevState};
   save();
   openSheet(restSheetHtml(state,total,total,true));
+  startTicker();
 }
 function paintRest(){
   const r=state.activeRest;if(!r)return;
   const numEl=document.getElementById('rest-num');
   if(!numEl)return;
-  const left=restRemaining(r);
-  numEl.textContent=fmtDur(left);
+  const left=restRemaining(r),label=fmtDur(left);
+  if(numEl.textContent!==label)numEl.textContent=label;
   const bar=document.getElementById('rest-bar');
   if(bar){const C=2*Math.PI*84;
     bar.style.strokeDashoffset=C*(1-(r.total?left/r.total:0));}
   const btn=document.getElementById('rest-toggle');
-  if(btn)btn.textContent=r.pausedLeft!=null
-    ?'▶ '+t('resume'):'❚❚ '+t('pause');
+  const btnLabel=r.pausedLeft!=null?'▶ '+t('resume'):'❚❚ '+t('pause');
+  if(btn&&btn.textContent!==btnLabel)btn.textContent=btnLabel;
 }
 function restFinished(){
   const r=state.activeRest;state.activeRest=null;save();
@@ -408,25 +414,30 @@ function paintBoxing(){
   const remEl=document.getElementById('boxing-reminder');
   const hint=document.getElementById('boxing-hint');
   const startBtn=document.getElementById('boxing-start-btn');
-  const remainCeil=Math.ceil(at.remaining);
-  digits.textContent=fmtDur(remainCeil);
+  const remainCeil=Math.ceil(at.remaining),digitsLabel=fmtDur(remainCeil);
+  if(digits.textContent!==digitsLabel)digits.textContent=digitsLabel;
   const warn=at.kind==='work'&&at.remaining<=10&&at.remaining>0;
   digits.classList.toggle('warn',warn);
   phaseEl.className='boxing-phase'+(at.kind==='work'?' work':'')+(warn?' warn':'');
-  phaseEl.textContent=warn?t('warning_10s')
+  const phaseLabel=warn?t('warning_10s')
     :at.kind==='prep'?t('get_ready')
     :at.kind==='work'?t('fight')
     :at.kind==='rest'?t('rest')
     :at.done?t('workout_complete'):t('boxing_timer');
-  roundEl.textContent=t('round')+' '+Math.min(at.round,plan.rounds)+
+  if(phaseEl.textContent!==phaseLabel)phaseEl.textContent=phaseLabel;
+  const roundLabel=t('round')+' '+Math.min(at.round,plan.rounds)+
     ' / '+plan.rounds;
-  if(remEl)remEl.textContent=t(REMINDERS[
+  if(roundEl.textContent!==roundLabel)roundEl.textContent=roundLabel;
+  if(remEl){const remLabel=t(REMINDERS[
     Math.abs(at.index)%REMINDERS.length]);
-  if(hint)hint.textContent=state.boxingTimer
+    if(remEl.textContent!==remLabel)remEl.textContent=remLabel;}
+  if(hint){const hintLabel=state.boxingTimer
     ?(state.boxingTimer.paused?t('tap_resume'):t('tap_pause')):'';
-  if(startBtn)startBtn.textContent=state.boxingTimer
+    if(hint.textContent!==hintLabel)hint.textContent=hintLabel;}
+  if(startBtn){const startLabel=state.boxingTimer
     ?(state.boxingTimer.paused?'▶ '+t('resume'):'❚❚ '+t('pause'))
     :'▶ '+t('start');
+    if(startBtn.textContent!==startLabel)startBtn.textContent=startLabel;}
   if(state.boxingTimer&&!state.boxingTimer.paused){
     if(at.index!==boxingLastPhase&&boxingLastPhase!==-1){
       if(at.kind==='work'){buzz([160,60,160]);beep([1174]);}
@@ -445,12 +456,13 @@ function paintBoxing(){
 function startBoxing(){
   if(state.boxingTimer&&state.boxingTimer.paused){
     state.boxingTimer.paused=false;
-    state.boxingTimer.startedAt=Date.now();save();paintBoxing();return;}
+    state.boxingTimer.startedAt=Date.now();save();paintBoxing();
+    startTicker();return;}
   if(state.boxingTimer)return;
   boxingLastPhase=-1;paintBoxing._done=false;
   state.boxingTimer={startedAt:Date.now(),accumulatedSec:0,paused:false,
     date:ui.date||todayIso(),cfg:{...state.prefs.boxing},warnedPhase:-1};
-  save();paintBoxing();
+  save();paintBoxing();startTicker();
 }
 function pauseBoxing(){
   const bt=state.boxingTimer;if(!bt||bt.paused)return;
@@ -461,8 +473,7 @@ function finishBoxing(auto=false){
   const bt=state.boxingTimer;
   const plan=boxingPlan(boxingCfg());
   const at=bt?boxingAt(plan,boxingElapsed()):{roundsDone:0};
-  const roundsDone=at.roundsDone+
-    (at.kind==='work'&&at.remaining<plan.workSec?0:0);
+  const roundsDone=at.roundsDone;
   const dateIso=(bt&&bt.date)||ui.date||todayIso();
   state.boxingTimer=null;boxingLastPhase=-1;save();
   if(roundsDone>0){
@@ -508,17 +519,23 @@ function render(animateNav=true){
     glideDropTo(idx,320);
   }
   paintBoxing();paintRest();
+  startTicker();
 }
 function go(view,opts={}){
   Object.assign(ui,{view,...opts});
   window.scrollTo({top:0});render();
 }
 
-/* one rAF ticker for live clock / rest / boxing; pauses when hidden */
+/* one rAF ticker for live clock / rest / boxing; pauses when hidden
+   and stops entirely when nothing is ticking (idle home/profile must
+   not wake the CPU 60-120x/s). render()/openRest()/startBoxing()
+   restart it via startTicker(). */
 let tickRaf=null,lastPaintedSec=-1;
+const needsTick=()=>ui.view==='live'||!!state.activeRest||
+  (ui.view==='boxing'&&!!state.boxingTimer&&!state.boxingTimer.paused);
 function ticker(){
   tickRaf=null;
-  if(document.hidden)return;
+  if(document.hidden||!needsTick())return;
   const sec=Math.floor(Date.now()/250);
   if(sec!==lastPaintedSec){
     lastPaintedSec=sec;
@@ -537,7 +554,7 @@ function ticker(){
   }
   tickRaf=requestAnimationFrame(ticker);
 }
-function startTicker(){if(!tickRaf&&!document.hidden)
+function startTicker(){if(!tickRaf&&!document.hidden&&needsTick())
   tickRaf=requestAnimationFrame(ticker);}
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){if(tickRaf)cancelAnimationFrame(tickRaf);tickRaf=null;}
@@ -664,8 +681,8 @@ document.addEventListener('click',async ev=>{
       ui.readinessDraft={};go('live',{date:d.date});break;
     case 'reopen-session':{const s=state.sessions[d.date];if(!s)break;
       s.status='IN_PROGRESS';s.finishedAt=null;
-      setTimerState(s,'paused');s.timerState='paused';
-      s.timerSince=Date.now();save();go('live',{date:d.date});break;}
+      setTimerState(s,'paused');
+      save();go('live',{date:d.date});break;}
     case 'delete-session':ui.pendingDeleteDate=d.date;
       openSheet(confirmSheetHtml(state,t('delete_session'),
         t('delete_data_text'),'delete-session-do'));break;
@@ -693,9 +710,10 @@ document.addEventListener('click',async ev=>{
       const e=exerciseById(state,item.exerciseId);
       const named=(e.alternatives||[]).map(id=>exerciseById(state,id))
         .filter(Boolean);
-      const sameGroup=state.exercises.filter(x=>x.id!==e.id&&
+      const inSess=new Set(s.items.map(i=>i.exerciseId));
+      const sameGroup=state.exercises.filter(x=>x.id!==e.id&&!inSess.has(x.id)&&
         x.muscleGroup===e.muscleGroup&&!named.some(n=>n.id===x.id));
-      openSheet(alternativesSheetHtml(state,e,[...named,...sameGroup]));
+      openSheet(alternativesSheetHtml(state,e,[...named.filter(n=>!inSess.has(n.id)),...sameGroup]));
       break;}
     case 'swap-exercise':{const s=sess();if(!s||ui.sheetItem==null)break;
       const item=s.items[ui.sheetItem],last=lastSet(state,d.id);
@@ -820,9 +838,6 @@ document.addEventListener('click',async ev=>{
         r?r.date:dateIso);break;}
     case 'boxing-open':go('boxing',{date:d.date||ui.date});break;
     case 'boxing-toggle':
-      if(state.boxingTimer&&!state.boxingTimer.paused)pauseBoxing();
-      else startBoxing();
-      break;
     case 'boxing-start':
       if(state.boxingTimer&&!state.boxingTimer.paused)pauseBoxing();
       else startBoxing();
@@ -905,7 +920,7 @@ document.addEventListener('click',async ev=>{
         groupFilter:'All',favOnly:false,readinessSkipped:false});
       sheetRoot.innerHTML='';go('home');toast(t('deleted'));break;
     case 'sheet-close':closeSheet();break;
-    case 'sheet-back':if(ev.target===el)closeSheet();break;
+    case 'sheet-back':if(ev.target===el&&!(state.activeRest&&ev.clientY>window.innerHeight-120))closeSheet();break;
   }
 });
 document.addEventListener('change',async ev=>{
@@ -928,9 +943,10 @@ document.addEventListener('change',async ev=>{
       const s=state.sessions[dateIso];
       const x=s?.items[Number(d.item)]?.sets[Number(d.set)];
       if(!x)break;
-      if(b==='set-weight')x.weightKg=clampWeight(fromDisplay(el.value));
-      else if(b==='set-reps')x.reps=clampReps(el.value);
-      else x.durationSec=clampDuration(el.value);
+      if(b==='set-weight'){x.weightKg=clampWeight(fromDisplay(el.value));
+        el.value=toDisplay(state,x.weightKg);}
+      else if(b==='set-reps'){x.reps=clampReps(el.value);el.value=x.reps;}
+      else{x.durationSec=clampDuration(el.value);el.value=x.durationSec;}
       save();break;}
     case 'session-notes':{const s=state.sessions[dateIso];
       if(s){s.notes=el.value.slice(0,2000);save();}break;}
@@ -979,8 +995,9 @@ document.addEventListener('input',ev=>{
       plateResultHtml(state,plateCalc(tv,bv));
   }
 });
-/* library card keyboard activation */
+/* keyboard: Escape closes sheet; library card / boxing activation */
 document.addEventListener('keydown',ev=>{
+  if(ev.key==='Escape'&&sheetRoot.innerHTML)closeSheet();
   if((ev.key==='Enter'||ev.key===' ')&&
      ev.target.classList&&ev.target.classList.contains('libcard')){
     ev.preventDefault();ev.target.click();}

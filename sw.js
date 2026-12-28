@@ -1,22 +1,24 @@
-/* NG7 FITNESS rebuild service worker — ng7-fitness-v13.
+/* NG7 FITNESS rebuild service worker — ng7-fitness-v14.
    Shell (HTML/CSS/JS modules/manifest/icons) is network-first so a
    published update reaches installed copies on the next online open;
-   cache is the offline fallback. Exercise pictures (wger.de /
+   cache is the offline fallback. Icons are versioned (?v=14) and
+   network-first: cache-first icons at an unchanged URL served the old
+   logo forever (Nabil 2026-12-28). Exercise pictures (wger.de /
    Wikimedia) are cache-first. Only successful responses are cached. */
-const CACHE = "ng7-fitness-v13";
+const CACHE = "ng7-fitness-v14";
 const IMG_CACHE = "ng7-images-v1";
 const SHELL = [
   "./", "./index.html", "./css/design.css",
   "./js/app.js", "./js/views.js", "./js/domain.js",
   "./js/store.js", "./js/data.js", "./js/i18n.js",
-  "./manifest.webmanifest", "./icon.svg", "./favicon.png",
-  "./icons/icon-192.png", "./icons/icon-512.png",
-  "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"
+  "./manifest.webmanifest", "./icon.svg?v=14", "./favicon.png?v=14",
+  "./icons/icon-192.png?v=14", "./icons/icon-512.png?v=14",
+  "./icons/icon-maskable-512.png?v=14", "./icons/apple-touch-icon.png?v=14"
 ];
 self.addEventListener("install", (e) => {
   /* Per-file precache: one missing asset must never block the update. */
   e.waitUntil(caches.open(CACHE)
-    .then((c) => Promise.allSettled(SHELL.map((u) => c.add(u))))
+    .then((c) => Promise.allSettled(SHELL.map((u) => c.add(new Request(u, { cache: "reload" })))))
     .then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
@@ -25,6 +27,11 @@ self.addEventListener("activate", (e) => {
       .then((keys) => Promise.all(
         keys.filter((k) => k !== CACHE && k !== IMG_CACHE)
           .map((k) => caches.delete(k))))
+      .then(() => caches.open(CACHE))
+      .then((c) => c.keys().then((reqs) => Promise.all(reqs
+        .filter((r) => /\/(icons\/[^/]+|favicon\.png|icon\.svg)$/
+          .test(new URL(r.url).pathname) && !r.url.includes("v=14"))
+        .map((r) => c.delete(r)))))
       .then(() => self.clients.claim())
   );
 });
@@ -64,7 +71,8 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   if (url.origin !== self.location.origin) return;
-  const isShell = e.request.mode === "navigate" ||
+  const isIcon = /\/(icons\/[^/]+|favicon\.png|icon\.svg)$/.test(url.pathname);
+  const isShell = isIcon || e.request.mode === "navigate" ||
     /\/(index\.html|app\.js|views\.js|domain\.js|store\.js|data\.js|i18n\.js|design\.css|manifest\.webmanifest|sw\.js)?$/
       .test(url.pathname);
   e.respondWith(isShell ? networkFirst(e.request)

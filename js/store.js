@@ -253,10 +253,12 @@ export function loadState(storage){
     const raw=storage?storage.getItem(LS_KEY)
       :(typeof localStorage!=='undefined'?localStorage.getItem(LS_KEY):null);
     if(!raw)return seedState();
-    return migrateState(JSON.parse(raw));
+    const migrated=migrateState(JSON.parse(raw));
+    saveState(migrated,storage); /* persist migration/sanitization now (B7) */
+    return migrated;
   }catch(e){return seedState();}
 }
-let saveTimer=null,saveWarned=false;
+let saveWarned=false;
 export function saveState(state,storage,onError){
   const write=()=>{
     try{
@@ -270,6 +272,5 @@ export function saveState(state,storage,onError){
   /* immediate write: a refresh mid-workout must never lose a set.
      (State is small; debouncing would risk the interrupted-session
      guarantee for no measurable gain.) */
-  clearTimeout(saveTimer);
   return write();
 }

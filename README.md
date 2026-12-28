@@ -4,8 +4,9 @@ Premium athletic performance platform. Deep charcoal / rich black /
 soft white / restrained electric blue. Trilingual Arabic (RTL) /
 English / French, local-first, offline PWA, no account.
 
-**Status: published.** Service worker is `ng7-fitness-v12` (safe-area
-fix: header clears the status bar / front camera in the APK and PWA),
+**Status: published.** Service worker is `ng7-fitness-v14` (barbell logo
+with versioned icon URLs so installed copies re-mint their icon, safe-area
+fix, empirical QA round: touch-drag, rest-sheet, clamps, blur),
 so an installed copy picks the update up on its next online open.
 
 ## Run locally
@@ -26,7 +27,7 @@ http(s), not `file://`.
 | `js/domain.js` | Pure logic: stats, PRs, readiness, boxing/rest math, nav geometry |
 | `js/views.js` | Render functions per screen + sheets |
 | `js/app.js` | Router, droplet nav, delegation, timers, boot, SW |
-| `sw.js` | `ng7-fitness-v12`: network-first shell (all modules precached), cache-first exercise images |
+| `sw.js` | `ng7-fitness-v14`: network-first shell (all modules precached), cache-first exercise images |
 
 ## Program (exact, editable, resettable)
 
@@ -149,6 +150,18 @@ presented as phone measurements.
   for offline use.
 - Three exercises have illustration fallbacks (above).
 - Data lives on the device; export a backup before switching phones.
+
+## Source of truth / sync
+
+`web/` is the single source of truth: it is what gets published to
+GitHub Pages and bundled into the APK (`android-app/build.sh` copies
+it into `android-app/assets/`). `web-rebuild/` is the tree the
+regression suite imports and must stay byte-identical to `web/`.
+Edit `web/`, then run `bash ../sync-web.sh` (copies code files;
+icon assets are regenerated into both trees by
+`android-app/gen-icons.py`). `bash ../sync-web.sh --check` lists any
+divergence, and the regression suite asserts parity file by file.
+Never edit `web-rebuild/` directly.
 
 ## Tests
 

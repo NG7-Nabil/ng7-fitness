@@ -4,8 +4,8 @@
 export const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
 export const num=(v,fb=0)=>{const n=Number(v);return Number.isFinite(n)?n:fb;};
 /* Clamp user numeric input: invalid/zero/huge never poison state. */
-export const clampWeight=v=>clamp(Math.round(num(v)*100)/100,0,1000);
-export const clampReps=v=>clamp(Math.round(num(v)),0,1000);
+export const clampWeight=v=>clamp(Math.round(num(v)*100)/100,0,400);
+export const clampReps=v=>clamp(Math.round(num(v)),0,100);
 export const clampDuration=v=>clamp(Math.round(num(v)),0,86400);
 export const clampSets=v=>clamp(Math.round(num(v,3))||3,1,20);
 
