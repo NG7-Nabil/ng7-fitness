@@ -1,7 +1,7 @@
 /* NG7 FITNESS rebuild — state, seed, migration, sanitize, backup.
    Same localStorage key as v10 (ng7fitness_v1): migration is in-place.
-   programVersion 2 -> 3 (once): program replaced with the rebuild
-   program, seed exercise content refreshed, new exercises added.
+   programVersion 3 -> 4 (once, v17): program replaced with the expanded
+   v17 program, seed exercise content refreshed, new exercises added.
    History sessions, PRs (derived from sessions), settings, profile,
    language, favorites and custom exercises are preserved. Later user
    edits persist (gate). Corrupted/partial/wrong-type storage is
@@ -11,7 +11,7 @@ import{clamp,num,clampWeight,clampReps,clampDuration,clampSets,
   TIMER_STATES,emptyBuckets}from'./domain.js';
 
 export const LS_KEY='ng7fitness_v1';
-export const PROGRAM_VERSION=3;
+export const PROGRAM_VERSION=4;
 const clone=v=>JSON.parse(JSON.stringify(v));
 const str=(v,fb='')=>typeof v==='string'?v:fb;
 
@@ -111,6 +111,7 @@ function sanitizeProgramDays(raw){
     if(!d)return clone(sd);
     const out=Object.assign(clone(sd),d,{dayOfWeek:sd.dayOfWeek});
     if(!['WORKOUT','RECOVERY','OPTIONAL','REST'].includes(out.type))out.type=sd.type;
+    ['targetMin','targetMax'].forEach(f=>{if(sd[f]!==undefined&&!(Number(out[f])>0))out[f]=sd[f];});
     ['titleEn','titleAr','titleFr','goalEn','goalAr','goalFr']
       .forEach(f=>{if(typeof out[f]!=='string'||!out[f])out[f]=sd[f]||'';});
     return out;});

@@ -1,10 +1,10 @@
 /* NG7 FITNESS rebuild — data layer.
-   Program: the exact rebuild program (2026-12-28). Exercise content:
-   research/exercises.json (22 unique program exercises, trilingual) merged
-   with the v10 library so history names/alternatives survive migration.
-   Images: research/images.json — 20 verified licensed, 3 honest fallbacks
-   (abdominal_crunch_machine, biceps_curl_machine, reverse_pec_deck). */
-export const FALLBACK_IDS=["abdominal_crunch_machine", "biceps_curl_machine", "reverse_pec_deck"];
+   Program: expanded v17 program (Nabil, 2026-12-28; PROGRAM-V17.md).
+   Exercise content trilingual; v10 library kept so history names and
+   alternatives survive migration. Images: verified licensed (wger /
+   Wikimedia) with honest fallbacks listed in FALLBACK_IDS — never a
+   wrong-exercise photo. */
+export const FALLBACK_IDS=["abdominal_crunch_machine","biceps_curl_machine","reverse_pec_deck","lateral_steps_footwork"];
 export const PROGRAM_DAYS=[
  {
   "dayOfWeek": 1,
@@ -14,7 +14,9 @@ export const PROGRAM_DAYS=[
   "titleFr": "Pectoraux & triceps",
   "goalEn": "Build pressing strength: chest first, triceps to finish.",
   "goalAr": "بناء قوة الدفع: الصدر أولًا، ثم الترايسبس للإنهاء.",
-  "goalFr": "Construire la force de poussée : pectoraux d’abord, triceps pour finir."
+  "goalFr": "Construire la force de poussée : pectoraux d’abord, triceps pour finir.",
+  "targetMin": 60,
+  "targetMax": 75
  },
  {
   "dayOfWeek": 2,
@@ -24,7 +26,9 @@ export const PROGRAM_DAYS=[
   "titleFr": "Jambes & gainage",
   "goalEn": "Strong legs for power and speed, solid core to transfer it.",
   "goalAr": "أرجل قوية للقوة والسرعة، وبطن ثابت لنقلها.",
-  "goalFr": "Des jambes fortes pour la puissance et la vitesse, un gainage solide pour la transmettre."
+  "goalFr": "Des jambes fortes pour la puissance et la vitesse, un gainage solide pour la transmettre.",
+  "targetMin": 60,
+  "targetMax": 75
  },
  {
   "dayOfWeek": 3,
@@ -44,7 +48,9 @@ export const PROGRAM_DAYS=[
   "titleFr": "Dos & biceps",
   "goalEn": "Build a wider, stronger back and pulling power.",
   "goalAr": "بناء ظهر أوسع وأقوى وقوة سحب حقيقية.",
-  "goalFr": "Construire un dos plus large et plus fort, et une vraie puissance de tirage."
+  "goalFr": "Construire un dos plus large et plus fort, et une vraie puissance de tirage.",
+  "targetMin": 60,
+  "targetMax": 75
  },
  {
   "dayOfWeek": 5,
@@ -54,7 +60,9 @@ export const PROGRAM_DAYS=[
   "titleFr": "Épaules & haut du corps",
   "goalEn": "Shoulders first, then upper-body strength to support your punches.",
   "goalAr": "الكتف أولًا، ثم قوة الجزء العلوي لدعم لكماتك.",
-  "goalFr": "Les épaules d’abord, puis la force du haut du corps pour soutenir tes frappes."
+  "goalFr": "Les épaules d’abord, puis la force du haut du corps pour soutenir tes frappes.",
+  "targetMin": 60,
+  "targetMax": 75
  },
  {
   "dayOfWeek": 6,
@@ -64,7 +72,9 @@ export const PROGRAM_DAYS=[
   "titleFr": "Conditionnement boxe",
   "goalEn": "Engine and footwork: cardio, shadow boxing rounds, core.",
   "goalAr": "المحرك وحركة القدمين: كارديو، جولات ملاكمة ظل، وبطن.",
-  "goalFr": "Moteur et jeu de jambes : cardio, rounds de shadow boxing, gainage."
+  "goalFr": "Moteur et jeu de jambes : cardio, rounds de shadow boxing, gainage.",
+  "targetMin": 50,
+  "targetMax": 65
  },
  {
   "dayOfWeek": 7,
@@ -83,8 +93,8 @@ export const PROGRAM_EXERCISES=[
   "dayOfWeek": 1,
   "exerciseId": "chest_press",
   "sets": 3,
-  "repsText": "8-12",
-  "restSec": 90,
+  "repsText": "10",
+  "restSec": 120,
   "mode": "reps",
   "durationSec": 0,
   "sortOrder": 0
@@ -95,7 +105,7 @@ export const PROGRAM_EXERCISES=[
   "exerciseId": "incline_db_press",
   "sets": 3,
   "repsText": "10",
-  "restSec": 90,
+  "restSec": 120,
   "mode": "reps",
   "durationSec": 0,
   "sortOrder": 1
@@ -103,10 +113,10 @@ export const PROGRAM_EXERCISES=[
  {
   "id": "pe2",
   "dayOfWeek": 1,
-  "exerciseId": "triceps_pushdown",
+  "exerciseId": "pec_deck",
   "sets": 3,
-  "repsText": "10",
-  "restSec": 60,
+  "repsText": "12",
+  "restSec": 90,
   "mode": "reps",
   "durationSec": 0,
   "sortOrder": 2
@@ -114,18 +124,18 @@ export const PROGRAM_EXERCISES=[
  {
   "id": "pe3",
   "dayOfWeek": 1,
-  "exerciseId": "pec_deck",
+  "exerciseId": "chest_press_alt_grip",
   "sets": 2,
   "repsText": "12",
-  "restSec": 60,
+  "restSec": 90,
   "mode": "reps",
   "durationSec": 0,
   "sortOrder": 3
  },
  {
   "id": "pe4",
-  "dayOfWeek": 2,
-  "exerciseId": "leg_press",
+  "dayOfWeek": 1,
+  "exerciseId": "triceps_pushdown",
   "sets": 3,
   "repsText": "10",
   "restSec": 90,
@@ -135,22 +145,22 @@ export const PROGRAM_EXERCISES=[
  },
  {
   "id": "pe5",
-  "dayOfWeek": 2,
-  "exerciseId": "seated_leg_curl",
-  "sets": 3,
-  "repsText": "10",
-  "restSec": 60,
+  "dayOfWeek": 1,
+  "exerciseId": "overhead_cable_triceps_extension",
+  "sets": 2,
+  "repsText": "12",
+  "restSec": 90,
   "mode": "reps",
   "durationSec": 0,
   "sortOrder": 5
  },
  {
   "id": "pe6",
-  "dayOfWeek": 2,
-  "exerciseId": "leg_extension",
+  "dayOfWeek": 1,
+  "exerciseId": "dumbbell_triceps_extension",
   "sets": 2,
-  "repsText": "12",
-  "restSec": 60,
+  "repsText": "10",
+  "restSec": 90,
   "mode": "reps",
   "durationSec": 0,
   "sortOrder": 6
@@ -158,10 +168,10 @@ export const PROGRAM_EXERCISES=[
  {
   "id": "pe7",
   "dayOfWeek": 2,
-  "exerciseId": "standing_calf_raise",
+  "exerciseId": "leg_press",
   "sets": 3,
-  "repsText": "12",
-  "restSec": 60,
+  "repsText": "10",
+  "restSec": 120,
   "mode": "reps",
   "durationSec": 0,
   "sortOrder": 7
@@ -169,20 +179,20 @@ export const PROGRAM_EXERCISES=[
  {
   "id": "pe8",
   "dayOfWeek": 2,
-  "exerciseId": "abdominal_crunch_machine",
+  "exerciseId": "seated_leg_curl",
   "sets": 3,
-  "repsText": "12",
-  "restSec": 60,
+  "repsText": "10",
+  "restSec": 90,
   "mode": "reps",
   "durationSec": 0,
   "sortOrder": 8
  },
  {
   "id": "pe9",
-  "dayOfWeek": 4,
-  "exerciseId": "lat_pulldown",
-  "sets": 3,
-  "repsText": "10",
+  "dayOfWeek": 2,
+  "exerciseId": "leg_extension",
+  "sets": 2,
+  "repsText": "12",
   "restSec": 90,
   "mode": "reps",
   "durationSec": 0,
@@ -190,10 +200,10 @@ export const PROGRAM_EXERCISES=[
  },
  {
   "id": "pe10",
-  "dayOfWeek": 4,
-  "exerciseId": "seated_cable_row",
+  "dayOfWeek": 2,
+  "exerciseId": "standing_calf_raise",
   "sets": 3,
-  "repsText": "10",
+  "repsText": "12",
   "restSec": 90,
   "mode": "reps",
   "durationSec": 0,
@@ -201,10 +211,10 @@ export const PROGRAM_EXERCISES=[
  },
  {
   "id": "pe11",
-  "dayOfWeek": 4,
-  "exerciseId": "chest_supported_row",
+  "dayOfWeek": 2,
+  "exerciseId": "seated_calf_raise",
   "sets": 2,
-  "repsText": "10",
+  "repsText": "12",
   "restSec": 90,
   "mode": "reps",
   "durationSec": 0,
@@ -212,32 +222,32 @@ export const PROGRAM_EXERCISES=[
  },
  {
   "id": "pe12",
-  "dayOfWeek": 4,
-  "exerciseId": "biceps_curl_machine",
-  "sets": 3,
-  "repsText": "10",
-  "restSec": 60,
+  "dayOfWeek": 2,
+  "exerciseId": "hip_adduction",
+  "sets": 2,
+  "repsText": "12",
+  "restSec": 90,
   "mode": "reps",
   "durationSec": 0,
   "sortOrder": 12
  },
  {
   "id": "pe13",
-  "dayOfWeek": 4,
-  "exerciseId": "hammer_curl",
+  "dayOfWeek": 2,
+  "exerciseId": "hip_abduction",
   "sets": 2,
-  "repsText": "10",
-  "restSec": 60,
+  "repsText": "12",
+  "restSec": 90,
   "mode": "reps",
   "durationSec": 0,
   "sortOrder": 13
  },
  {
   "id": "pe14",
-  "dayOfWeek": 5,
-  "exerciseId": "shoulder_press",
+  "dayOfWeek": 2,
+  "exerciseId": "abdominal_crunch_machine",
   "sets": 3,
-  "repsText": "10",
+  "repsText": "12",
   "restSec": 90,
   "mode": "reps",
   "durationSec": 0,
@@ -245,50 +255,182 @@ export const PROGRAM_EXERCISES=[
  },
  {
   "id": "pe15",
-  "dayOfWeek": 5,
-  "exerciseId": "lateral_raises",
+  "dayOfWeek": 2,
+  "exerciseId": "plank",
   "sets": 2,
-  "repsText": "12",
+  "repsText": "20-30s",
   "restSec": 60,
-  "mode": "reps",
-  "durationSec": 0,
+  "mode": "duration",
+  "durationSec": 30,
   "sortOrder": 15
  },
  {
   "id": "pe16",
-  "dayOfWeek": 5,
-  "exerciseId": "reverse_pec_deck",
+  "dayOfWeek": 4,
+  "exerciseId": "lat_pulldown",
   "sets": 3,
-  "repsText": "12",
-  "restSec": 60,
+  "repsText": "10",
+  "restSec": 120,
   "mode": "reps",
   "durationSec": 0,
   "sortOrder": 16
  },
  {
   "id": "pe17",
-  "dayOfWeek": 5,
-  "exerciseId": "chest_press",
-  "sets": 2,
+  "dayOfWeek": 4,
+  "exerciseId": "seated_cable_row",
+  "sets": 3,
   "repsText": "10",
-  "restSec": 90,
+  "restSec": 120,
   "mode": "reps",
   "durationSec": 0,
   "sortOrder": 17
  },
  {
   "id": "pe18",
-  "dayOfWeek": 5,
-  "exerciseId": "face_pull",
-  "sets": 2,
-  "repsText": "12",
-  "restSec": 60,
+  "dayOfWeek": 4,
+  "exerciseId": "chest_supported_row",
+  "sets": 3,
+  "repsText": "10",
+  "restSec": 120,
   "mode": "reps",
   "durationSec": 0,
   "sortOrder": 18
  },
  {
   "id": "pe19",
+  "dayOfWeek": 4,
+  "exerciseId": "one_arm_cable_row",
+  "sets": 2,
+  "repsText": "10",
+  "restSec": 90,
+  "mode": "side",
+  "durationSec": 0,
+  "sortOrder": 19
+ },
+ {
+  "id": "pe20",
+  "dayOfWeek": 4,
+  "exerciseId": "reverse_pec_deck",
+  "sets": 2,
+  "repsText": "12",
+  "restSec": 90,
+  "mode": "reps",
+  "durationSec": 0,
+  "sortOrder": 20
+ },
+ {
+  "id": "pe21",
+  "dayOfWeek": 4,
+  "exerciseId": "biceps_curl_machine",
+  "sets": 3,
+  "repsText": "10",
+  "restSec": 90,
+  "mode": "reps",
+  "durationSec": 0,
+  "sortOrder": 21
+ },
+ {
+  "id": "pe22",
+  "dayOfWeek": 4,
+  "exerciseId": "alternating_dumbbell_curl",
+  "sets": 2,
+  "repsText": "10",
+  "restSec": 90,
+  "mode": "reps",
+  "durationSec": 0,
+  "sortOrder": 22
+ },
+ {
+  "id": "pe23",
+  "dayOfWeek": 4,
+  "exerciseId": "hammer_curl",
+  "sets": 2,
+  "repsText": "10",
+  "restSec": 90,
+  "mode": "reps",
+  "durationSec": 0,
+  "sortOrder": 23
+ },
+ {
+  "id": "pe24",
+  "dayOfWeek": 5,
+  "exerciseId": "shoulder_press",
+  "sets": 3,
+  "repsText": "10",
+  "restSec": 120,
+  "mode": "reps",
+  "durationSec": 0,
+  "sortOrder": 24
+ },
+ {
+  "id": "pe25",
+  "dayOfWeek": 5,
+  "exerciseId": "lateral_raises",
+  "sets": 2,
+  "repsText": "12",
+  "restSec": 90,
+  "mode": "reps",
+  "durationSec": 0,
+  "sortOrder": 25
+ },
+ {
+  "id": "pe26",
+  "dayOfWeek": 5,
+  "exerciseId": "reverse_pec_deck",
+  "sets": 3,
+  "repsText": "12",
+  "restSec": 90,
+  "mode": "reps",
+  "durationSec": 0,
+  "sortOrder": 26
+ },
+ {
+  "id": "pe27",
+  "dayOfWeek": 5,
+  "exerciseId": "face_pull",
+  "sets": 2,
+  "repsText": "12",
+  "restSec": 90,
+  "mode": "reps",
+  "durationSec": 0,
+  "sortOrder": 27
+ },
+ {
+  "id": "pe28",
+  "dayOfWeek": 5,
+  "exerciseId": "chest_press",
+  "sets": 2,
+  "repsText": "10",
+  "restSec": 120,
+  "mode": "reps",
+  "durationSec": 0,
+  "sortOrder": 28
+ },
+ {
+  "id": "pe29",
+  "dayOfWeek": 5,
+  "exerciseId": "dumbbell_front_raise",
+  "sets": 2,
+  "repsText": "10",
+  "restSec": 90,
+  "mode": "reps",
+  "durationSec": 0,
+  "sortOrder": 29
+ },
+ {
+  "id": "pe30",
+  "dayOfWeek": 5,
+  "exerciseId": "cable_upper_back_row",
+  "sets": 2,
+  "repsText": "12",
+  "restSec": 90,
+  "mode": "reps",
+  "durationSec": 0,
+  "sortOrder": 30
+ },
+ {
+  "id": "pe31",
   "dayOfWeek": 6,
   "exerciseId": "treadmill",
   "sets": 1,
@@ -296,10 +438,10 @@ export const PROGRAM_EXERCISES=[
   "restSec": 60,
   "mode": "duration",
   "durationSec": 480,
-  "sortOrder": 19
+  "sortOrder": 31
  },
  {
-  "id": "pe20",
+  "id": "pe32",
   "dayOfWeek": 6,
   "exerciseId": "shadow_boxing",
   "sets": 3,
@@ -307,21 +449,43 @@ export const PROGRAM_EXERCISES=[
   "restSec": 60,
   "mode": "rounds",
   "durationSec": 120,
-  "sortOrder": 20
+  "sortOrder": 32
  },
  {
-  "id": "pe21",
+  "id": "pe33",
   "dayOfWeek": 6,
   "exerciseId": "stationary_bike",
+  "sets": 1,
+  "repsText": "10 min",
+  "restSec": 60,
+  "mode": "duration",
+  "durationSec": 600,
+  "sortOrder": 33
+ },
+ {
+  "id": "pe34",
+  "dayOfWeek": 6,
+  "exerciseId": "rowing_machine",
   "sets": 1,
   "repsText": "8 min",
   "restSec": 60,
   "mode": "duration",
   "durationSec": 480,
-  "sortOrder": 21
+  "sortOrder": 34
  },
  {
-  "id": "pe22",
+  "id": "pe35",
+  "dayOfWeek": 6,
+  "exerciseId": "lateral_steps_footwork",
+  "sets": 3,
+  "repsText": "2 min",
+  "restSec": 60,
+  "mode": "rounds",
+  "durationSec": 120,
+  "sortOrder": 35
+ },
+ {
+  "id": "pe36",
   "dayOfWeek": 6,
   "exerciseId": "plank",
   "sets": 2,
@@ -329,7 +493,18 @@ export const PROGRAM_EXERCISES=[
   "restSec": 60,
   "mode": "duration",
   "durationSec": 30,
-  "sortOrder": 22
+  "sortOrder": 36
+ },
+ {
+  "id": "pe37",
+  "dayOfWeek": 6,
+  "exerciseId": "cooldown_stretching",
+  "sets": 1,
+  "repsText": "5 min",
+  "restSec": 0,
+  "mode": "duration",
+  "durationSec": 300,
+  "sortOrder": 37
  }
 ];
 export const EXERCISES=[
@@ -369,9 +544,10 @@ export const EXERCISES=[
   "beginnerFr": "Commence léger et apprends le trajet des poignées. Tu dois sentir les pectoraux travailler, pas seulement les bras.",
   "alternatives": [
    "incline_db_press",
-   "pec_deck"
+   "pec_deck",
+   "bench_press"
   ],
-  "restSec": 90,
+  "restSec": 120,
   "isCustom": false,
   "favorite": false,
   "isTendon": false
@@ -411,10 +587,11 @@ export const EXERCISES=[
   "beginnerAr": "اختر وزنًا خفيفًا أولًا؛ فالتوازن جزء من التمرين. حافظ على حركة الدمبلين بالسرعة نفسها.",
   "beginnerFr": "Choisis d'abord une charge légère ; l'équilibre fait partie de l'exercice. Garde les deux haltères à la même vitesse.",
   "alternatives": [
+   "incline_chest_press",
    "chest_press",
    "pec_deck"
   ],
-  "restSec": 90,
+  "restSec": 120,
   "isCustom": false,
   "favorite": false,
   "isTendon": false
@@ -454,9 +631,10 @@ export const EXERCISES=[
   "beginnerAr": "تخيّل مرفقيك مفصلين ثابتين بجانب جسمك: الساعدان فقط هما اللذان يتحركان.",
   "beginnerFr": "Imagine tes coudes comme des charnières fixées à ton corps : seuls les avant-bras bougent.",
   "alternatives": [
-   "chest_press"
+   "overhead_cable_triceps_extension",
+   "dumbbell_triceps_extension"
   ],
-  "restSec": 60,
+  "restSec": 90,
   "isCustom": false,
   "favorite": false,
   "isTendon": false
@@ -497,9 +675,10 @@ export const EXERCISES=[
   "beginnerFr": "Imagine que tu serres un gros tonneau : tes bras gardent la même légère flexion du début à la fin.",
   "alternatives": [
    "chest_press",
-   "incline_db_press"
+   "incline_db_press",
+   "chest_press_alt_grip"
   ],
-  "restSec": 60,
+  "restSec": 90,
   "isCustom": false,
   "favorite": false,
   "isTendon": false
@@ -539,10 +718,11 @@ export const EXERCISES=[
   "beginnerAr": "ابدأ بوزن خفيف وعمق مريح. يجب أن تتجه ركبتاك في اتجاه أصابع قدميك نفسه.",
   "beginnerFr": "Commence léger avec une amplitude confortable. Tes genoux doivent pointer dans la même direction que tes orteils.",
   "alternatives": [
-   "leg_extension",
-   "seated_leg_curl"
+   "goblet_squat",
+   "squat",
+   "leg_extension"
   ],
-  "restSec": 90,
+  "restSec": 120,
   "isCustom": false,
   "favorite": false,
   "isTendon": false
@@ -552,7 +732,7 @@ export const EXERCISES=[
   "muscleGroup": "Legs",
   "mode": "reps",
   "nameEn": "Seated Leg Curl",
-  "nameAr": "ثني الرجل جالسًا بالجهاز",
+  "nameAr": "ثني الرجل جالساً بالجهاز",
   "nameFr": "Leg curl assis",
   "musclesEn": "Hamstrings (back of the thigh)",
   "musclesAr": "خلفية الفخذ",
@@ -582,10 +762,10 @@ export const EXERCISES=[
   "beginnerAr": "تحرّك ببطء في الاتجاهين؛ فالعودة البطيئة نصف العمل.",
   "beginnerFr": "Bouge lentement dans les deux sens ; le retour lent est la moitié du travail.",
   "alternatives": [
-   "leg_press",
-   "leg_extension"
+   "romanian_deadlift",
+   "leg_curl"
   ],
-  "restSec": 60,
+  "restSec": 90,
   "isCustom": false,
   "favorite": false,
   "isTendon": false
@@ -595,7 +775,7 @@ export const EXERCISES=[
   "muscleGroup": "Legs",
   "mode": "reps",
   "nameEn": "Leg Extension",
-  "nameAr": "مدّ الرجل بالجهاز",
+  "nameAr": "مد الرجل بالجهاز",
   "nameFr": "Leg extension",
   "musclesEn": "Quadriceps (front of the thigh)",
   "musclesAr": "العضلة الأمامية للفخذ",
@@ -626,9 +806,9 @@ export const EXERCISES=[
   "beginnerFr": "Une charge légère avec une seconde de contraction en haut vaut mieux qu'une charge lourde balancée.",
   "alternatives": [
    "leg_press",
-   "seated_leg_curl"
+   "goblet_squat"
   ],
-  "restSec": 60,
+  "restSec": 90,
   "isCustom": false,
   "favorite": false,
   "isTendon": false
@@ -638,7 +818,7 @@ export const EXERCISES=[
   "muscleGroup": "Legs",
   "mode": "reps",
   "nameEn": "Calf Raises",
-  "nameAr": "رفع السمانة واقفًا",
+  "nameAr": "رفع السمانة واقفاً",
   "nameFr": "Extensions des mollets debout",
   "musclesEn": "Calves",
   "musclesAr": "عضلات السمانة",
@@ -668,9 +848,10 @@ export const EXERCISES=[
   "beginnerAr": "البطء والمدى الكامل أفضل من الثقل والارتداد. عُدّ ثانيتين للصعود، وثانية للتوقف، وثانيتين للنزول.",
   "beginnerFr": "Lent et complet vaut mieux que lourd et rebondissant. Compte deux secondes pour monter, une de pause, deux pour descendre.",
   "alternatives": [
-   "leg_press"
+   "seated_calf_raise",
+   "calf_raises"
   ],
-  "restSec": 60,
+  "restSec": 90,
   "isCustom": false,
   "favorite": false,
   "isTendon": false
@@ -680,7 +861,7 @@ export const EXERCISES=[
   "muscleGroup": "Core",
   "mode": "reps",
   "nameEn": "Abdominal Crunch Machine",
-  "nameAr": "تمرين البطن بالجهاز (كرنش)",
+  "nameAr": "جهاز البطن",
   "nameFr": "Crunch abdominal à la machine",
   "musclesEn": "Abdominals (front of the core)",
   "musclesAr": "عضلات البطن (مقدمة الجذع)",
@@ -710,9 +891,10 @@ export const EXERCISES=[
   "beginnerAr": "فكّر في تقصير المسافة بين أضلاعك وحوضك؛ انحناء صغير ومتحكَّم فيه يكفي.",
   "beginnerFr": "Pense à raccourcir la distance entre tes côtes et ton bassin ; un petit enroulement contrôlé suffit.",
   "alternatives": [
-   "plank"
+   "plank",
+   "pallof_press"
   ],
-  "restSec": 60,
+  "restSec": 90,
   "isCustom": false,
   "favorite": false,
   "isTendon": false
@@ -752,10 +934,11 @@ export const EXERCISES=[
   "beginnerAr": "تخيّل أنك تسحب مرفقيك للأسفل نحو أضلاعك؛ والقضيب يتبعهما.",
   "beginnerFr": "Imagine tirer tes coudes vers tes côtes ; la barre suit.",
   "alternatives": [
+   "assisted_pullup",
    "seated_cable_row",
    "chest_supported_row"
   ],
-  "restSec": 90,
+  "restSec": 120,
   "isCustom": false,
   "favorite": false,
   "isTendon": false
@@ -765,7 +948,7 @@ export const EXERCISES=[
   "muscleGroup": "Back",
   "mode": "reps",
   "nameEn": "Seated Cable Row",
-  "nameAr": "التجديف بالكابل جالسًا",
+  "nameAr": "التجديف بالكابل جالساً",
   "nameFr": "Rowing assis à la poulie",
   "musclesEn": "Mid-back, lats, rear shoulders, biceps",
   "musclesAr": "منتصف الظهر، عضلات الظهر العريضة، الكتف الخلفي، البايسبس",
@@ -796,9 +979,10 @@ export const EXERCISES=[
   "beginnerFr": "Ton buste est une statue ; seuls tes bras et tes omoplates bougent.",
   "alternatives": [
    "chest_supported_row",
+   "one_arm_cable_row",
    "lat_pulldown"
   ],
-  "restSec": 90,
+  "restSec": 120,
   "isCustom": false,
   "favorite": false,
   "isTendon": false
@@ -808,7 +992,7 @@ export const EXERCISES=[
   "muscleGroup": "Back",
   "mode": "reps",
   "nameEn": "Chest Supported Row",
-  "nameAr": "التجديف مدعومًا بالصدر",
+  "nameAr": "التجديف مع إسناد الصدر",
   "nameFr": "Rowing poitrine appuyée",
   "musclesEn": "Mid-back, lats, rear shoulders, biceps",
   "musclesAr": "منتصف الظهر، عضلات الظهر العريضة، الكتف الخلفي، البايسبس",
@@ -839,9 +1023,10 @@ export const EXERCISES=[
   "beginnerFr": "C'est un bon premier rowing : la machine tient ta position, tu tires et tu serres, c'est tout.",
   "alternatives": [
    "seated_cable_row",
+   "one_arm_cable_row",
    "lat_pulldown"
   ],
-  "restSec": 90,
+  "restSec": 120,
   "isCustom": false,
   "favorite": false,
   "isTendon": false
@@ -881,9 +1066,11 @@ export const EXERCISES=[
   "beginnerAr": "المسند يثبّت ذراعيك، فيمكنك التركيز فقط على الثني والمدّ ببطء.",
   "beginnerFr": "Le coussin maintient tes bras en place, tu peux te concentrer seulement sur plier et tendre lentement.",
   "alternatives": [
-   "hammer_curl"
+   "alternating_dumbbell_curl",
+   "hammer_curl",
+   "biceps_curl"
   ],
-  "restSec": 60,
+  "restSec": 90,
   "isCustom": false,
   "favorite": false,
   "isTendon": false
@@ -893,7 +1080,7 @@ export const EXERCISES=[
   "muscleGroup": "Arms",
   "mode": "reps",
   "nameEn": "Dumbbell Hammer Curl",
-  "nameAr": "ثني الذراعين بالدمبل بقبضة المطرقة",
+  "nameAr": "ثني المطرقة بالدمبل",
   "nameFr": "Curl marteau aux haltères",
   "musclesEn": "Biceps, forearms",
   "musclesAr": "البايسبس، الساعدان",
@@ -923,9 +1110,11 @@ export const EXERCISES=[
   "beginnerAr": "راحتا يديك متقابلتان طوال الوقت، كأنك تمسك مطرقتين. هذه هي الفكرة كلها.",
   "beginnerFr": "Paumes face à face tout le temps — comme si tu tenais deux marteaux. C'est tout le principe.",
   "alternatives": [
-   "biceps_curl_machine"
+   "alternating_dumbbell_curl",
+   "biceps_curl_machine",
+   "biceps_curl"
   ],
-  "restSec": 60,
+  "restSec": 90,
   "isCustom": false,
   "favorite": false,
   "isTendon": false
@@ -966,9 +1155,10 @@ export const EXERCISES=[
   "beginnerFr": "Commence léger : les épaules sont de petits muscles. L'objectif est une poussée fluide jusqu'à bras presque tendus.",
   "alternatives": [
    "lateral_raises",
-   "chest_press"
+   "dumbbell_front_raise",
+   "incline_db_press"
   ],
-  "restSec": 90,
+  "restSec": 120,
   "isCustom": false,
   "favorite": false,
   "isTendon": false
@@ -978,7 +1168,7 @@ export const EXERCISES=[
   "muscleGroup": "Shoulders",
   "mode": "reps",
   "nameEn": "Dumbbell Lateral Raises",
-  "nameAr": "الرفع الجانبي للكتف بالدمبل",
+  "nameAr": "الرفع الجانبي بالدمبل",
   "nameFr": "Élévations latérales aux haltères",
   "musclesEn": "Side shoulders",
   "musclesAr": "الكتف الجانبي",
@@ -1008,10 +1198,10 @@ export const EXERCISES=[
   "beginnerAr": "إذا احتجت إلى التأرجح لرفعهما فهما ثقيلان أكثر من اللازم. الخفيف والبطيء هو الأفضل هنا.",
   "beginnerFr": "Si tu dois balancer pour les lever, ils sont trop lourds. Léger et lent, c'est la règle ici.",
   "alternatives": [
-   "shoulder_press",
-   "reverse_pec_deck"
+   "dumbbell_front_raise",
+   "shoulder_press"
   ],
-  "restSec": 60,
+  "restSec": 90,
   "isCustom": false,
   "favorite": false,
   "isTendon": false
@@ -1021,7 +1211,7 @@ export const EXERCISES=[
   "muscleGroup": "Shoulders",
   "mode": "reps",
   "nameEn": "Reverse Pec Deck",
-  "nameAr": "الفراشة العكسية (الكتف الخلفي)",
+  "nameAr": "الفراشة العكسية",
   "nameFr": "Pec deck inversé (arrière d'épaules)",
   "musclesEn": "Rear shoulders, upper back",
   "musclesAr": "الكتف الخلفي، أعلى الظهر",
@@ -1052,9 +1242,9 @@ export const EXERCISES=[
   "beginnerFr": "Imagine serrer un crayon entre tes omoplates à la fin de chaque répétition.",
   "alternatives": [
    "face_pull",
-   "lateral_raises"
+   "cable_upper_back_row"
   ],
-  "restSec": 60,
+  "restSec": 90,
   "isCustom": false,
   "favorite": false,
   "isTendon": false
@@ -1064,7 +1254,7 @@ export const EXERCISES=[
   "muscleGroup": "Shoulders",
   "mode": "reps",
   "nameEn": "Face Pull",
-  "nameAr": "السحب للوجه بالكابل",
+  "nameAr": "سحب الوجه بالكابل",
   "nameFr": "Face pull à la poulie",
   "musclesEn": "Rear shoulders, upper back, rotator cuff",
   "musclesAr": "الكتف الخلفي، أعلى الظهر، عضلات تدوير الكتف",
@@ -1094,9 +1284,10 @@ export const EXERCISES=[
   "beginnerAr": "أنهِ كل تكرار كوضعية استعراض العضلتين: اليدان بجانب الأذنين والمرفقان للأعلى.",
   "beginnerFr": "Termine chaque répétition comme une pose double biceps : mains près des oreilles, coudes hauts.",
   "alternatives": [
-   "reverse_pec_deck"
+   "reverse_pec_deck",
+   "cable_upper_back_row"
   ],
-  "restSec": 60,
+  "restSec": 90,
   "isCustom": false,
   "favorite": false,
   "isTendon": false
@@ -1105,9 +1296,9 @@ export const EXERCISES=[
   "id": "treadmill",
   "muscleGroup": "Cardio",
   "mode": "duration",
-  "nameEn": "Treadmill",
-  "nameAr": "جهاز المشي والجري",
-  "nameFr": "Tapis de course",
+  "nameEn": "Treadmill Brisk Walk",
+  "nameAr": "المشي السريع على جهاز المشي",
+  "nameFr": "Marche rapide sur tapis",
   "musclesEn": "Legs, heart and lungs (endurance)",
   "musclesAr": "الرجلان والقلب والرئتان (التحمل)",
   "musclesFr": "Jambes, cœur et poumons (endurance)",
@@ -1136,7 +1327,9 @@ export const EXERCISES=[
   "beginnerAr": "المشي السريع يكفي. اختر سرعة ترفع تنفسك لكنك تستطيع الحفاظ عليها حتى النهاية.",
   "beginnerFr": "La marche rapide suffit. Choisis une vitesse qui accélère ta respiration mais que tu peux tenir jusqu'au bout.",
   "alternatives": [
-   "stationary_bike"
+   "stationary_bike",
+   "rowing_machine",
+   "incline_treadmill_walking"
   ],
   "restSec": 60,
   "isCustom": false,
@@ -1178,7 +1371,7 @@ export const EXERCISES=[
   "beginnerAr": "الجولة الأولى للإيقاع لا للقوة: الدفاع مرفوع، وخطوات صغيرة، ولكمات مستقيمة خفيفة. السرعة والمجموعات تأتي لاحقًا.",
   "beginnerFr": "Le premier round est pour le rythme, pas la puissance : garde haute, petits pas, jabs légers. La vitesse et les enchaînements viendront plus tard.",
   "alternatives": [
-   "treadmill",
+   "lateral_steps_footwork",
    "stationary_bike"
   ],
   "restSec": 60,
@@ -1221,7 +1414,8 @@ export const EXERCISES=[
   "beginnerAr": "الإيقاع السلس الثابت أفضل من المقاومة الثقيلة. اهدف إلى إنهاء الوقت كاملًا دون توقف.",
   "beginnerFr": "Un rythme fluide et régulier vaut mieux qu'une grosse résistance. Vise à finir tout le temps sans t'arrêter.",
   "alternatives": [
-   "treadmill"
+   "treadmill",
+   "rowing_machine"
   ],
   "restSec": 60,
   "isCustom": false,
@@ -1233,7 +1427,7 @@ export const EXERCISES=[
   "muscleGroup": "Core",
   "mode": "duration",
   "nameEn": "Plank",
-  "nameAr": "تمرين البلانك (الثبات على الساعدين)",
+  "nameAr": "البلانك",
   "nameFr": "Planche (gainage)",
   "musclesEn": "Abdominals, glutes, shoulders, back (core stability)",
   "musclesAr": "عضلات البطن والمؤخرة والكتفان والظهر (ثبات الجذع)",
@@ -1263,6 +1457,7 @@ export const EXERCISES=[
   "beginnerAr": "ابدأ بعشرين ثانية بأداء مثالي وتقدّم نحو ثلاثين. عند الحاجة انزل على ركبتيك وحافظ على الخط المستقيم من الرأس إلى الركبتين.",
   "beginnerFr": "Commence à 20 secondes avec une posture parfaite et progresse vers 30. Si besoin, pose les genoux en gardant la ligne droite de la tête aux genoux.",
   "alternatives": [
+   "pallof_press",
    "abdominal_crunch_machine"
   ],
   "restSec": 60,
@@ -1351,8 +1546,9 @@ export const EXERCISES=[
   "beginnerAr": "ابدأ بوزن خفيف، وأتقن مسار الحركة أولًا، ولا تزد الوزن إلا عندما يبدو كل تكرار مثل الذي قبله.",
   "beginnerFr": "Commence léger, maîtrise d’abord la trajectoire, et n’ajoute de charge que lorsque chaque répétition se ressemble.",
   "alternatives": [
-   "triceps_pushdown",
-   "hammer_curl"
+   "alternating_dumbbell_curl",
+   "hammer_curl",
+   "biceps_curl_machine"
   ],
   "restSec": 60
  },
@@ -1395,7 +1591,7 @@ export const EXERCISES=[
   "beginnerFr": "Commence léger, maîtrise d’abord la trajectoire, et n’ajoute de charge que lorsque chaque répétition se ressemble.",
   "alternatives": [
    "triceps_pushdown",
-   "hammer_curl"
+   "overhead_cable_triceps_extension"
   ],
   "restSec": 60
  },
@@ -1964,7 +2160,7 @@ export const EXERCISES=[
   "muscleGroup": "Legs",
   "mode": "reps",
   "nameEn": "Hip Abduction",
-  "nameAr": "فتح الورك بالجهاز",
+  "nameAr": "جهاز إبعاد الفخذين",
   "nameFr": "Abduction de hanche à la machine",
   "musclesEn": "Side hip muscles (gluteus medius)",
   "musclesAr": "عضلات الورك الجانبية",
@@ -1994,10 +2190,10 @@ export const EXERCISES=[
   "beginnerAr": "ابدأ بوزن خفيف، وأتقن مسار الحركة أولًا، ولا تزد الوزن إلا عندما يبدو كل تكرار مثل الذي قبله.",
   "beginnerFr": "Commence léger, maîtrise d’abord la trajectoire, et n’ajoute de charge que lorsque chaque répétition se ressemble.",
   "alternatives": [
-   "squat",
+   "goblet_squat",
    "leg_press"
   ],
-  "restSec": 60
+  "restSec": 90
  },
  {
   "id": "cable_external_rotation",
@@ -2220,7 +2416,7 @@ export const EXERCISES=[
   "muscleGroup": "Legs",
   "mode": "reps",
   "nameEn": "Seated Calf Raise",
-  "nameAr": "رفع السمانة جالسًا بالجهاز",
+  "nameAr": "رفع السمانة جالساً",
   "nameFr": "Extension des mollets assis",
   "musclesEn": "Calves (soleus)",
   "musclesAr": "السمانة",
@@ -2250,10 +2446,10 @@ export const EXERCISES=[
   "beginnerAr": "ابدأ بوزن خفيف، وأتقن مسار الحركة أولًا، ولا تزد الوزن إلا عندما يبدو كل تكرار مثل الذي قبله.",
   "beginnerFr": "Commence léger, maîtrise d’abord la trajectoire, et n’ajoute de charge que lorsque chaque répétition se ressemble.",
   "alternatives": [
-   "squat",
-   "leg_press"
+   "standing_calf_raise",
+   "calf_raises"
   ],
-  "restSec": 60
+  "restSec": 90
  },
  {
   "id": "incline_treadmill_walking",
@@ -2297,6 +2493,482 @@ export const EXERCISES=[
    "stationary_bike"
   ],
   "restSec": 60
+ },
+ {
+  "id": "chest_press_alt_grip",
+  "muscleGroup": "Chest",
+  "mode": "reps",
+  "nameEn": "Chest Press Machine (Different Grip)",
+  "nameAr": "ضغط الصدر بالجهاز بقبضة مختلفة",
+  "nameFr": "Développé pectoraux à la machine (prise différente)",
+  "musclesEn": "Chest, triceps, front shoulders",
+  "musclesAr": "الصدر، الترايسبس، الكتف الأمامي",
+  "musclesFr": "Pectoraux, triceps, avant des épaules",
+  "equipmentEn": "Chest press machine (neutral or close handles)",
+  "equipmentAr": "جهاز ضغط الصدر (مقابض محايدة أو ضيقة)",
+  "equipmentFr": "Machine de développé pectoraux (poignées neutres ou serrées)",
+  "startEn": "Seated, back on the pad, using the neutral or closer handles beside your mid-chest, elbows tucked slightly closer to your body.",
+  "startAr": "جالس وظهرك على المسند، وتستخدم المقابض المحايدة أو الأضيق بجانب منتصف الصدر، والمرفقان أقرب قليلًا إلى جسمك.",
+  "startFr": "Assis, dos au dossier, avec les poignées neutres ou plus serrées près du milieu de la poitrine, coudes un peu plus près du corps.",
+  "endEn": "Arms extended forward, elbows almost straight but not locked.",
+  "endAr": "الذراعان ممدودتان للأمام، والمرفقان شبه مستقيمين دون قفل.",
+  "endFr": "Bras tendus devant toi, coudes presque droits sans verrouillage.",
+  "instructionsEn": "1. Choose the neutral or closer grip handles and adjust the seat to mid-chest height.\n2. Sit tall, back on the pad, wrists straight.\n3. Push forward smoothly, keeping elbows slightly closer to your ribs than the wide grip.\n4. Return slowly until a light chest stretch, then repeat.",
+  "instructionsAr": "1. اختر المقابض المحايدة أو الأضيق واضبط المقعد في مستوى منتصف الصدر.\n2. اجلس مستقيمًا وظهرك على المسند، والمعصمان مستقيمان.\n3. ادفع للأمام بسلاسة مع إبقاء المرفقين أقرب قليلًا إلى ضلوعك من القبضة الواسعة.\n4. عُد ببطء حتى تشعر بشدّ خفيف في الصدر، ثم كرّر.",
+  "instructionsFr": "1. Choisis les poignées neutres ou plus serrées et règle le siège au milieu de la poitrine.\n2. Assieds-toi droit, dos au dossier, poignets droits.\n3. Pousse devant toi en gardant les coudes un peu plus près des côtes qu’avec la prise large.\n4. Reviens lentement jusqu’à un léger étirement des pectoraux, puis recommence.",
+  "breathingEn": "Exhale as you push, inhale as the handles come back.",
+  "breathingAr": "ازفر أثناء الدفع، واستنشق أثناء عودة المقبضين.",
+  "breathingFr": "Expire en poussant, inspire au retour des poignées.",
+  "mistakesEn": "Using the same wide grip as the first exercise, shrugging, bouncing, locking elbows hard.",
+  "mistakesAr": "استخدام القبضة الواسعة نفسها كالتمرين الأول، رفع الكتفين، الارتداد، قفل المرفقين بقوة.",
+  "mistakesFr": "Utiliser la même prise large que le premier exercice, hausser les épaules, rebondir, verrouiller fort les coudes.",
+  "safetyEn": "Use a lighter weight than your main chest press. Stop 1–2 reps before failure; stop if shoulder or elbow pain is sharp.",
+  "safetyAr": "استخدم وزنًا أخف من ضغط الصدر الأساسي. توقّف قبل الفشل بتكرار أو تكرارين، وأوقف إذا كان ألم الكتف أو المرفق حادًا.",
+  "safetyFr": "Utilise une charge plus légère que ton développé principal. Arrête-toi 1 à 2 répétitions avant l’échec ; stoppe si la douleur à l’épaule ou au coude est vive.",
+  "beginnerEn": "The closer grip shifts a little more work to the triceps. Keep the movement slow and controlled.",
+  "beginnerAr": "القبضة الأضيق تنقل جزءًا أكبر من العمل إلى الترايسبس. حافظ على حركة بطيئة ومتحكم فيها.",
+  "beginnerFr": "La prise plus serrée transfère un peu plus de travail aux triceps. Garde un mouvement lent et contrôlé.",
+  "alternatives": [
+   "chest_press",
+   "pec_deck",
+   "incline_db_press"
+  ],
+  "restSec": 90,
+  "isCustom": false,
+  "favorite": false,
+  "isTendon": false
+ },
+ {
+  "id": "overhead_cable_triceps_extension",
+  "muscleGroup": "Arms",
+  "mode": "reps",
+  "nameEn": "Overhead Cable Triceps Extension",
+  "nameAr": "تمديد الترايسبس بالكابل فوق الرأس",
+  "nameFr": "Extension triceps à la poulie au-dessus de la tête",
+  "musclesEn": "Triceps, especially the long head",
+  "musclesAr": "الترايسبس، خاصة الرأس الطويل",
+  "musclesFr": "Triceps, surtout le long chef",
+  "equipmentEn": "Cable machine with rope attachment",
+  "equipmentAr": "جهاز كابل مع حبل",
+  "equipmentFr": "Poulie avec corde",
+  "startEn": "Facing away from the cable, rope behind your head, elbows bent and pointing forward, one foot staggered for balance.",
+  "startAr": "ظهرك لجهاز الكابل، والحبل خلف رأسك، والمرفقان مثنيان ويشيران للأمام، وقدم متقدمة للتوازن.",
+  "startFr": "Dos à la poulie, corde derrière la tête, coudes fléchis pointant devant, un pied avancé pour l’équilibre.",
+  "endEn": "Arms extended forward and up, elbows almost straight, upper arms still.",
+  "endAr": "الذراعان ممدودتان للأمام وللأعلى، والمرفقان شبه مستقيمين، والعضدان ثابتان.",
+  "endFr": "Bras tendus devant et vers le haut, coudes presque droits, bras immobiles.",
+  "instructionsEn": "1. Set the cable high, attach the rope, and turn away from the machine.\n2. Hold the rope behind your head with elbows pointing forward.\n3. Extend your forearms forward until arms are almost straight.\n4. Bend slowly back behind your head, keeping upper arms still.",
+  "instructionsAr": "1. اضبط الكابل عاليًا وركّب الحبل، ثم أدر ظهرك للجهاز.\n2. أمسك الحبل خلف رأسك والمرفقان يشيران للأمام.\n3. مدّ ساعديك للأمام حتى تصبح الذراعان شبه مستقيمتين.\n4. اثنِ ببطء عودةً خلف رأسك مع إبقاء العضدين ثابتين.",
+  "instructionsFr": "1. Règle la poulie en haut, fixe la corde et tourne le dos à la machine.\n2. Tiens la corde derrière la tête, coudes pointant devant.\n3. Tends les avant-bras devant jusqu’à bras presque droits.\n4. Fléchis lentement derrière la tête en gardant les bras immobiles.",
+  "breathingEn": "Exhale as you extend, inhale as you bend back.",
+  "breathingAr": "ازفر أثناء التمديد، واستنشق أثناء الثني للخلف.",
+  "breathingFr": "Expire en tendant, inspire en fléchissant.",
+  "mistakesEn": "Elbows flaring wide, arching the lower back, moving the upper arms, weight too heavy.",
+  "mistakesAr": "ابتعاد المرفقين للخارج، تقويس أسفل الظهر، تحريك العضدين، وزن ثقيل أكثر من اللازم.",
+  "mistakesFr": "Coudes qui s’écartent, cambrer le bas du dos, bouger les bras, charge trop lourde.",
+  "safetyEn": "Start light; the stretched position loads the elbow. Stop if elbow pain is sharp and keep ribs down.",
+  "safetyAr": "ابدأ خفيفًا؛ فوضعية التمدد تحمّل المرفق. توقّف إذا كان ألم المرفق حادًا وحافظ على ضلوعك منخفضة.",
+  "safetyFr": "Commence léger ; la position étirée charge le coude. Stoppe si la douleur au coude est vive et garde les côtes basses.",
+  "beginnerEn": "Think of only your forearms moving, like a hinge at the elbow.",
+  "beginnerAr": "تخيّل أن الساعدين فقط يتحركان، كمفصلة عند المرفق.",
+  "beginnerFr": "Imagine que seuls les avant-bras bougent, comme une charnière au coude.",
+  "alternatives": [
+   "triceps_pushdown",
+   "dumbbell_triceps_extension"
+  ],
+  "restSec": 90,
+  "isCustom": false,
+  "favorite": false,
+  "isTendon": false
+ },
+ {
+  "id": "dumbbell_triceps_extension",
+  "muscleGroup": "Arms",
+  "mode": "reps",
+  "nameEn": "Dumbbell Triceps Extension",
+  "nameAr": "تمديد الترايسبس بالدمبل",
+  "nameFr": "Extension triceps avec haltère",
+  "musclesEn": "Triceps, especially the long head",
+  "musclesAr": "الترايسبس، خاصة الرأس الطويل",
+  "musclesFr": "Triceps, surtout le long chef",
+  "equipmentEn": "One dumbbell",
+  "equipmentAr": "دمبل واحد",
+  "equipmentFr": "Un haltère",
+  "startEn": "Standing or seated tall, holding one dumbbell overhead with both hands, elbows bent so it lowers behind your head.",
+  "startAr": "واقف أو جالس مستقيمًا، وتمسك دمبلًا واحدًا فوق رأسك بكلتا يديك، والمرفقان مثنيان بحيث ينزل خلف رأسك.",
+  "startFr": "Debout ou assis droit, un haltère au-dessus de la tête à deux mains, coudes fléchis pour le descendre derrière la tête.",
+  "endEn": "Arms extended overhead, elbows almost straight, dumbbell above your head.",
+  "endAr": "الذراعان ممدودتان فوق الرأس، والمرفقان شبه مستقيمين، والدمبل فوق رأسك.",
+  "endFr": "Bras tendus au-dessus de la tête, coudes presque droits, haltère au-dessus de la tête.",
+  "instructionsEn": "1. Hold one dumbbell overhead with both hands under the top plate.\n2. Lower it slowly behind your head by bending only the elbows.\n3. Extend back up until arms are almost straight.\n4. Keep elbows pointing forward and close to your head throughout.",
+  "instructionsAr": "1. أمسك دمبلًا واحدًا فوق رأسك بكلتا يديك تحت القرص العلوي.\n2. أنزله ببطء خلف رأسك بثني المرفقين فقط.\n3. مدّ ذراعيك للأعلى حتى تصبحا شبه مستقيمتين.\n4. حافظ على المرفقين يشيران للأمام وقريبين من رأسك طوال الوقت.",
+  "instructionsFr": "1. Tiens un haltère au-dessus de la tête, les deux mains sous le disque supérieur.\n2. Descends-le lentement derrière la tête en fléchissant seulement les coudes.\n3. Tends les bras vers le haut jusqu’à presque droits.\n4. Garde les coudes pointant devant et près de la tête.",
+  "breathingEn": "Inhale as you lower, exhale as you extend up.",
+  "breathingAr": "استنشق أثناء الإنزال، وازفر أثناء التمديد للأعلى.",
+  "breathingFr": "Inspire en descendant, expire en tendant vers le haut.",
+  "mistakesEn": "Elbows flaring out, arching the back, dropping the dumbbell too low, swinging.",
+  "mistakesAr": "ابتعاد المرفقين للخارج، تقويس الظهر، إنزال الدمبل منخفضًا جدًا، التأرجح.",
+  "mistakesFr": "Coudes qui s’écartent, cambrer le dos, descendre l’haltère trop bas, balancer.",
+  "safetyEn": "Use a light dumbbell you fully control overhead. Stop if elbow or shoulder pain is sharp.",
+  "safetyAr": "استخدم دمبلًا خفيفًا تتحكم فيه تمامًا فوق رأسك. توقّف إذا كان ألم المرفق أو الكتف حادًا.",
+  "safetyFr": "Utilise un haltère léger que tu contrôles totalement au-dessus de la tête. Stoppe si la douleur au coude ou à l’épaule est vive.",
+  "beginnerEn": "Sit down if standing balance is hard, and keep the dumbbell close to your head.",
+  "beginnerAr": "اجلس إذا كان التوازن واقفًا صعبًا، وحافظ على الدمبل قريبًا من رأسك.",
+  "beginnerFr": "Assieds-toi si l’équilibre debout est difficile, et garde l’haltère près de la tête.",
+  "alternatives": [
+   "overhead_cable_triceps_extension",
+   "triceps_pushdown"
+  ],
+  "restSec": 90,
+  "isCustom": false,
+  "favorite": false,
+  "isTendon": false
+ },
+ {
+  "id": "hip_adduction",
+  "muscleGroup": "Legs",
+  "mode": "reps",
+  "nameEn": "Hip Adduction Machine",
+  "nameAr": "جهاز ضم الفخذين",
+  "nameFr": "Machine d’adduction des hanches",
+  "musclesEn": "Inner thighs (adductors)",
+  "musclesAr": "العضلات الداخلية للفخذين (الضامة)",
+  "musclesFr": "Intérieur des cuisses (adducteurs)",
+  "equipmentEn": "Hip adduction machine",
+  "equipmentAr": "جهاز ضم الفخذين",
+  "equipmentFr": "Machine d’adduction des hanches",
+  "startEn": "Seated with back on the pad, pads against the inside of your knees, legs opened to a comfortable stretch.",
+  "startAr": "جالس وظهرك على المسند، والوسادتان على الجهة الداخلية من ركبتيك، والساقان مفتوحتان لشدّ مريح.",
+  "startFr": "Assis, dos au dossier, coussins contre l’intérieur des genoux, jambes ouvertes jusqu’à un étirement confortable.",
+  "endEn": "Legs squeezed together in the middle, controlled, without slamming the pads.",
+  "endAr": "الساقان مضمومتان في المنتصف بتحكم، دون ضرب الوسادتين.",
+  "endFr": "Jambes serrées au centre, avec contrôle, sans claquer les coussins.",
+  "instructionsEn": "1. Adjust the pads to the inside of your knees and set a comfortable starting opening.\n2. Sit tall and hold the handles.\n3. Squeeze your legs together smoothly.\n4. Open slowly back to the comfortable stretch, then repeat.",
+  "instructionsAr": "1. اضبط الوسادتين على الجهة الداخلية من ركبتيك وحدّد فتحة بداية مريحة.\n2. اجلس مستقيمًا وأمسك المقبضين.\n3. اضمم ساقيك معًا بسلاسة.\n4. افتح ببطء عودةً إلى الشدّ المريح، ثم كرّر.",
+  "instructionsFr": "1. Règle les coussins à l’intérieur des genoux et choisis une ouverture de départ confortable.\n2. Assieds-toi droit et tiens les poignées.\n3. Serre les jambes ensemble en douceur.\n4. Rouvre lentement jusqu’à l’étirement confortable, puis recommence.",
+  "breathingEn": "Exhale as you squeeze, inhale as you open.",
+  "breathingAr": "ازفر أثناء الضم، واستنشق أثناء الفتح.",
+  "breathingFr": "Expire en serrant, inspire en ouvrant.",
+  "mistakesEn": "Opening too wide, using momentum, leaning forward, letting the weight stack slam.",
+  "mistakesAr": "الفتح الواسع جدًا، استخدام الدفع، الميل للأمام، ترك الأوزان ترتطم.",
+  "mistakesFr": "Ouvrir trop large, utiliser l’élan, se pencher en avant, laisser les plaques claquer.",
+  "safetyEn": "The inner thigh stretches under load: start light and never force a wider opening than comfortable.",
+  "safetyAr": "الجهة الداخلية للفخذ تتمدد تحت الحمل: ابدأ خفيفًا ولا تجبر فتحة أوسع من المريح أبدًا.",
+  "safetyFr": "L’intérieur de la cuisse s’étire sous charge : commence léger et ne force jamais une ouverture plus large que confortable.",
+  "beginnerEn": "You should feel the inside of the thighs working, not pain in the groin.",
+  "beginnerAr": "يجب أن تشعر بعمل الجهة الداخلية للفخذين، لا بألم في منطقة الأربية.",
+  "beginnerFr": "Tu dois sentir l’intérieur des cuisses travailler, pas une douleur à l’aine.",
+  "alternatives": [
+   "goblet_squat",
+   "leg_press"
+  ],
+  "restSec": 90,
+  "isCustom": false,
+  "favorite": false,
+  "isTendon": false
+ },
+ {
+  "id": "one_arm_cable_row",
+  "muscleGroup": "Back",
+  "mode": "side",
+  "nameEn": "One-Arm Cable Row",
+  "nameAr": "السحب بذراع واحدة بالكابل",
+  "nameFr": "Tirage poulie à un bras",
+  "musclesEn": "Back (lats, mid-back), biceps",
+  "musclesAr": "الظهر (العضلة الظهرية العريضة ومنتصف الظهر)، البايسبس",
+  "musclesFr": "Dos (grands dorsaux, milieu du dos), biceps",
+  "equipmentEn": "Cable machine with single handle",
+  "equipmentAr": "جهاز كابل بمقبض واحد",
+  "equipmentFr": "Poulie avec poignée simple",
+  "startEn": "Seated or standing facing the cable, one handle in your hand, arm extended forward, torso tall and still.",
+  "startAr": "جالس أو واقف مقابل الكابل، والمقبض في يد واحدة، والذراع ممدودة للأمام، والجذع مستقيم وثابت.",
+  "startFr": "Assis ou debout face à la poulie, poignée dans une main, bras tendu devant, buste droit et immobile.",
+  "endEn": "Handle pulled to your ribs, elbow behind your body, shoulder blade squeezed.",
+  "endAr": "المقبض مسحوب إلى ضلوعك، والمرفق خلف جسمك، ولوح الكتف مضغوط.",
+  "endFr": "Poignée tirée vers les côtes, coude derrière le corps, omoplate serrée.",
+  "instructionsEn": "1. Set the cable at waist-to-chest height with a single handle.\n2. Sit or stand tall, arm extended, free hand braced for stability.\n3. Pull the handle to your ribs, leading with the elbow.\n4. Return slowly to a full stretch. Finish all reps, then switch sides.",
+  "instructionsAr": "1. اضبط الكابل في مستوى الخصر إلى الصدر بمقبض واحد.\n2. اجلس أو قف مستقيمًا والذراع ممدودة، واليد الحرة مسنودة للثبات.\n3. اسحب المقبض إلى ضلوعك مقدّمًا المرفق.\n4. عُد ببطء إلى شدّ كامل. أنهِ كل التكرارات ثم بدّل الجهة.",
+  "instructionsFr": "1. Règle la poulie entre taille et poitrine avec une poignée simple.\n2. Assieds-toi ou tiens-toi droit, bras tendu, main libre en appui.\n3. Tire la poignée vers les côtes en menant avec le coude.\n4. Reviens lentement jusqu’à l’étirement complet. Termine toutes les répétitions, puis change de côté.",
+  "breathingEn": "Exhale as you pull, inhale as the arm extends.",
+  "breathingAr": "ازفر أثناء السحب، واستنشق أثناء مدّ الذراع.",
+  "breathingFr": "Expire en tirant, inspire en tendant le bras.",
+  "mistakesEn": "Rotating the torso to cheat, shrugging, pulling with the hand instead of the elbow, rushing the return.",
+  "mistakesAr": "تدوير الجذع للغش، رفع الكتف، السحب باليد بدل المرفق، استعجال العودة.",
+  "mistakesFr": "Tourner le buste pour tricher, hausser l’épaule, tirer avec la main au lieu du coude, revenir trop vite.",
+  "safetyEn": "Keep the torso still and ribs down. Use a weight you can pull without twisting.",
+  "safetyAr": "حافظ على الجذع ثابتًا والضلوع منخفضة. استخدم وزنًا تسحبه دون التواء.",
+  "safetyFr": "Garde le buste immobile et les côtes basses. Utilise une charge que tu tires sans te tordre.",
+  "beginnerEn": "Imagine your hand is a hook and your elbow does the pulling.",
+  "beginnerAr": "تخيّل يدك خطافًا والمرفق هو من يسحب.",
+  "beginnerFr": "Imagine ta main comme un crochet et ton coude qui tire.",
+  "alternatives": [
+   "seated_cable_row",
+   "chest_supported_row"
+  ],
+  "restSec": 90,
+  "isCustom": false,
+  "favorite": false,
+  "isTendon": false
+ },
+ {
+  "id": "alternating_dumbbell_curl",
+  "muscleGroup": "Arms",
+  "mode": "reps",
+  "nameEn": "Alternating Dumbbell Curl",
+  "nameAr": "ثني الدمبل بالتناوب",
+  "nameFr": "Curl alterné aux haltères",
+  "musclesEn": "Biceps, forearms",
+  "musclesAr": "البايسبس، الساعدان",
+  "musclesFr": "Biceps, avant-bras",
+  "equipmentEn": "Two dumbbells",
+  "equipmentAr": "دمبلان",
+  "equipmentFr": "Deux haltères",
+  "startEn": "Standing tall, dumbbells at your sides, palms facing your thighs or forward, elbows by your ribs.",
+  "startAr": "واقف مستقيمًا، والدمبل بجانب جسمك، والكفان نحو الفخذين أو للأمام، والمرفقان بجانب الضلوع.",
+  "startFr": "Debout droit, haltères le long du corps, paumes vers les cuisses ou devant, coudes près des côtes.",
+  "endEn": "One dumbbell curled to shoulder height, palm up, the other arm still down.",
+  "endAr": "دمبل واحد مثني إلى مستوى الكتف والكف للأعلى، والذراع الأخرى ما تزال بالأسفل.",
+  "endFr": "Un haltère fléchi à hauteur d’épaule, paume vers le haut, l’autre bras toujours en bas.",
+  "instructionsEn": "1. Stand tall with a dumbbell in each hand, elbows by your ribs.\n2. Curl one dumbbell up, turning the palm up as it rises.\n3. Lower it slowly all the way down.\n4. Repeat with the other arm, alternating each rep.",
+  "instructionsAr": "1. قف مستقيمًا ودمبل في كل يد، والمرفقان بجانب الضلوع.\n2. اثنِ دمبلًا واحدًا للأعلى مع تدوير الكف للأعلى أثناء الصعود.\n3. أنزله ببطء حتى الأسفل تمامًا.\n4. كرّر بالذراع الأخرى، بالتناوب في كل تكرار.",
+  "instructionsFr": "1. Tiens-toi droit, un haltère dans chaque main, coudes près des côtes.\n2. Fléchis un haltère en tournant la paume vers le haut.\n3. Redescends-le lentement jusqu’en bas.\n4. Répète avec l’autre bras, en alternant à chaque répétition.",
+  "breathingEn": "Exhale as you curl up, inhale as you lower.",
+  "breathingAr": "ازفر أثناء الثني للأعلى، واستنشق أثناء الإنزال.",
+  "breathingFr": "Expire en fléchissant, inspire en descendant.",
+  "mistakesEn": "Swinging the body, elbows drifting forward, half reps, lowering too fast.",
+  "mistakesAr": "تأرجح الجسم، تقدّم المرفقين للأمام، تكرارات نصفية، إنزال سريع جدًا.",
+  "mistakesFr": "Balancer le corps, coudes qui avancent, demi-répétitions, descendre trop vite.",
+  "safetyEn": "Keep wrists straight and shoulders down. Stop 1–2 reps before failure.",
+  "safetyAr": "حافظ على المعصمين مستقيمين والكتفين منخفضين. توقّف قبل الفشل بتكرار أو تكرارين.",
+  "safetyFr": "Garde les poignets droits et les épaules basses. Arrête-toi 1 à 2 répétitions avant l’échec.",
+  "beginnerEn": "One arm works while the other rests — use that rest to keep perfect form.",
+  "beginnerAr": "ذراع تعمل والأخرى ترتاح — استغل الراحة للحفاظ على أداء مثالي.",
+  "beginnerFr": "Un bras travaille pendant que l’autre se repose — profites-en pour garder une forme parfaite.",
+  "alternatives": [
+   "biceps_curl_machine",
+   "hammer_curl",
+   "biceps_curl"
+  ],
+  "restSec": 90,
+  "isCustom": false,
+  "favorite": false,
+  "isTendon": false
+ },
+ {
+  "id": "dumbbell_front_raise",
+  "muscleGroup": "Shoulders",
+  "mode": "reps",
+  "nameEn": "Dumbbell Front Raise",
+  "nameAr": "الرفع الأمامي بالدمبل",
+  "nameFr": "Élévation frontale aux haltères",
+  "musclesEn": "Front shoulders",
+  "musclesAr": "الكتف الأمامي",
+  "musclesFr": "Avant des épaules",
+  "equipmentEn": "Two dumbbells",
+  "equipmentAr": "دمبلان",
+  "equipmentFr": "Deux haltères",
+  "startEn": "Standing tall, dumbbells in front of your thighs, palms facing you, slight bend in the elbows.",
+  "startAr": "واقف مستقيمًا، والدمبل أمام فخذيك، والكفان نحوك، وثنية خفيفة في المرفقين.",
+  "startFr": "Debout droit, haltères devant les cuisses, paumes vers toi, coudes légèrement fléchis.",
+  "endEn": "Dumbbells raised in front to shoulder height, no higher, torso still.",
+  "endAr": "الدمبل مرفوع أمامك إلى مستوى الكتف، لا أعلى، والجذع ثابت.",
+  "endFr": "Haltères levés devant à hauteur d’épaules, pas plus haut, buste immobile.",
+  "instructionsEn": "1. Stand tall, dumbbells in front of your thighs, core braced.\n2. Raise both dumbbells forward to shoulder height with a slight elbow bend.\n3. Pause briefly without shrugging.\n4. Lower slowly to your thighs, then repeat.",
+  "instructionsAr": "1. قف مستقيمًا والدمبل أمام فخذيك، وشدّ جذعك.\n2. ارفع الدمبلين للأمام إلى مستوى الكتف مع ثنية خفيفة في المرفقين.\n3. توقّف لحظة دون رفع الكتفين.\n4. أنزل ببطء إلى الفخذين، ثم كرّر.",
+  "instructionsFr": "1. Tiens-toi droit, haltères devant les cuisses, gainage serré.\n2. Lève les deux haltères devant à hauteur d’épaules, coudes légèrement fléchis.\n3. Marque une courte pause sans hausser les épaules.\n4. Redescends lentement vers les cuisses, puis recommence.",
+  "breathingEn": "Exhale as you raise, inhale as you lower.",
+  "breathingAr": "ازفر أثناء الرفع، واستنشق أثناء الإنزال.",
+  "breathingFr": "Expire en levant, inspire en descendant.",
+  "mistakesEn": "Raising above shoulder height, swinging, shrugging, arching the lower back.",
+  "mistakesAr": "الرفع فوق مستوى الكتف، التأرجح، رفع الكتفين نحو الأذنين، تقويس أسفل الظهر.",
+  "mistakesFr": "Lever au-dessus des épaules, balancer, hausser les épaules, cambrer le bas du dos.",
+  "safetyEn": "Front raises need light dumbbells. Stop if the front of the shoulder pinches.",
+  "safetyAr": "الرفع الأمامي يحتاج دمبلًا خفيفًا. توقّف إذا شعرت بوخز في مقدمة الكتف.",
+  "safetyFr": "Les élévations frontales demandent des haltères légers. Stoppe si l’avant de l’épaule pince.",
+  "beginnerEn": "If you must swing to lift them, the dumbbells are too heavy.",
+  "beginnerAr": "إذا احتجت للتأرجح لرفعهما، فالدمبل ثقيل أكثر من اللازم.",
+  "beginnerFr": "Si tu dois balancer pour les lever, les haltères sont trop lourds.",
+  "alternatives": [
+   "lateral_raises",
+   "shoulder_press"
+  ],
+  "restSec": 90,
+  "isCustom": false,
+  "favorite": false,
+  "isTendon": false
+ },
+ {
+  "id": "cable_upper_back_row",
+  "muscleGroup": "Back",
+  "mode": "reps",
+  "nameEn": "Cable Upper-Back Row",
+  "nameAr": "سحب الكابل للجزء العلوي من الظهر",
+  "nameFr": "Tirage poulie haut du dos",
+  "musclesEn": "Upper back, rear shoulders, traps",
+  "musclesAr": "الجزء العلوي من الظهر، الكتف الخلفي، العضلة شبه المنحرفة",
+  "musclesFr": "Haut du dos, arrière des épaules, trapèzes",
+  "equipmentEn": "Cable machine with rope or wide bar",
+  "equipmentAr": "جهاز كابل مع حبل أو بار واسع",
+  "equipmentFr": "Poulie avec corde ou barre large",
+  "startEn": "Seated facing the cable at chest height, arms extended forward, torso tall.",
+  "startAr": "جالس مقابل الكابل في مستوى الصدر، والذراعان ممدودتان للأمام، والجذع مستقيم.",
+  "startFr": "Assis face à la poulie à hauteur de poitrine, bras tendus devant, buste droit.",
+  "endEn": "Handle pulled to upper chest, elbows wide and high, shoulder blades squeezed together.",
+  "endAr": "المقبض مسحوب إلى أعلى الصدر، والمرفقان واسعان ومرتفعان، ولوحا الكتف مضغوطان معًا.",
+  "endFr": "Poignée tirée vers le haut de la poitrine, coudes larges et hauts, omoplates serrées.",
+  "instructionsEn": "1. Set the cable at chest height with a rope or wide bar and sit tall.\n2. Start with arms extended and shoulder blades reaching forward.\n3. Pull to your upper chest, leading with wide, high elbows.\n4. Return slowly to the stretch, then repeat.",
+  "instructionsAr": "1. اضبط الكابل في مستوى الصدر مع حبل أو بار واسع واجلس مستقيمًا.\n2. ابدأ والذراعان ممدودتان ولوحا الكتف ممتدان للأمام.\n3. اسحب إلى أعلى صدرك مقدّمًا مرفقين واسعين ومرتفعين.\n4. عُد ببطء إلى الشدّ، ثم كرّر.",
+  "instructionsFr": "1. Règle la poulie à hauteur de poitrine avec corde ou barre large et assieds-toi droit.\n2. Commence bras tendus, omoplates avancées.\n3. Tire vers le haut de la poitrine, coudes larges et hauts en tête.\n4. Reviens lentement jusqu’à l’étirement, puis recommence.",
+  "breathingEn": "Exhale as you pull, inhale as you extend.",
+  "breathingAr": "ازفر أثناء السحب، واستنشق أثناء المدّ.",
+  "breathingFr": "Expire en tirant, inspire en tendant.",
+  "mistakesEn": "Pulling low to the stomach (that is a regular row), shrugging to the ears, leaning back far, rushing.",
+  "mistakesAr": "السحب منخفضًا إلى البطن (هذا تجديف عادي)، رفع الكتفين للأذنين، الميل للخلف كثيرًا، الاستعجال.",
+  "mistakesFr": "Tirer bas vers le ventre (c’est un tirage classique), hausser les épaules aux oreilles, se pencher loin en arrière, se presser.",
+  "safetyEn": "Keep the neck relaxed and shoulders down away from ears. Use a moderate weight.",
+  "safetyAr": "حافظ على الرقبة مسترخية والكتفين منخفضين بعيدًا عن الأذنين. استخدم وزنًا معتدلًا.",
+  "safetyFr": "Garde le cou détendu et les épaules loin des oreilles. Utilise une charge modérée.",
+  "beginnerEn": "Elbows wide and high is what makes this an upper-back exercise.",
+  "beginnerAr": "المرفقان الواسعان والمرتفعان هما ما يجعل هذا تمرينًا للجزء العلوي من الظهر.",
+  "beginnerFr": "Des coudes larges et hauts : c’est ce qui en fait un exercice du haut du dos.",
+  "alternatives": [
+   "face_pull",
+   "reverse_pec_deck",
+   "seated_cable_row"
+  ],
+  "restSec": 90,
+  "isCustom": false,
+  "favorite": false,
+  "isTendon": false
+ },
+ {
+  "id": "rowing_machine",
+  "muscleGroup": "Cardio",
+  "mode": "duration",
+  "nameEn": "Rowing Machine",
+  "nameAr": "جهاز التجديف",
+  "nameFr": "Rameur",
+  "musclesEn": "Legs, back, arms, heart and lungs",
+  "musclesAr": "الأرجل، الظهر، الذراعان، القلب والرئتان",
+  "musclesFr": "Jambes, dos, bras, cœur et poumons",
+  "equipmentEn": "Indoor rowing machine",
+  "equipmentAr": "جهاز تجديف داخلي",
+  "equipmentFr": "Rameur d’intérieur",
+  "startEn": "Seated, feet strapped in, knees bent, arms extended forward holding the handle, back tall.",
+  "startAr": "جالس وقدماك مثبّتتان، والركبتان مثنيتان، والذراعان ممدودتان للأمام تمسكان المقبض، والظهر مستقيم.",
+  "startFr": "Assis, pieds sanglés, genoux fléchis, bras tendus devant tenant la poignée, dos droit.",
+  "endEn": "Legs extended, handle pulled to your lower ribs, slight lean back, then slide forward to repeat.",
+  "endAr": "الساقان ممدودتان، والمقبض مسحوب إلى أسفل ضلوعك، مع ميل خفيف للخلف، ثم تنزلق للأمام للتكرار.",
+  "endFr": "Jambes tendues, poignée tirée vers le bas des côtes, légère inclinaison arrière, puis glisse en avant pour recommencer.",
+  "instructionsEn": "1. Strap your feet in and set a moderate resistance.\n2. Push with your legs first, then lean back slightly, then pull the handle to your ribs.\n3. Reverse the order: arms away, lean forward, then bend the knees to slide in.\n4. Keep a smooth rhythm you can hold for the full time.",
+  "instructionsAr": "1. ثبّت قدميك واضبط مقاومة معتدلة.\n2. ادفع بساقيك أولًا، ثم مِل للخلف قليلًا، ثم اسحب المقبض إلى ضلوعك.\n3. اعكس الترتيب: مدّ الذراعين، مِل للأمام، ثم اثنِ الركبتين للانزلاق.\n4. حافظ على إيقاع سلس تستطيع الاستمرار عليه طوال الوقت.",
+  "instructionsFr": "1. Sangle tes pieds et règle une résistance modérée.\n2. Pousse d’abord avec les jambes, incline-toi légèrement en arrière, puis tire la poignée vers les côtes.\n3. Inverse l’ordre : bras devant, buste en avant, puis fléchis les genoux pour glisser.\n4. Garde un rythme fluide que tu peux tenir tout le temps.",
+  "breathingEn": "Breathe out on the pull, in on the slide forward.",
+  "breathingAr": "ازفر أثناء السحب، واستنشق أثناء الانزلاق للأمام.",
+  "breathingFr": "Expire au tirage, inspire en glissant en avant.",
+  "mistakesEn": "Pulling with arms first, rounding the back, knees caving, rushing the slide forward.",
+  "mistakesAr": "السحب بالذراعين أولًا، تقويس الظهر، انهيار الركبتين للداخل، استعجال الانزلاق للأمام.",
+  "mistakesFr": "Tirer d’abord avec les bras, arrondir le dos, genoux qui rentrent, glisser trop vite en avant.",
+  "safetyEn": "Keep the back tall, never rounded under load. Ease off if your lower back tires before your legs.",
+  "safetyAr": "حافظ على ظهرك مستقيمًا، لا مقوّسًا تحت الحمل. خفّف إذا تعب أسفل ظهرك قبل ساقيك.",
+  "safetyFr": "Garde le dos droit, jamais arrondi sous charge. Ralentis si le bas du dos fatigue avant les jambes.",
+  "beginnerEn": "Legs, then body, then arms — and reverse. Slow and smooth beats fast and messy.",
+  "beginnerAr": "الساقان، ثم الجسم، ثم الذراعان — وبالعكس. البطيء السلس أفضل من السريع الفوضوي.",
+  "beginnerFr": "Jambes, puis buste, puis bras — et l’inverse. Lent et fluide vaut mieux que rapide et brouillon.",
+  "alternatives": [
+   "stationary_bike",
+   "treadmill"
+  ],
+  "restSec": 60,
+  "isCustom": false,
+  "favorite": false,
+  "isTendon": false
+ },
+ {
+  "id": "lateral_steps_footwork",
+  "muscleGroup": "Cardio",
+  "mode": "rounds",
+  "nameEn": "Lateral Steps & Footwork",
+  "nameAr": "خطوات جانبية وحركة القدمين",
+  "nameFr": "Pas latéraux et jeu de jambes",
+  "musclesEn": "Calves, legs, coordination, heart and lungs",
+  "musclesAr": "السمانة، الأرجل، التنسيق، القلب والرئتان",
+  "musclesFr": "Mollets, jambes, coordination, cœur et poumons",
+  "equipmentEn": "Open floor space",
+  "equipmentAr": "مساحة أرضية مفتوحة",
+  "equipmentFr": "Espace libre au sol",
+  "startEn": "Boxing stance, hands up, knees soft, weight on the balls of your feet, facing forward.",
+  "startAr": "وضعية ملاكمة، واليدان مرفوعتان، والركبتان مثنيتان قليلًا، والوزن على مقدمة القدمين، وتنظر للأمام.",
+  "startFr": "Garde de boxe, mains levées, genoux souples, poids sur l’avant des pieds, face devant.",
+  "endEn": "Stepped sideways keeping your stance width, feet never crossing, hands still up.",
+  "endAr": "خطوت جانبًا مع الحفاظ على عرض وقفتك، دون تقاطع القدمين، واليدان ما تزالان مرفوعتين.",
+  "endFr": "Pas de côté en gardant la largeur de ta garde, pieds jamais croisés, mains toujours levées.",
+  "instructionsEn": "1. Take your boxing stance, hands up, chin down.\n2. Step sideways with the lead foot, then bring the rear foot after it — same stance width.\n3. Keep moving laterally, then change direction smoothly.\n4. Stay light on the balls of your feet for the whole round.",
+  "instructionsAr": "1. خذ وضعية الملاكمة، واليدان مرفوعتان، والذقن منخفض.\n2. اخطُ جانبًا بالقدم الأمامية، ثم اجلب القدم الخلفية بعدها — بنفس عرض الوقفة.\n3. واصل الحركة الجانبية، ثم غيّر الاتجاه بسلاسة.\n4. ابقَ خفيفًا على مقدمة قدميك طوال الجولة.",
+  "instructionsFr": "1. Prends ta garde de boxe, mains levées, menton bas.\n2. Fais un pas de côté avec le pied avant, puis ramène le pied arrière — même largeur de garde.\n3. Continue latéralement, puis change de direction en douceur.\n4. Reste léger sur l’avant des pieds pendant tout le round.",
+  "breathingEn": "Breathe rhythmically; short exhales as you step.",
+  "breathingAr": "تنفس بإيقاع؛ زفرات قصيرة مع كل خطوة.",
+  "breathingFr": "Respire en rythme ; courtes expirations à chaque pas.",
+  "mistakesEn": "Crossing the feet, dropping the hands, standing flat-footed, bouncing too high.",
+  "mistakesAr": "تقاطع القدمين، إنزال اليدين، الوقوف على كامل القدم، القفز عاليًا جدًا.",
+  "mistakesFr": "Croiser les pieds, baisser les mains, rester pieds à plat, rebondir trop haut.",
+  "safetyEn": "Use a clear space and grippy shoes. Slow down if ankles or calves complain.",
+  "safetyAr": "استخدم مساحة خالية وحذاءً ثابتًا. أبطئ إذا اشتكى الكاحلان أو السمانة.",
+  "safetyFr": "Utilise un espace libre et des chaussures qui accrochent. Ralentis si chevilles ou mollets se plaignent.",
+  "beginnerEn": "Step, together, step, together. Speed comes after the feet never cross.",
+  "beginnerAr": "خطوة، اجمع، خطوة، اجمع. السرعة تأتي بعد أن لا تتقاطع القدمان أبدًا.",
+  "beginnerFr": "Pas, rassemble, pas, rassemble. La vitesse vient quand les pieds ne se croisent plus jamais.",
+  "alternatives": [
+   "shadow_boxing",
+   "stationary_bike"
+  ],
+  "restSec": 60,
+  "isCustom": false,
+  "favorite": false,
+  "isTendon": false
+ },
+ {
+  "id": "cooldown_stretching",
+  "muscleGroup": "Mobility",
+  "mode": "duration",
+  "nameEn": "Cooldown & Light Stretching",
+  "nameAr": "تهدئة وتمدد خفيف",
+  "nameFr": "Retour au calme et étirements légers",
+  "musclesEn": "Whole body, breathing, recovery",
+  "musclesAr": "الجسم كله، التنفس، الاستشفاء",
+  "musclesFr": "Tout le corps, respiration, récupération",
+  "equipmentEn": "Open floor space",
+  "equipmentAr": "مساحة أرضية مفتوحة",
+  "equipmentFr": "Espace libre au sol",
+  "startEn": "Standing relaxed, breathing slowing down after the session, shoulders loose.",
+  "startAr": "واقف مسترخيًا، وتنفسك يهدأ بعد الحصة، وكتفاك مرتخيان.",
+  "startFr": "Debout détendu, respiration qui ralentit après la séance, épaules relâchées.",
+  "endEn": "Calm breathing, muscles gently stretched, heart rate back down.",
+  "endAr": "تنفس هادئ، وعضلات ممدودة بلطف، ونبض عاد للانخفاض.",
+  "endFr": "Respiration calme, muscles doucement étirés, rythme cardiaque redescendu.",
+  "instructionsEn": "1. Walk slowly for a minute until breathing settles.\n2. Gently stretch calves, thighs, chest, shoulders and back, 20–30 seconds each.\n3. Stretch only to a mild pull, never to pain.\n4. Finish with slow deep breaths.",
+  "instructionsAr": "1. امشِ ببطء دقيقة حتى يهدأ تنفسك.\n2. مدّد بلطف السمانة والفخذين والصدر والكتفين والظهر، 20–30 ثانية لكل منها.\n3. تمدد حتى شدّ خفيف فقط، لا حتى الألم أبدًا.\n4. اختم بأنفاس عميقة بطيئة.",
+  "instructionsFr": "1. Marche lentement une minute jusqu’à ce que la respiration se calme.\n2. Étire doucement mollets, cuisses, pectoraux, épaules et dos, 20 à 30 secondes chacun.\n3. Étire seulement jusqu’à une légère tension, jamais jusqu’à la douleur.\n4. Termine par de lentes respirations profondes.",
+  "breathingEn": "Slow inhale through the nose, longer exhale through the mouth.",
+  "breathingAr": "استنشاق بطيء من الأنف، وزفير أطول من الفم.",
+  "breathingFr": "Inspiration lente par le nez, expiration plus longue par la bouche.",
+  "mistakesEn": "Bouncing into stretches, forcing range, holding your breath, skipping cooldown when tired.",
+  "mistakesAr": "الارتداد داخل التمدد، إجبار المدى، حبس النفس، تخطي التهدئة عند التعب.",
+  "mistakesFr": "Rebondir dans les étirements, forcer l’amplitude, retenir son souffle, sauter le retour au calme quand on est fatigué.",
+  "safetyEn": "Stretching should never hurt. Ease out of any position that causes sharp pain or dizziness.",
+  "safetyAr": "التمدد لا يجب أن يؤلم أبدًا. اخرج من أي وضعية تسبب ألمًا حادًا أو دوخة.",
+  "safetyFr": "Un étirement ne doit jamais faire mal. Sors de toute position qui cause une douleur vive ou un vertige.",
+  "beginnerEn": "This is recovery, not another workout. Gentle and slow is exactly right.",
+  "beginnerAr": "هذا استشفاء، لا تمرين آخر. اللطف والبطء هما الصح تمامًا.",
+  "beginnerFr": "C’est de la récupération, pas un autre entraînement. Doux et lent, c’est exactement ce qu’il faut.",
+  "alternatives": [
+   "light_walking",
+   "shoulder_mobility"
+  ],
+  "restSec": 0,
+  "isCustom": false,
+  "favorite": false,
+  "isTendon": false
  }
 ];
 export const IMAGES={
@@ -2569,6 +3241,112 @@ export const IMAGES={
   "license": "CC-BY-SA",
   "verified": true,
   "legacy": true
+ },
+ "chest_press_alt_grip": {
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Girl_doing_chest_press_machine_exercise.jpg/500px-Girl_doing_chest_press_machine_exercise.jpg",
+  "credit": "Tyler Read (Wikimedia Commons)",
+  "license": "CC BY 2.0",
+  "verified": true,
+  "variant": {
+   "en": "Photo shows the close-grip handles of the chest press machine.",
+   "ar": "الصورة تُظهر مقابض القبضة الضيقة في جهاز ضغط الصدر.",
+   "fr": "La photo montre les poignées prise serrée de la machine de développé pectoraux."
+  },
+  "source": "Wikimedia Commons: File:Girl doing chest press machine exercise.jpg — viewed: seated chest press machine, hands on the close inner handles beside the torso (different grip from the wide plate-loaded chest_press image). wger 129 second image rejected (AI-generated, wide grip); wger 1831 rejected (decline angle)."
+ },
+ "overhead_cable_triceps_extension": {
+  "img": "https://wger.de/media/exercise-images/659/a60452f1-e2ea-43fe-baa6-c1a2208d060c.png.400x400_q85.jpg",
+  "credit": "Franpol (wger.de)",
+  "license": "CC-BY-SA 4.0",
+  "verified": true,
+  "lightBackdrop": true,
+  "variant": {
+   "en": "Photo shows the facing-away overhead extension; use a rope handle.",
+   "ar": "الصورة تُظهر التمديد فوق الرأس مع الظهر للجهاز؛ استخدم مقبض الحبل.",
+   "fr": "La photo montre l'extension au-dessus de la tête dos à la machine ; utilisez une corde."
+  },
+  "source": "wger exercise 659 'Triceps Extensions on Cable' — viewed: staggered stance facing away from high pulley, elbows by head extending overhead/forward. Same image as legacy triceps_extension. wger 1513/1668 (overhead cable) have no images; Commons search found none."
+ },
+ "dumbbell_triceps_extension": {
+  "img": "https://wger.de/media/exercise-images/1336/ebf88217-df26-4ef7-94cb-f0c2220c6abe.webp.400x400_q85.png",
+  "credit": "Anastasious (wger.de exercise author; image author blank)",
+  "license": "CC-BY-SA 4.0",
+  "verified": true,
+  "lightBackdrop": true,
+  "variant": {
+   "en": "Photo shows the standing two-hand version with one dumbbell overhead.",
+   "ar": "الصورة تُظهر النسخة واقفًا بيدين ودمبل واحد فوق الرأس.",
+   "fr": "La photo montre la version debout à deux mains avec un haltère au-dessus de la tête."
+  },
+  "source": "wger exercise 1336 'Triceps Overhead (Dumbbell)' — viewed: standing, one dumbbell held with both hands overhead, triceps highlighted. Everkinetic Commons 'seated two arm triceps extension' rejected (bent-over kickback position, not overhead); wger 1519 EZ-bar seated kept as backup only."
+ },
+ "hip_adduction": {
+  "img": "https://wger.de/media/exercise-images/12/4a42cc6f-648d-40cc-a72a-c49dd47e1667.webp.400x400_q85.png",
+  "credit": "flori (wger.de exercise author; image author blank)",
+  "license": "CC-BY-SA 4.0",
+  "verified": true,
+  "lightBackdrop": true,
+  "source": "wger exercise 12 'Seated Hip Adduction' — viewed: seated on adductor machine, pads outside the knees, inner-thigh adductors highlighted red. Distinct from legacy hip_abduction (1748, pads inside knees)."
+ },
+ "one_arm_cable_row": {
+  "img": "https://wger.de/media/exercise-images/1637/a1fbe83a-a3e5-49f6-a2c2-5d5b533c2be8.png.400x400_q85.png",
+  "credit": "Rottekongen (wger.de)",
+  "license": "CC-BY-SA 4.0",
+  "verified": true,
+  "variant": {
+   "en": "Photo shows the standing one-arm cable row.",
+   "ar": "الصورة تُظهر التجديف بالكابل بيد واحدة واقفًا.",
+   "fr": "La photo montre le tirage câble à un bras debout."
+  },
+  "source": "wger exercise 1637 'Single arm row' (cable) — viewed: standing/lunge stance pulling a single cable handle with one arm. wger 349 rejected (lateral/rear-delt raise, arm out to side); 1621 rejected (two-handed standing row / seated row photo)."
+ },
+ "alternating_dumbbell_curl": {
+  "img": "https://wger.de/media/exercise-images/1012/8270fdb8-28f1-4eff-b410-af8642085b3f.png.400x400_q85.jpg",
+  "credit": "Franpol (wger.de)",
+  "license": "CC-BY-SA 4.0",
+  "verified": true,
+  "lightBackdrop": true,
+  "source": "wger exercise 1012 'Alternating bicep curls' — viewed: two figures in one image, one dumbbell curled up while the other stays down, then swapped. No img2 needed (both phases in one image)."
+ },
+ "dumbbell_front_raise": {
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Dumbbell-front-raises-1.png/500px-Dumbbell-front-raises-1.png",
+  "credit": "Everkinetic (Wikimedia Commons)",
+  "license": "CC BY-SA 3.0",
+  "verified": true,
+  "lightBackdrop": true,
+  "img2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Dumbbell-front-raises-2.png/500px-Dumbbell-front-raises-2.png",
+  "source": "Wikimedia Commons File:Dumbbell-front-raises-1.png (arms raised to shoulder height, end) + -2.png (dumbbells down, start) — both viewed. wger 256 single image shows alternating one-arm raise; Everkinetic pair preferred (both arms, start/end, matches existing Everkinetic style)."
+ },
+ "cable_upper_back_row": {
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Woman_using_a_seated_cable_row_machine_at_the_gym.jpg/500px-Woman_using_a_seated_cable_row_machine_at_the_gym.jpg",
+  "credit": "Miguel Angel Omaña Rojas (Wikimedia Commons)",
+  "license": "CC0",
+  "verified": true,
+  "variant": {
+   "en": "Photo shows the wide straight-bar row pulled to chest height with elbows out.",
+   "ar": "الصورة تُظهر التجديف بالبار المستقيم الواسع حتى ارتفاع الصدر مع المرفقين للخارج.",
+   "fr": "La photo montre le tirage barre droite large jusqu'à la poitrine, coudes écartés."
+  },
+  "source": "Wikimedia Commons File:Woman using a seated cable row machine at the gym.jpg — viewed: seated cable row, wide straight bar pulled to upper-chest height, elbows flared out (upper-back style), not the low V-handle row to the stomach. wger 1486/1492 (high cable row) have no images; Everkinetic cable-seated-rows and wger 512 rejected (low narrow row to abdomen); wger 1725 rejected (chest-supported machine, not cable)."
+ },
+ "rowing_machine": {
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Lauren_Rowing_2021_World_Championships.jpg/500px-Lauren_Rowing_2021_World_Championships.jpg",
+  "credit": "HybridFitty (Wikimedia Commons)",
+  "license": "CC BY 4.0",
+  "verified": true,
+  "source": "Wikimedia Commons File:Lauren Rowing 2021 World Championships.jpg — viewed: athlete on a Concept2 indoor rowing erg mid-stroke, side view. wger 1093 'Rowing Machine' has no image."
+ },
+ "cooldown_stretching": {
+  "img": "https://wger.de/media/exercise-images/1861/0ffe4e99-71ad-47fb-b98c-1f243faa0499.png.400x400_q85.png",
+  "credit": "Davidgj32 (wger.de)",
+  "license": "CC-BY-SA 4.0",
+  "verified": true,
+  "variant": {
+   "en": "Photo shows a standing side stretch.",
+   "ar": "الصورة تُظهر إطالة جانبية واقفًا.",
+   "fr": "La photo montre un étirement latéral debout."
+  },
+  "source": "wger exercise 1861 'Side stretch' — viewed: standing side bend stretch on a mat, one arm overhead. Generic standing cooldown stretch as requested."
  }
 };
-export const GROUPS=['Chest','Back','Shoulders','Arms','Legs','Core','Cardio','Forearms','Mobility','Grip','Custom'];
+export const GROUPS=["Chest","Back","Shoulders","Arms","Legs","Core","Cardio","Forearms","Mobility","Grip","Custom"];

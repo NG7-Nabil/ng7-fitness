@@ -32,10 +32,24 @@ const fmtShort=(S,iso)=>parseIso(iso).toLocaleDateString(
   {ar:'ar',fr:'fr-FR',en:'en-GB'}[L(S)]||'en-GB',{day:'numeric',month:'short'});
 const fmtDurLong=(S,sec)=>{const m=Math.round(sec/60);
   return m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+' '+t(S,'minutes_short');};
+/* Realistic session estimate: 10 min warm-up on strength days (the
+   Saturday treadmill is the warm-up) + ~1 min per set + rest between
+   sets + machine setup/searching transitions. A guide, never a
+   requirement: finish whenever the exercises are done. */
 function estMinutes(S,dow){
-  const sec=programItems(S,dow).reduce((a,p)=>
-    a+p.sets*((p.mode==='duration'||p.mode==='rounds'?(p.durationSec||60):45)+p.restSec),0);
+  const items=programItems(S,dow);
+  if(!items.length)return 0;
+  const strength=items.some(p=>p.mode==='reps'||p.mode==='side');
+  const sec=(strength?600:0)+items.reduce((a,p)=>{
+    const work=p.mode==='duration'||p.mode==='rounds'?(p.durationSec||60)
+      :p.mode==='side'?120:60;
+    return a+(strength?150:60)+p.sets*work
+      +Math.max(0,p.sets-1)*p.restSec;},0);
   return Math.max(10,Math.round(sec/60/5)*5);}
+function targetPill(S,dow){
+  const pd=programDay(S,dow);
+  if(!pd||!pd.targetMin||!pd.targetMax)return'';
+  return `<span class="pill">${esc(t(S,'target_duration'))} ${pd.targetMin}–${pd.targetMax} ${esc(t(S,'minutes_short'))}</span>`;}
 
 /* ---------- brand mark: symmetric barbell (v13) ----------
    Large electric-blue plate + smaller grey plate each side, white bar
@@ -222,6 +236,7 @@ export function viewHome(S,ui){
           ${statusPill(S,today)}
           <span class="pill">${items.length} ${esc(t(S,'exercises'))}</span>
           <span class="pill">~${estMinutes(S,dow)} ${esc(t(S,'minutes_short'))}</span>
+          ${targetPill(S,dow)}
           <span class="pill tabular">${completionPct(S,today)}%</span></div>
         <div class="progressbar" style="margin-bottom:16px">
           <div style="width:${completionPct(S,today)}%"></div></div>
@@ -293,7 +308,7 @@ export function viewWorkouts(S,ui){
       return `<button class="exrow" data-action="open-day" data-date="${d}">
         <span class="grow"><strong>${esc(DAY_NAMES[L(S)][i])} — ${esc(dayTitle(S,pd))}</strong><br>
         <span class="muted small">${esc(fmtShort(S,d))} · ${items.length}
-          ${esc(t(S,'exercises'))}${items.length?' · ~'+estMinutes(S,i+1)+' '+esc(t(S,'minutes_short')):''}
+          ${esc(t(S,'exercises'))}${items.length?' · ~'+estMinutes(S,i+1)+' '+esc(t(S,'minutes_short')):''}${pd&&pd.targetMin?' · '+esc(t(S,'target_duration'))+' '+pd.targetMin+'–'+pd.targetMax:''}
           · ${completionPct(S,d)}%</span></span>
         ${statusPill(S,d)}<span class="chev">›</span></button>`;}).join('')}
     <button class="exrow" data-action="nav" data-view="library">
@@ -366,7 +381,7 @@ export function viewDay(S,ui){
       <div class="row" style="gap:8px;flex-wrap:wrap">
         ${statusPill(S,dateIso)}
         <span class="pill">${items.length} ${esc(t(S,'exercises'))}</span>
-        ${items.length?`<span class="pill">~${estMinutes(S,dow)} ${esc(t(S,'minutes_short'))}</span>`:''}
+        ${items.length?`<span class="pill">~${estMinutes(S,dow)} ${esc(t(S,'minutes_short'))}</span>${targetPill(S,dow)}`:''}
         <span class="pill tabular">${completionPct(S,dateIso)}%</span></div>
       <div class="progressbar" style="margin-top:14px">
         <div style="width:${completionPct(S,dateIso)}%"></div></div>
