@@ -3091,10 +3091,11 @@ export const IMAGES={
   }
  },
  "treadmill": {
-  "img": "https://wger.de/media/exercise-images/1615/7792295c-83b6-4ea8-9353-ce02f0ad2559.jpg.400x400_q85.jpg",
-  "credit": "Tierrasverdes (wger.de exercise author; image author blank)",
-  "license": "CC-BY-SA 4.0",
-  "verified": true
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Exercise_Treadmill_Convey_Motion.jpg/500px-Exercise_Treadmill_Convey_Motion.jpg",
+  "credit": "Larry D. Moore (Wikimedia Commons)",
+  "license": "CC BY 4.0",
+  "verified": true,
+  "source": "Wikimedia Commons File:Exercise Treadmill Convey Motion.jpg — viewed: man on an exercise treadmill, modest clothing (v18 modesty audit replacement)."
  },
  "shadow_boxing": {
   "img": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Muhammad_Ali_training_for_Fight_of_the_Century_%281%29.jpg",
@@ -3103,11 +3104,11 @@ export const IMAGES={
   "verified": true
  },
  "stationary_bike": {
-  "img": "https://wger.de/media/exercise-images/1618/c18baedc-ff98-4fb2-b4f5-38a05c12f637.png.400x400_q85.png",
-  "credit": "Tierrasverdes (wger.de exercise author; image author blank)",
-  "license": "CC-BY-SA 4.0",
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/US_Navy_101024-N-7103C-079_Lt._j.g._Neal_Soladay%2C_left%2C_from_Columbia%2C_S.C.%2C_finishes_his_20-minute_cycle_on_an_exercise_bicycle_during_an_indoor_t.jpg/500px-US_Navy_101024-N-7103C-079_Lt._j.g._Neal_Soladay%2C_left%2C_from_Columbia%2C_S.C.%2C_finishes_his_20-minute_cycle_on_an_exercise_bicycle_during_an_indoor_t.jpg",
+  "credit": "U.S. Navy photo by Mass Communication Specialist 3rd Class David A. Cox (Wikimedia Commons)",
+  "license": "Public domain",
   "verified": true,
-  "lightBackdrop": true
+  "source": "Wikimedia Commons US Navy exercise-bicycle photo — viewed: man in t-shirt and shorts on a stationary exercise bike (v18 modesty audit replacement)."
  },
  "plank": {
   "img": "https://wger.de/media/exercise-images/458/b7bd9c28-9f1d-4647-bd17-ab6a3adf5770.png.400x400_q85.png",
@@ -3194,11 +3195,17 @@ export const IMAGES={
   "legacy": true
  },
  "hip_abduction": {
-  "img": "https://wger.de/media/exercise-images/1748/923a3ff7-c269-49bd-9f03-697151a40f06.jpg.400x400_q85.jpg",
-  "credit": "wger contributor",
-  "license": "CC-BY-SA",
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Hip_abductor_machine.jpg/500px-Hip_abductor_machine.jpg",
+  "credit": "Teemeah (Wikimedia Commons)",
+  "license": "CC BY-SA 4.0",
   "verified": true,
-  "legacy": true
+  "legacy": true,
+  "variant": {
+   "en": "Photo shows the hip abductor machine itself; sit and push the pads outward with your knees.",
+   "ar": "الصورة تُظهر جهاز إبعاد الفخذين نفسه؛ اجلس وادفع الوسائد للخارج بركبتيك.",
+   "fr": "La photo montre la machine d’abduction elle-même ; assieds-toi et pousse les coussins vers l’extérieur avec les genoux."
+  },
+  "source": "Wikimedia Commons File:Hip abductor machine.jpg — viewed: seated hip abductor machine, no person (v18 modesty audit replacement; no modest male demonstrator image found)."
  },
  "cable_external_rotation": {
   "img": "https://wger.de/media/exercise-images/142/b84ecc74-b636-48c3-9f42-b725b8a584ae.webp.400x400_q85.jpg",
@@ -3229,30 +3236,37 @@ export const IMAGES={
   "legacy": true
  },
  "seated_calf_raise": {
-  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/SeatedCalfRaiseMachineExercise.JPG/500px-SeatedCalfRaiseMachineExercise.JPG",
-  "credit": "George Stepanek",
-  "license": "CC BY-SA 3.0",
+  "img": "https://wger.de/media/exercise-images/1620/edd40e39-e337-4460-a8dd-6127d40ddd16.jpeg.400x400_q85.jpg",
+  "credit": "AlucardEvil40 (wger.de)",
+  "license": "CC-BY-SA 4.0",
   "verified": true,
-  "legacy": true
+  "legacy": true,
+  "variant": {
+   "en": "Photo shows the seated dumbbell variant, dumbbells resting on the knees.",
+   "ar": "الصورة تُظهر نسخة الدمبل جالسًا، والدمبلان على الركبتين.",
+   "fr": "La photo montre la variante assis avec haltères posés sur les genoux."
+  },
+  "source": "wger exercise 1620 'Seated Dumbbell Calf Raise' — viewed: man seated, dumbbells on knees, heels raised (v18 modesty audit replacement)."
  },
  "incline_treadmill_walking": {
-  "img": "https://wger.de/media/exercise-images/1615/7792295c-83b6-4ea8-9353-ce02f0ad2559.jpg.400x400_q85.jpg",
-  "credit": "wger contributor",
-  "license": "CC-BY-SA",
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Exercise_Treadmill_Convey_Motion.jpg/500px-Exercise_Treadmill_Convey_Motion.jpg",
+  "credit": "Larry D. Moore (Wikimedia Commons)",
+  "license": "CC BY 4.0",
   "verified": true,
-  "legacy": true
+  "legacy": true,
+  "source": "Same verified treadmill photo as treadmill (v18 modesty audit replacement)."
  },
  "chest_press_alt_grip": {
-  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Girl_doing_chest_press_machine_exercise.jpg/500px-Girl_doing_chest_press_machine_exercise.jpg",
-  "credit": "Tyler Read (Wikimedia Commons)",
-  "license": "CC BY 2.0",
+  "img": "https://wger.de/media/exercise-images/129/b263c968-e067-4750-916a-d8758a7df23e.webp.400x400_q85.jpg",
+  "credit": "roneydya (wger.de)",
+  "license": "CC-BY-SA 4.0",
   "verified": true,
   "variant": {
-   "en": "Photo shows the close-grip handles of the chest press machine.",
-   "ar": "الصورة تُظهر مقابض القبضة الضيقة في جهاز ضغط الصدر.",
-   "fr": "La photo montre les poignées prise serrée de la machine de développé pectoraux."
+   "en": "Photo shows the same chest press machine; for this set use the different (closer/neutral) grip handles.",
+   "ar": "الصورة تُظهر جهاز ضغط الصدر نفسه؛ وفي هذه المجموعة استخدم مقابض القبضة المختلفة (الأقرب/المحايدة).",
+   "fr": "La photo montre la même machine de développé pectoraux ; pour cette série, utilise les poignées de la prise différente (rapprochée/neutre)."
   },
-  "source": "Wikimedia Commons: File:Girl doing chest press machine exercise.jpg — viewed: seated chest press machine, hands on the close inner handles beside the torso (different grip from the wide plate-loaded chest_press image). wger 129 second image rejected (AI-generated, wide grip); wger 1831 rejected (decline angle)."
+  "source": "Same verified wger 129 chest-press image as chest_press — viewed: man on seated chest press machine start/end. No modest licensed close-grip photo found; variant note states the grip difference honestly (v18 modesty audit replacement)."
  },
  "overhead_cable_triceps_extension": {
   "img": "https://wger.de/media/exercise-images/659/a60452f1-e2ea-43fe-baa6-c1a2208d060c.png.400x400_q85.jpg",
@@ -3289,16 +3303,16 @@ export const IMAGES={
   "source": "wger exercise 12 'Seated Hip Adduction' — viewed: seated on adductor machine, pads outside the knees, inner-thigh adductors highlighted red. Distinct from legacy hip_abduction (1748, pads inside knees)."
  },
  "one_arm_cable_row": {
-  "img": "https://wger.de/media/exercise-images/1637/a1fbe83a-a3e5-49f6-a2c2-5d5b533c2be8.png.400x400_q85.png",
+  "img": "https://wger.de/media/exercise-images/1621/1bf3ee54-207c-4b53-b057-15adc1dd6128.png.400x400_q85.png",
   "credit": "Rottekongen (wger.de)",
   "license": "CC-BY-SA 4.0",
   "verified": true,
   "variant": {
-   "en": "Photo shows the standing one-arm cable row.",
-   "ar": "الصورة تُظهر التجديف بالكابل بيد واحدة واقفًا.",
-   "fr": "La photo montre le tirage câble à un bras debout."
+   "en": "Photo shows the seated one-arm cable row.",
+   "ar": "الصورة تُظهر التجديف بالكابل بيد واحدة جالسًا.",
+   "fr": "La photo montre le tirage câble à un bras assis."
   },
-  "source": "wger exercise 1637 'Single arm row' (cable) — viewed: standing/lunge stance pulling a single cable handle with one arm. wger 349 rejected (lateral/rear-delt raise, arm out to side); 1621 rejected (two-handed standing row / seated row photo)."
+  "source": "wger exercise 1621 'Unilateral Cable row' — viewed: man seated pulling a single cable handle with one arm (v18 modesty audit replacement)."
  },
  "alternating_dumbbell_curl": {
   "img": "https://wger.de/media/exercise-images/1012/8270fdb8-28f1-4eff-b410-af8642085b3f.png.400x400_q85.jpg",
@@ -3318,35 +3332,37 @@ export const IMAGES={
   "source": "Wikimedia Commons File:Dumbbell-front-raises-1.png (arms raised to shoulder height, end) + -2.png (dumbbells down, start) — both viewed. wger 256 single image shows alternating one-arm raise; Everkinetic pair preferred (both arms, start/end, matches existing Everkinetic style)."
  },
  "cable_upper_back_row": {
-  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Woman_using_a_seated_cable_row_machine_at_the_gym.jpg/500px-Woman_using_a_seated_cable_row_machine_at_the_gym.jpg",
-  "credit": "Miguel Angel Omaña Rojas (Wikimedia Commons)",
-  "license": "CC0",
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Cable-seated-rows-1.png/500px-Cable-seated-rows-1.png",
+  "credit": "Everkinetic (Wikimedia Commons)",
+  "license": "CC BY-SA 3.0",
   "verified": true,
+  "lightBackdrop": true,
+  "img2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Cable-seated-rows-2.png/500px-Cable-seated-rows-2.png",
   "variant": {
-   "en": "Photo shows the wide straight-bar row pulled to chest height with elbows out.",
-   "ar": "الصورة تُظهر التجديف بالبار المستقيم الواسع حتى ارتفاع الصدر مع المرفقين للخارج.",
-   "fr": "La photo montre le tirage barre droite large jusqu'à la poitrine, coudes écartés."
+   "en": "Illustration shows the seated cable row; for the upper back pull to chest height with elbows out.",
+   "ar": "الرسمة تُظهر التجديف بالكابل جالسًا؛ وللجزء العلوي من الظهر اسحب حتى ارتفاع الصدر والمرفقان للخارج.",
+   "fr": "L’illustration montre le tirage câble assis ; pour le haut du dos, tire jusqu’à la poitrine, coudes écartés."
   },
-  "source": "Wikimedia Commons File:Woman using a seated cable row machine at the gym.jpg — viewed: seated cable row, wide straight bar pulled to upper-chest height, elbows flared out (upper-back style), not the low V-handle row to the stomach. wger 1486/1492 (high cable row) have no images; Everkinetic cable-seated-rows and wger 512 rejected (low narrow row to abdomen); wger 1725 rejected (chest-supported machine, not cable)."
+  "source": "Wikimedia Commons File:Cable-seated-rows-1.png + -2.png (Everkinetic) — viewed: man seated cable row start/end (v18 modesty audit replacement)."
  },
  "rowing_machine": {
-  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Lauren_Rowing_2021_World_Championships.jpg/500px-Lauren_Rowing_2021_World_Championships.jpg",
-  "credit": "HybridFitty (Wikimedia Commons)",
-  "license": "CC BY 4.0",
+  "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/US_Navy_070329-N-8923M-029_Lt._Shaun_Estep_of_Strike_Fighter_Squadron_%28VFA%29_37%2C_the_Raging_Bulls%2C_prepares_for_the_physical_readiness_test_%28PRT%29_on_a_rowing_machine.jpg/500px-thumbnail.jpg",
+  "credit": "U.S. Navy photo by Seaman Kevin T. Murray Jr. (Wikimedia Commons)",
+  "license": "Public domain",
   "verified": true,
-  "source": "Wikimedia Commons File:Lauren Rowing 2021 World Championships.jpg — viewed: athlete on a Concept2 indoor rowing erg mid-stroke, side view. wger 1093 'Rowing Machine' has no image."
+  "source": "Wikimedia Commons US Navy rowing-machine photo — viewed: man in t-shirt and shorts on an indoor rowing erg mid-stroke (v18 modesty audit replacement)."
  },
  "cooldown_stretching": {
-  "img": "https://wger.de/media/exercise-images/1861/0ffe4e99-71ad-47fb-b98c-1f243faa0499.png.400x400_q85.png",
-  "credit": "Davidgj32 (wger.de)",
+  "img": "https://wger.de/media/exercise-images/1239/5026373a-a7b4-4e26-a0aa-c46634205196.jpg.400x400_q85.jpg",
+  "credit": "erikocobra (wger.de)",
   "license": "CC-BY-SA 4.0",
   "verified": true,
   "variant": {
-   "en": "Photo shows a standing side stretch.",
-   "ar": "الصورة تُظهر إطالة جانبية واقفًا.",
-   "fr": "La photo montre un étirement latéral debout."
+   "en": "Photo shows a standing calf stretch against a wall.",
+   "ar": "الصورة تُظهر إطالة السمانة واقفًا على الحائط.",
+   "fr": "La photo montre un étirement du mollet debout contre un mur."
   },
-  "source": "wger exercise 1861 'Side stretch' — viewed: standing side bend stretch on a mat, one arm overhead. Generic standing cooldown stretch as requested."
+  "source": "wger exercise 1239 'Standing Calf Stretch' — viewed: man in t-shirt and long pants stretching calves against a wall (v18 modesty audit replacement)."
  }
 };
 export const GROUPS=["Chest","Back","Shoulders","Arms","Legs","Core","Cardio","Forearms","Mobility","Grip","Custom"];
