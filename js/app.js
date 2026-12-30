@@ -1124,17 +1124,10 @@ if(state.activeRest){
 }
 if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
   window.addEventListener('load',()=>{
-    const hadController=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js')
       .then(reg=>{if(reg&&reg.update)reg.update().catch(()=>{});})
       .catch(()=>{});
-    navigator.serviceWorker.addEventListener('controllerchange',()=>{
-      /* never reload mid-workout: the update applies next open */
-      const live=Object.values(state.sessions)
-        .some(s=>s.status==='IN_PROGRESS');
-      if(hadController&&!live&&
-         !sessionStorage.getItem('ng7_sw_reloaded')){
-        sessionStorage.setItem('ng7_sw_reloaded','1');location.reload();}
-    });
+    /* v21: never reload on SW update — no page restart, ever.
+       The new version applies on the next real open. */
   });
 }

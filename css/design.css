@@ -27,10 +27,13 @@
     Arial,"Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{color-scheme:dark}
+html{color-scheme:dark;overscroll-behavior:none}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
   font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
-  overscroll-behavior-y:none}
+  /* no pull-to-refresh, no overscroll glow/chaining, ever (v21):
+     overscroll-behavior must sit on html (the root scroller Chrome
+     checks for PTR) as well as body */
+  overscroll-behavior:none}
 html[lang="ar"] body{line-height:1.75;font-size:16.5px}
 h1{font-size:26px;line-height:1.2;margin:0;font-weight:750;letter-spacing:-.01em}
 html[lang="ar"] h1{letter-spacing:0;line-height:1.45}
@@ -355,6 +358,7 @@ html.glass-refract .nav-droplet{
   border-radius:24px;
   width:min(680px,calc(100vw - 16px - var(--safe-left) - var(--safe-right)));
   max-height:calc(92dvh - var(--nav-h) - 24px);overflow-y:auto;
+  overscroll-behavior:contain;
   padding:12px calc(20px + var(--safe-right))
     calc(22px + var(--safe-bottom)) calc(20px + var(--safe-left));
   animation:sheet-in .34s var(--ease)}
