@@ -1,8 +1,12 @@
 /* NG7 FITNESS rebuild — design system.
    Deep charcoal / rich black / soft white / restrained electric blue.
    Depth by surface-lightness steps + hairlines, never glow/gradient soup.
-   Glass exists in exactly two places: the bottom-menu droplet and the
-   sheet scrim. Logical properties throughout for correct RTL. */
+   Glass (لمسة NG7 glass, 2026-12-30) lives on the floating layer
+   only: the bottom-menu pill, its droplet lens, and the toast pill.
+   Three tiers: solid tint -> backdrop blur/saturate -> real SVG
+   feDisplacementMap refraction (Chromium only, html.glass-refract,
+   set by app.js; Safari/Firefox silently drop url() backdrop filters
+   so they must never be the only tier). Logical properties RTL. */
 :root{
   --bg:#050607; --surface:#101216; --surface-2:#171a20; --surface-3:#1f242d;
   --hairline:rgba(244,246,248,.09); --hairline-strong:rgba(244,246,248,.16);
@@ -284,24 +288,44 @@ html[lang="ar"] .boxing-phase{letter-spacing:0;text-transform:none;font-size:17p
 .musclebar .fill{height:100%;background:var(--blue);border-radius:5px}
 .musclebar .val{text-align:end;font-variant-numeric:tabular-nums;font-weight:700}
 
-/* ---------- bottom menu: the ONE glass element ---------- */
+/* ---------- bottom menu: floating NG7 glass pill + droplet lens ---
+   The menu floats above the page: content scrolls beneath it and
+   bends at its rim (displacement map = SDF of the pill). The droplet
+   sits ABOVE the icons (z-index 2, pointer-events none) so its lens
+   magnifies/refracts the icon+label beneath it like the reference
+   video; it swells under the finger while dragging (glassSwell in
+   domain.js) and settles on release. Page never changes mid-drag. */
 #bottomnav{position:fixed;left:50%;transform:translateX(-50%);
   bottom:calc(12px + var(--safe-bottom));z-index:50;
   width:min(560px,calc(100vw - 24px - var(--safe-left) - var(--safe-right)));
   height:var(--nav-h);
   display:flex;align-items:stretch;padding:6px;border-radius:999px;
-  background:rgba(23,26,32,.86);border:1px solid var(--hairline-strong);
-  backdrop-filter:blur(10px) saturate(1.3);
-  -webkit-backdrop-filter:blur(10px) saturate(1.3);
-  box-shadow:0 14px 38px rgba(0,0,0,.5);
+  background:rgba(23,26,32,.72);border:1px solid var(--hairline-strong);
+  backdrop-filter:blur(10px) saturate(1.4);
+  -webkit-backdrop-filter:blur(10px) saturate(1.4);
+  box-shadow:inset 0 1px 0 rgba(244,246,248,.20),
+    inset 0 -1px 0 rgba(244,246,248,.06),0 14px 38px rgba(0,0,0,.5);
   touch-action:pan-y;user-select:none;-webkit-user-select:none}
+html.glass-refract #bottomnav{background:rgba(23,26,32,.34);
+  backdrop-filter:url(#ng7-nav-lens) saturate(1.5) brightness(1.07);
+  -webkit-backdrop-filter:url(#ng7-nav-lens) saturate(1.5) brightness(1.07)}
 #bottomnav[hidden]{display:none}
-.nav-droplet{position:absolute;top:6px;bottom:6px;left:0;width:80px;
-  border-radius:999px;pointer-events:none;will-change:transform;
-  background:linear-gradient(180deg,rgba(244,246,248,.20),rgba(244,246,248,.07));
-  border:1px solid rgba(244,246,248,.28);
-  box-shadow:inset 0 1px 0 rgba(244,246,248,.35),
-    inset 0 -8px 14px rgba(47,123,255,.16),0 4px 14px rgba(0,0,0,.35)}
+.nav-droplet{position:absolute;top:7px;bottom:7px;left:0;width:80px;
+  z-index:2;border-radius:999px;pointer-events:none;
+  will-change:transform;
+  background:linear-gradient(180deg,rgba(244,246,248,.16),rgba(244,246,248,.05));
+  border:1px solid rgba(244,246,248,.30);
+  backdrop-filter:blur(1px) saturate(1.4);
+  -webkit-backdrop-filter:blur(1px) saturate(1.4);
+  box-shadow:inset 0 1px 0 rgba(244,246,248,.45),
+    inset 0 -10px 16px rgba(47,123,255,.14),0 4px 14px rgba(0,0,0,.35)}
+html.glass-refract .nav-droplet{
+  background:linear-gradient(180deg,rgba(244,246,248,.08),rgba(244,246,248,.02));
+  backdrop-filter:url(#ng7-drop-lens) saturate(1.65) brightness(1.10);
+  -webkit-backdrop-filter:url(#ng7-drop-lens) saturate(1.65) brightness(1.10)}
+#bottomnav.dragging .nav-droplet{border-color:rgba(244,246,248,.5);
+  box-shadow:inset 0 1px 0 rgba(244,246,248,.65),
+    inset 0 -12px 18px rgba(47,123,255,.20),0 8px 22px rgba(0,0,0,.45)}
 #bottomnav button{flex:1;position:relative;z-index:1;display:flex;
   flex-direction:column;align-items:center;justify-content:center;gap:2px;
   border-radius:999px;color:var(--faint);font-size:12px;font-weight:650;
@@ -309,10 +333,10 @@ html[lang="ar"] .boxing-phase{letter-spacing:0;text-transform:none;font-size:17p
 #bottomnav button .ic{display:grid;place-items:center;
   transition:transform .32s var(--ease),opacity .25s}
 #bottomnav button .ic svg{display:block}
-#bottomnav button.on{color:var(--text)}
+#bottomnav button.on{color:var(--blue-text)}
 #bottomnav button.on .ic{transform:translateY(-1px) scale(1.12)}
 #bottomnav button.on .lbl{color:var(--blue-text)}
-#bottomnav button.near{color:var(--muted)}
+#bottomnav button.near{color:var(--text)}
 #bottomnav button.near .ic{transform:scale(1.06)}
 
 /* ---------- sheets / toast ---------- */
@@ -335,8 +359,12 @@ html[lang="ar"] .boxing-phase{letter-spacing:0;text-transform:none;font-size:17p
   margin:2px auto 16px}
 #toast{position:fixed;left:50%;
   bottom:calc(var(--nav-h) + 30px + var(--safe-bottom));
-  transform:translate(-50%,16px);z-index:90;background:var(--surface-3);
-  border:1px solid var(--hairline-strong);color:var(--text);
+  transform:translate(-50%,16px);z-index:90;
+  background:rgba(31,36,45,.62);
+  backdrop-filter:blur(8px) saturate(1.5);
+  -webkit-backdrop-filter:blur(8px) saturate(1.5);
+  border:1px solid rgba(244,246,248,.22);color:var(--text);
+  box-shadow:inset 0 1px 0 rgba(244,246,248,.28),0 12px 32px rgba(0,0,0,.5);
   padding:12px 20px;border-radius:18px;font-weight:650;font-size:14.5px;
   opacity:0;pointer-events:none;
   transition:opacity .3s var(--ease),transform .3s var(--ease);

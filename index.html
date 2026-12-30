@@ -27,6 +27,27 @@ try{
 <link rel="stylesheet" href="css/design.css">
 </head>
 <body>
+<!-- NG7 glass lens filters: feDisplacementMap refraction for the
+     bottom menu + droplet (Chromium renders url() in backdrop-filter;
+     other engines keep the CSS blur/tint tier — see design.css). The
+     displacement maps are generated at runtime in app.js (SDF of the
+     pill shape) and injected into these feImage elements. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="ng7-nav-lens" x="0%" y="0%" width="100%" height="100%"
+      color-interpolation-filters="sRGB">
+      <feImage id="ng7-nav-map" result="map" preserveAspectRatio="none"/>
+      <feDisplacementMap id="ng7-nav-disp" in="SourceGraphic" in2="map"
+        scale="24" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="ng7-drop-lens" x="0%" y="0%" width="100%" height="100%"
+      color-interpolation-filters="sRGB">
+      <feImage id="ng7-drop-map" result="map" preserveAspectRatio="none"/>
+      <feDisplacementMap id="ng7-drop-disp" in="SourceGraphic" in2="map"
+        scale="30" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
 <main id="app"></main>
 <nav id="bottomnav" hidden aria-label="NG7 FITNESS"></nav>
 <div id="entry" aria-hidden="true">

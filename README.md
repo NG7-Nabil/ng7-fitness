@@ -4,7 +4,7 @@ Premium athletic performance platform. Deep charcoal / rich black /
 soft white / restrained electric blue. Trilingual Arabic (RTL) /
 English / French, local-first, offline PWA, no account.
 
-**Status: published.** Service worker is `ng7-fitness-v18` (barbell logo
+**Status: published.** Service worker is `ng7-fitness-v19` (barbell logo
 with brand-new icon filenames so installed copies re-mint their icon,
 entry animation, no baked-in personal name, safe-area
 fix, empirical QA round: touch-drag, rest-sheet, clamps, blur),
@@ -28,7 +28,7 @@ http(s), not `file://`.
 | `js/domain.js` | Pure logic: stats, PRs, readiness, boxing/rest math, nav geometry |
 | `js/views.js` | Render functions per screen + sheets |
 | `js/app.js` | Router, droplet nav, delegation, timers, boot, SW |
-| `sw.js` | `ng7-fitness-v18`: network-first shell (all modules precached), cache-first exercise images |
+| `sw.js` | `ng7-fitness-v19`: network-first shell (all modules precached), cache-first exercise images |
 
 ## Program (exact, editable, resettable)
 

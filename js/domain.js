@@ -288,6 +288,16 @@ export function releaseTarget(geo,width,currentX,activeIndex){
 }
 /* Droplet stretch while gliding: peaks mid-flight, zero at both ends,
    so it settles exactly with no rebound. */
+/* NG7 glass swell: while the finger holds/drags the menu droplet it
+   grows like a liquid-glass drop (video reference 2026-12-30); swell
+   0 = rest, 1 = fully swollen under the finger. Height grows more
+   than width; horizontal growth still passes through
+   indicatorVisualX so the swollen droplet never pokes outside the
+   track at either extreme. */
+export function glassSwell(swell){
+  const s=clamp(swell,0,1);
+  return{sx:Number((1+.06*s).toFixed(4)),sy:Number((1+.13*s).toFixed(4))};
+}
 export function dropletStretch(progress,distance,reduced=false){
   if(reduced)return{sx:1,sy:1};
   const s=Math.min(.22,Math.abs(distance)/900)*Math.sin(Math.PI*clamp(progress,0,1));

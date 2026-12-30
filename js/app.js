@@ -13,7 +13,7 @@ import{programItems,programDay,exerciseById,sessionTimes,setTimerState,
   personalRecords,lastSet,plateCalc,warmupRamp,fmtDur,todayIso,parseIso,
   dowMon,clamp,num,clampWeight,clampReps,clampDuration,boxingPlan,boxingAt,
   restRemaining,tapTarget,dragX,releaseTarget,dropletStretch,easeGlide,
-  indicatorVisualX,
+  indicatorVisualX,glassSwell,
   nearestIndex,doneSets,sessionVolume,sessionSetCount}from'./domain.js';
 import{PROGRAM_DAYS,PROGRAM_EXERCISES}from'./data.js';
 
@@ -95,14 +95,81 @@ function buildNav(){
   /* cache: markNav/paintDrop run per animation frame while gliding */
   navBtns=[...navEl.querySelectorAll('button[data-nav]')];
   dropEl=navEl.querySelector('.nav-droplet');
+  refreshLens();
 }
+/* ---- NG7 glass refraction (لمسة NG7 glass) ----
+   Real lens bending = SVG feDisplacementMap inside backdrop-filter.
+   That renders in Chromium (Chrome Android + Android WebView, his
+   POCO) and silently does nothing in Safari/Firefox, so it is an
+   enhancement tier: html.glass-refract is added only for Chromium,
+   everyone else keeps the blur/tint glass in design.css. Maps are
+   generated once per size from the pill's signed-distance field:
+   neutral in the flat middle, sampling bent toward the centre at
+   the rim (edge refraction + slight magnification for the droplet).
+   No per-frame JS: the compositor moves the transform, the filter
+   re-samples the backdrop. */
+const isChromium=/Chrome\/|Chromium\/|Edg\//.test(navigator.userAgent)&&
+  !/OPR\//.test(navigator.userAgent);
+function lensMap(w,h,bezel,maxDisp,mag){
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const ctx=c.getContext('2d'),img=ctx.createImageData(w,h);
+  const r=h/2,cx=w/2,cy=h/2,scale=maxDisp*2;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    /* SDF of a pill (rounded rect, radius = h/2) + its gradient */
+    const px=x+.5-cx,py=y+.5-cy;
+    const qx=Math.abs(px)-(cx-r),qy=Math.abs(py);
+    const ax=Math.max(qx,0),ay=Math.max(qy,0);
+    const outside=Math.hypot(ax,ay);
+    const d=outside+Math.min(Math.max(qx,qy),0)-r; /* <0 inside */
+    let nx=0,ny=0;
+    if(outside>0){nx=Math.sign(px)*ax/outside;ny=Math.sign(py)*ay/outside;}
+    else if(qx>qy){nx=Math.sign(px);}else{ny=Math.sign(py);}
+    const t=Math.min(1,Math.max(0,-d/bezel)); /* 0 rim -> 1 flat */
+    const bend=Math.pow(1-t,3)*maxDisp;
+    const ox=-nx*bend-px*mag,oy=-ny*bend-py*mag;
+    const i=(y*w+x)*4;
+    img.data[i]=Math.round(255*(.5+ox/scale));
+    img.data[i+1]=Math.round(255*(.5+oy/scale));
+    img.data[i+2]=128;img.data[i+3]=255;}
+  ctx.putImageData(img,0,0);
+  return{url:c.toDataURL(),scale};}
+let lensSize='';
+function refreshLens(){
+  if(!isChromium||!navEl.clientWidth)return;
+  const geo=navGeo();if(!geo.length)return;
+  const nw=Math.round(navEl.clientWidth),nh=Math.round(navEl.clientHeight);
+  const dw=Math.round(geo[0].w),dh=nh-14;
+  const key=nw+'x'+nh+'/'+dw+'x'+dh;
+  if(key===lensSize)return;lensSize=key;
+  const set=(mapId,dispId,m,w,h)=>{
+    const fe=document.getElementById(mapId),fd=document.getElementById(dispId);
+    if(!fe||!fd)return;
+    fe.setAttribute('href',m.url);fe.setAttribute('width',w);
+    fe.setAttribute('height',h);fd.setAttribute('scale',m.scale);};
+  set('ng7-nav-map','ng7-nav-disp',lensMap(nw,nh,16,6,0),nw,nh);
+  set('ng7-drop-map','ng7-drop-disp',lensMap(dw,dh,13,7,.05),dw,dh);
+  document.documentElement.classList.add('glass-refract');}
 const navButtons=()=>navBtns;
 const navGeo=()=>navButtons().map(b=>({view:b.dataset.nav,
   x:b.offsetLeft,w:b.offsetWidth,center:b.offsetLeft+b.offsetWidth/2}));
+let swell=0,swellAnim=null,lastStretch={sx:1,sy:1};
+function setSwell(target,duration=190){
+  if(reduced()){swell=target;paintDrop(drop.x,drop.w,
+    lastStretch.sx,lastStretch.sy);return;}
+  if(swellAnim)cancelAnimationFrame(swellAnim);
+  const from=swell,start=performance.now();
+  const step=now=>{
+    const p=Math.min(1,(now-start)/duration);
+    swell=from+(target-from)*easeGlide(p);
+    paintDrop(drop.x,drop.w,lastStretch.sx,lastStretch.sy);
+    if(p<1)swellAnim=requestAnimationFrame(step);else swellAnim=null;};
+  swellAnim=requestAnimationFrame(step);}
 function paintDrop(x,w,sx=1,sy=1){
   drop={x,w}; /* logical x: grab/release/settle math stays exact */
+  lastStretch={sx,sy};
   const el=dropEl;if(!el)return;
   el.style.width=w+'px';
+  const sw=glassSwell(swell);sx*=sw.sx;sy*=sw.sy;
   /* painted x clamped inside the track (6px CSS padding): stretch
      goes inward only, never pokes outside the frame at extremes */
   const vx=indicatorVisualX(x,w,sx,navEl.clientWidth,6);
@@ -168,6 +235,7 @@ navEl.addEventListener('pointerdown',ev=>{
     activeIndex:Math.max(0,NAV_VIEWS.indexOf(navViewFor(ui.view))),
     lastX:ev.clientX,lastT:performance.now(),velocity:0};
   try{navEl.setPointerCapture(ev.pointerId);}catch(e){}
+  navEl.classList.add('dragging');setSwell(1);
 });
 navEl.addEventListener('pointermove',ev=>{
   const d=navDrag;if(!d||ev.pointerId!==d.id)return;
@@ -187,7 +255,7 @@ navEl.addEventListener('pointermove',ev=>{
 });
 function endNavDrag(ev,cancelled){
   const d=navDrag;if(!d||ev.pointerId!==d.id)return;
-  navDrag=null;
+  navDrag=null;navEl.classList.remove('dragging');setSwell(0,260);
   suppressNavClickUntil=Date.now()+450;
   if(cancelled){markNav(navViewFor(ui.view));
     glideDropTo(d.activeIndex,220);return;}
@@ -216,9 +284,11 @@ let resizeTick=null;
 window.addEventListener('resize',()=>{
   if(navDrag){navDrag=null;positionDropInstant();}
   clearTimeout(resizeTick);
-  resizeTick=setTimeout(()=>{positionDropInstant();positionSeg();},120);});
+  resizeTick=setTimeout(()=>{lensSize='';refreshLens();
+    positionDropInstant();positionSeg();},120);});
 window.addEventListener('blur',()=>{
-  if(navDrag){navDrag=null;positionDropInstant();}});
+  if(navDrag){navDrag=null;navEl.classList.remove('dragging');
+    swell=0;positionDropInstant();}});
 
 /* Progress range pill: same NG7 menu behavior as the bottom menu —
    liquid indicator, tap glides from current position, drag keeps grab
@@ -516,6 +586,7 @@ function render(animateNav=true){
   const navWasHidden=navEl.hidden,navLangChanged=navLang!==lang();
   navEl.hidden=false;
   if(navLangChanged)buildNav();
+  if(navWasHidden)refreshLens(); /* first show: real size known now */
   if(navWasHidden||navLangChanged)positionDropInstant();
   app.innerHTML=(VIEWS[ui.view]||VIEWS.home)(state,ui);
   positionSeg();
