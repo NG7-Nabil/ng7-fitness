@@ -291,9 +291,13 @@ html[lang="ar"] .boxing-phase{letter-spacing:0;text-transform:none;font-size:17p
 /* ---------- bottom menu: floating NG7 glass pill + droplet lens ---
    The menu floats above the page: content scrolls beneath it and
    bends at its rim (displacement map = SDF of the pill). The droplet
-   sits ABOVE the icons (z-index 2, pointer-events none) so its lens
-   magnifies/refracts the icon+label beneath it like the reference
-   video; it swells under the finger while dragging (glassSwell in
+   sits BELOW the icons/labels (z-index 0, buttons z-index 1): its
+   lens refracts only the page content + menu glass beneath it, and
+   the glyphs render crisp in their own non-filtered layer above.
+   (v19 put the droplet above the icons; the displacement magnified
+   them past the droplet's clipped rim — vertical streaks sticking
+   out of the home/person icons, Nabil's screenshots 2026-12-30.)
+   It swells under the finger while dragging (glassSwell in
    domain.js) and settles on release. Page never changes mid-drag. */
 #bottomnav{position:fixed;left:50%;transform:translateX(-50%);
   bottom:calc(12px + var(--safe-bottom));z-index:50;
@@ -311,7 +315,7 @@ html.glass-refract #bottomnav{background:rgba(23,26,32,.34);
   -webkit-backdrop-filter:url(#ng7-nav-lens) saturate(1.5) brightness(1.07)}
 #bottomnav[hidden]{display:none}
 .nav-droplet{position:absolute;top:7px;bottom:7px;left:0;width:80px;
-  z-index:2;border-radius:999px;pointer-events:none;
+  z-index:0;border-radius:999px;pointer-events:none;
   will-change:transform;
   background:linear-gradient(180deg,rgba(244,246,248,.16),rgba(244,246,248,.05));
   border:1px solid rgba(244,246,248,.30);
